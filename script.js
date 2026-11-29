@@ -6,7 +6,13 @@ const CONFIG = {
     tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"] },
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"] },
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"] },
+    walk:    { name: "Nature walk on Galterö or Vrångö, with a ferry ride", times: ["10:00", "12:00"] },
   },
+  // The only days you can book (value = year-month-day)
+  days: [
+    { value: "2026-12-31", label: "New Year's Eve, Thursday 31 December" },
+    { value: "2027-01-01", label: "New Year's Day, Friday 1 January" },
+  ],
 };
 // ----------------------------------------------------------------------
 
@@ -138,11 +144,6 @@ function selectedService() {
   return form.querySelector('input[name="service"]:checked').value;
 }
 
-function localDateString(d) {
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
 function refreshTimes() {
   const svc = CONFIG.services[selectedService()];
   const previous = timeSelect.value;
@@ -154,19 +155,30 @@ function refreshTimes() {
     timeSelect.appendChild(opt);
   });
   if (svc.times.includes(previous)) timeSelect.value = previous;
-  // Shoe sizes are only needed for skating (we fetch skates to fit from Fritidsbanken)
+  // Shoe sizes are only needed for skating (we fetch skates to fit from Fritidsbanken);
+  // the place and ferry pier only for the nature walk
   shoeField.hidden = selectedService() !== "skating";
+  walkFields.hidden = selectedService() !== "walk";
 }
 
 const shoeField = document.getElementById("shoe-sizes-field");
 const shoeInput = document.getElementById("shoe-sizes");
+const walkFields = document.getElementById("walk-fields");
+const walkPlace = document.getElementById("walk-place");
+const walkFerry = document.getElementById("walk-ferry");
 
 // Read EU shoe sizes such as "38, 41, 44.5" into a list of numbers
 function parseShoeSizes(text) {
   return (text.match(/\d+(?:[.,]5)?/g) || []).map((s) => parseFloat(s.replace(",", ".")));
 }
 
-dateInput.min = localDateString(new Date());
+// The days you can book come from CONFIG.days
+CONFIG.days.forEach((d) => {
+  const opt = document.createElement("option");
+  opt.value = d.value;
+  opt.textContent = d.label;
+  dateInput.appendChild(opt);
+});
 form.querySelectorAll('input[name="service"]').forEach((r) =>
   r.addEventListener("change", refreshTimes)
 );
@@ -191,9 +203,9 @@ form.addEventListener("submit", (e) => {
   const people = parseInt(peopleInput.value, 10);
   const svc = CONFIG.services[selectedService()];
 
+  const day = CONFIG.days.find((d) => d.value === date);
   const missing = [];
-  if (!date) missing.push("a date");
-  else if (date < dateInput.min) missing.push("a date that isn't in the past");
+  if (!day) missing.push("a day");
   if (!Number.isInteger(people) || people < 1 || people > 20) missing.push("the number of people (1 to 20)");
   const skating = selectedService() === "skating";
   const sizes = skating ? parseShoeSizes(shoeInput.value) : [];
@@ -217,9 +229,8 @@ form.addEventListener("submit", (e) => {
     }
   }
 
-  const niceDate = new Date(date + "T12:00:00").toLocaleDateString("en-GB", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric",
-  });
+  const niceDate = `${day.label} ${day.value.slice(0, 4)}`;
+  const walk = selectedService() === "walk";
 
   const subject = `Booking request: ${svc.name}, ${niceDate} at ${timeSelect.value}`;
   const body = [
@@ -231,6 +242,8 @@ form.addEventListener("submit", (e) => {
     `  Time: ${timeSelect.value}`,
     `  People: ${people}`,
     skating ? `  Shoe sizes (EU): ${sizes.join(", ")}` : "",
+    walk ? `  Walk: ${walkPlace.value}` : "",
+    walk ? `  Ferry from: ${walkFerry.value}` : "",
     "",
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : "",

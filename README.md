@@ -1,6 +1,6 @@
 # Alfon's Winter Tours Ltd
 
-A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, and ice skating on the lake. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
+A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, and nature walks on Galterö or Vrångö with a ferry ride. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
 
 ## Before going live: things to change
 
@@ -9,6 +9,7 @@ All in `script.js`, at the top (`CONFIG`):
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
 - `times` for each activity (the booking time slots)
+- `days`: the only days people can book (now New Year's Eve and New Year's Day)
 
 The business name appears in `index.html` and `wishlist.html` (search for "Alfon's Winter Tours Ltd").
 

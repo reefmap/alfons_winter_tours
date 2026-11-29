@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alfon's Winter Tours Ltd | Afternoon tea, glögg tours and ice skating</title>
+  <title>Alfon's Winter Tours Ltd | Afternoon tea, glögg tours, ice skating and nature walks</title>
   <meta name="description" content="Home-made afternoon tea with cinnamon buns and lussekatter, and guided tours of Styrsö with hot glögg and sea views.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -38,6 +38,7 @@
 
   <section id="activities" class="section">
     <h2>Our activities</h2>
+    <p class="lead">Every activity runs on New Year's Eve (31 December) and New Year's Day (1 January).</p>
     <div class="cards">
 
       <article class="card">
@@ -84,6 +85,21 @@
         </div>
       </article>
 
+      <article class="card">
+        <img src="images/nature-walk.svg" alt="Friends on a winter walk over the coastal rocks, with a ferry passing">
+        <div class="card-body">
+          <h3>Nature walk on Galterö or Vrångö</h3>
+          <p>Take the island ferry from Styrsö Tången or Styrsö Bratten and walk in a nature reserve: Galterö on Brännö, with its bare granite and heath, or Vrångö, the southernmost island in the archipelago.</p>
+          <ul class="facts">
+            <li>Choose Galterö (Brännö) or Vrångö</li>
+            <li>Ferry from Styrsö Tången or Styrsö Bratten</li>
+            <li>About 3 hours with the ferry</li>
+            <li>Times: 10:00 or 12:00</li>
+          </ul>
+          <a class="button" href="#book" data-service="walk">Book the nature walk</a>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -116,6 +132,7 @@
       <figure><img src="images/football.svg" alt="People playing football on the island pitch"><figcaption>Football at Ämneviksvallen</figcaption></figure>
       <figure><img src="images/sausage-grilling.svg" alt="Friends grilling sausages over a fire by the sea"><figcaption>Sausage grilling at Brännholmsviken</figcaption></figure>
       <figure><img src="images/ice-skating.svg" alt="People ice skating on the frozen lake"><figcaption>Skating on the lake (skates provided)</figcaption></figure>
+      <figure><img src="images/nature-walk.svg" alt="Friends on a winter walk over the coastal rocks, with a ferry passing"><figcaption>A winter walk on Galterö or Vrångö</figcaption></figure>
       <figure><img src="images/village-path.svg" alt="A path between wooden houses"><figcaption>The village paths</figcaption></figure>
       <figure><img src="images/ferry-pier.svg" alt="The ferry arriving at the pier"><figcaption>Arriving by ferry</figcaption></figure>
     </div>
@@ -132,17 +149,33 @@
         <label class="choice"><input type="radio" name="service" value="tea" checked> Afternoon tea with home-made cakes</label>
         <label class="choice"><input type="radio" name="service" value="tour"> Tour of Styrsö with hot glögg</label>
         <label class="choice"><input type="radio" name="service" value="skating"> Ice skating on the lake</label>
+        <label class="choice"><input type="radio" name="service" value="walk"> Nature walk on Galterö or Vrångö, with a ferry ride</label>
       </fieldset>
 
       <div class="row">
-        <label>Date
-          <input type="date" name="date" id="date" required>
+        <label>Day
+          <select name="date" id="date" required></select>
         </label>
         <label>Time
           <select name="time" id="time" required></select>
         </label>
         <label>Number of people
           <input type="number" name="people" id="people" min="1" max="20" value="2" required>
+        </label>
+      </div>
+
+      <div class="row" id="walk-fields" hidden>
+        <label>Where to walk
+          <select id="walk-place">
+            <option>Galterö nature reserve on Brännö</option>
+            <option>Vrångö nature reserve</option>
+          </select>
+        </label>
+        <label>Ferry from
+          <select id="walk-ferry">
+            <option>Styrsö Tången</option>
+            <option>Styrsö Bratten</option>
+          </select>
         </label>
       </div>
 
