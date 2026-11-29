@@ -8,9 +8,10 @@ const CONFIG = {
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"] },
     galtero: {
       name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
+      days: ["2027-01-01"], // New Year's Day only
       lunch: {
         title: "Lunch at Brännö Värdshus", per: "per person",
-        note: "From the restaurant's menu (September 2026). Their New Year opening hours aren't published yet, so we'll check when we confirm.",
+        note: "From the restaurant's menu (September 2026). Brännö Värdshus hasn't published opening hours after 13 December, so it may be closed on New Year's Day. We'll check, and if it's closed, bring a packed lunch.",
         options: [
           { label: "Bring your own packed lunch", price: 0 },
           { label: "Vegetarian lasagne", price: 189 },
@@ -23,18 +24,17 @@ const CONFIG = {
     },
     vrango: {
       name: "Nature walk and sauna on Vrångö", times: ["10:00", "12:00"], ferry: true,
+      days: ["2027-01-01"], // New Year's Day only
       lunch: {
         title: "Lunch on Vrångö", per: "per person",
-        note: "The harbour restaurant is closed from 20 December to late February. Kajkanten's seafood boxes are for New Year's Eve, for 2 people or more; we'll check that day visitors can order them.",
+        note: "Bring a packed lunch: the harbour restaurant (Hamnkrogen Lotsen) is closed from 20 December to late February, and no other place on Vrångö has said it's open on New Year's Day.",
         options: [
           { label: "Bring your own packed lunch", price: 0 },
-          { label: "Kajkanten Christmas seafood box", price: 550, eveOnly: true, minPeople: 2 },
-          { label: "Kajkanten New Year's seafood box with lobster", price: 795, eveOnly: true, minPeople: 2 },
         ],
       },
       sauna: {
         title: "Kajkanten sauna raft: wood-fired sauna and hot tub", per: "for the whole raft",
-        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website.",
+        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website. On New Year's Day Kajkanten opens the raft to its overnight guests from 09:00 to 12:00; we'll ask whether we can book a slot, so the sauna isn't confirmed until we reply.",
         options: [
           { label: "No sauna", price: 0 },
           { label: "Morning, 09:00 to 12:00", price: 2500 },
@@ -43,7 +43,34 @@ const CONFIG = {
         ],
       },
     },
-    city:    { name: "City trip: Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"] },
+    city: {
+      name: "City trip: Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"],
+      days: ["2027-01-01"], // New Year's Day only
+      // Shown on the card only (not chosen in the booking form)
+      prices: [
+        {
+          title: "Ferry, tram and bus (Västtrafik, zone A)", per: "per journey",
+          note: "A single ticket lasts 90 minutes, so there and back is two tickets each. Prices from vasttrafik.se. Boats and trams run a holiday timetable on New Year's Day.",
+          options: [
+            { label: "Adult ticket", price: 38 },
+            { label: "Youth ticket", price: 29 },
+          ],
+        },
+        {
+          title: "Karlatornet viewing deck (Gothenburg View, floor 69)", per: "",
+          note: "Ticket prices change with the day and time and are shown when you book at gothenburgview.se. Its usual Friday hours are 10:00 to 23:00 and New Year's Day isn't listed as a change, but we'll check the booking calendar.",
+          options: [{ label: "Entry ticket", priceText: "shown when booking" }],
+        },
+        {
+          title: "Lunch at Lindholmen", per: "",
+          note: "Lindholmen Street Food Market opens on Saturdays only (12:00 to 17:00), so it's closed on New Year's Day (a Friday). We'll find somewhere else that's open, or bring a packed lunch. The skatepark is outdoors and free.",
+          options: [
+            { label: "Street food market", priceText: "closed on New Year's Day" },
+            { label: "Skateboarding park", priceText: "free" },
+          ],
+        },
+      ],
+    },
   },
   // The only days you can book (value = year-month-day)
   days: [
@@ -95,11 +122,31 @@ document.getElementById("contact-phone").textContent = CONFIG.phone;
 })();
 
 // ---- Map (Leaflet + OpenStreetMap) ----
+// Routes the map can show. The glögg tour uses STOPS and TOUR_PATH (tour-path.js);
+// the island and city trips come from routes.js (ROUTES).
+const ALL_ROUTES = [
+  {
+    key: "tour", name: "Glögg tour on Styrsö", stops: STOPS,
+    legs: [{ mode: "walk", path: (typeof TOUR_PATH !== "undefined" && TOUR_PATH.length)
+      ? TOUR_PATH : [...STOPS.map((s) => [s.lat, s.lng]), [STOPS[0].lat, STOPS[0].lng]] }],
+  },
+  ...(typeof ROUTES !== "undefined" ? ROUTES : []),
+];
+const LEG_STYLE = {
+  walk:  { color: "#a3322a", dashArray: "8 8" },
+  ferry: { color: "#1f6fb2", dashArray: "2 9" },
+  tram:  { color: "#2e7d32", dashArray: "14 7" },
+};
+
 const stopList = document.getElementById("stop-list");
-const markers = [];
+const routePicker = document.getElementById("route-picker");
+let markers = [];
+let currentRoute = ALL_ROUTES[0];
+let map = null;
+let routeLayer = null;
 
 function showStop(i, fromMap) {
-  const s = STOPS[i];
+  const s = currentRoute.stops[i];
   document.getElementById("stop-img").src = s.img;
   document.getElementById("stop-img").alt = s.name;
   document.getElementById("stop-title").textContent = `${i + 1}. ${s.name}`;
@@ -112,18 +159,59 @@ function showStop(i, fromMap) {
   if (markers[i] && !fromMap) markers[i].openPopup();
 }
 
-STOPS.forEach((s, i) => {
-  const li = document.createElement("li");
+function drawRoute(route) {
+  currentRoute = route;
+  routePicker.querySelectorAll("button").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.route === route.key)));
+
+  stopList.innerHTML = "";
+  route.stops.forEach((s, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = s.name;
+    b.addEventListener("click", () => showStop(i));
+    li.appendChild(b);
+    stopList.appendChild(li);
+  });
+
+  markers = [];
+  if (map) {
+    routeLayer.clearLayers();
+    const all = [];
+    route.legs.forEach((leg) => {
+      const style = LEG_STYLE[leg.mode] || LEG_STYLE.walk;
+      L.polyline(leg.path, { color: "#ffffff", weight: 8, opacity: 0.7 }).addTo(routeLayer);
+      L.polyline(leg.path, { color: style.color, weight: 4, dashArray: style.dashArray, opacity: 0.95 }).addTo(routeLayer);
+      all.push(...leg.path);
+    });
+    route.stops.forEach((s, i) => {
+      const icon = L.divIcon({ className: "stop-marker", html: String(i + 1), iconSize: [36, 36], iconAnchor: [18, 18] });
+      const m = L.marker([s.lat, s.lng], { icon, title: s.name, alt: `Stop ${i + 1}: ${s.name}` })
+        .addTo(routeLayer)
+        .bindPopup(`<strong>${i + 1}. ${s.name}</strong>`);
+      m.on("click", () => showStop(i, true));
+      markers.push(m);
+      all.push([s.lat, s.lng]);
+    });
+    map.invalidateSize();
+    map.fitBounds(L.latLngBounds(all).pad(0.12));
+  }
+  showStop(0, true);
+}
+
+ALL_ROUTES.forEach((r) => {
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = s.name;
-  b.addEventListener("click", () => showStop(i));
-  li.appendChild(b);
-  stopList.appendChild(li);
+  b.className = "route-button";
+  b.dataset.route = r.key;
+  b.textContent = r.name;
+  b.addEventListener("click", () => drawRoute(r));
+  routePicker.appendChild(b);
 });
 
 if (window.L) {
-  const map = L.map("leaflet-map", { scrollWheelZoom: false });
+  map = L.map("leaflet-map", { scrollWheelZoom: false });
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -143,32 +231,16 @@ if (window.L) {
     document.getElementById("leaflet-map").appendChild(note);
   });
 
-  const points = STOPS.map((s) => [s.lat, s.lng]);
-  // Walking route along the real paths (tour-path.js); straight lines between stops if it's missing
-  const path = (typeof TOUR_PATH !== "undefined" && TOUR_PATH.length) ? TOUR_PATH : [...points, points[0]];
-  L.polyline(path, { color: "#ffffff", weight: 8, opacity: 0.7 }).addTo(map);
-  L.polyline(path, { color: "#a3322a", weight: 4, dashArray: "8 8", opacity: 0.95 }).addTo(map);
-
-  STOPS.forEach((s, i) => {
-    const icon = L.divIcon({ className: "stop-marker", html: String(i + 1), iconSize: [36, 36], iconAnchor: [18, 18] });
-    const m = L.marker([s.lat, s.lng], { icon, title: s.name, alt: `Stop ${i + 1}: ${s.name}` })
-      .addTo(map)
-      .bindPopup(`<strong>${i + 1}. ${s.name}</strong>`);
-    m.on("click", () => showStop(i, true));
-    markers.push(m);
-  });
-
-  // Fit the island once the page layout is final (the map may be laid out at zero size at first)
-  const bounds = L.latLngBounds(points).pad(0.2);
-  const fit = () => { map.invalidateSize(); map.fitBounds(bounds); };
-  map.setView(bounds.getCenter(), 14);
-  if (document.readyState === "complete") fit();
-  else window.addEventListener("load", fit);
+  routeLayer = L.layerGroup().addTo(map);
+  map.setView([STOPS[0].lat, STOPS[0].lng], 14);
+  // Draw once the page layout is final (the map may be laid out at zero size at first)
+  if (document.readyState === "complete") drawRoute(currentRoute);
+  else { drawRoute(currentRoute); window.addEventListener("load", () => drawRoute(currentRoute)); }
 } else {
   document.getElementById("leaflet-map").innerHTML =
-    '<p class="map-offline">The map needs an internet connection. The tour stops are listed below.</p>';
+    '<p class="map-offline">The map needs an internet connection. The stops are listed below.</p>';
+  drawRoute(currentRoute);
 }
-showStop(0, true);
 
 // ---- Booking form ----
 const form = document.getElementById("booking-form");
@@ -192,6 +264,7 @@ function refreshTimes() {
     timeSelect.appendChild(opt);
   });
   if (svc.times.includes(previous)) timeSelect.value = previous;
+  refreshDays(svc);
   // Shoe sizes only for skating (we fetch skates to fit from Fritidsbanken);
   // ferry pier, lunch and sauna only for the island trips that have them
   const svcKey = selectedService();
@@ -252,18 +325,18 @@ function updateExtrasTotal() {
 // Price lists on the activity cards, from CONFIG so the card and the form always agree
 document.querySelectorAll("[data-prices]").forEach((box) => {
   const svc = CONFIG.services[box.dataset.prices];
-  [svc.lunch, svc.sauna].filter(Boolean).forEach((list) => {
+  [svc.lunch, svc.sauna, ...(svc.prices || [])].filter(Boolean).forEach((list) => {
     const title = document.createElement("p");
     title.className = "price-title";
     title.textContent = list.title;
     const ul = document.createElement("ul");
     ul.className = "price-list";
-    list.options.filter((o) => o.price).forEach((o) => {
+    list.options.filter((o) => o.price || o.priceText).forEach((o) => {
       const li = document.createElement("li");
       li.append(o.label + eveOnlyText(o) + " ");
       const price = document.createElement("strong");
       price.className = "price";
-      price.textContent = `${fmtKr(o.price)} ${list.per}`;
+      price.textContent = o.priceText || `${fmtKr(o.price)} ${list.per}`.trim();
       li.append(price);
       ul.append(li);
     });
@@ -279,13 +352,21 @@ function parseShoeSizes(text) {
   return (text.match(/\d+(?:[.,]5)?/g) || []).map((s) => parseFloat(s.replace(",", ".")));
 }
 
-// The days you can book come from CONFIG.days
-CONFIG.days.forEach((d) => {
-  const opt = document.createElement("option");
-  opt.value = d.value;
-  opt.textContent = d.label;
-  dateInput.appendChild(opt);
-});
+// The days you can book come from CONFIG.days; some activities run on fewer days
+function allowedDays(svc) {
+  return CONFIG.days.filter((d) => !svc.days || svc.days.includes(d.value));
+}
+function refreshDays(svc) {
+  const previous = dateInput.value;
+  dateInput.innerHTML = "";
+  allowedDays(svc).forEach((d) => {
+    const opt = document.createElement("option");
+    opt.value = d.value;
+    opt.textContent = d.label;
+    dateInput.appendChild(opt);
+  });
+  if ([...dateInput.options].some((o) => o.value === previous)) dateInput.value = previous;
+}
 form.querySelectorAll('input[name="service"]').forEach((r) =>
   r.addEventListener("change", refreshTimes)
 );
@@ -313,7 +394,7 @@ form.addEventListener("submit", (e) => {
   const people = parseInt(peopleInput.value, 10);
   const svc = CONFIG.services[selectedService()];
 
-  const day = CONFIG.days.find((d) => d.value === date);
+  const day = allowedDays(svc).find((d) => d.value === date);
   const missing = [];
   if (!day) missing.push("a day");
   if (!Number.isInteger(people) || people < 1 || people > 20) missing.push("the number of people (1 to 20)");

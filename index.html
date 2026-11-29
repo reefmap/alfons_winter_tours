@@ -16,7 +16,7 @@
     <a class="brand" href="#top">Alfon's Winter Tours Ltd</a>
     <ul>
       <li><a href="#activities">Activities</a></li>
-      <li><a href="#map">Tour map</a></li>
+      <li><a href="#map">Route maps</a></li>
       <li><a href="#gallery">Pictures</a></li>
       <li><a href="#donate">Laptop fund</a></li>
       <li><a href="wishlist.html">Wish list</a></li>
@@ -38,7 +38,7 @@
 
   <section id="activities" class="section">
     <h2>Our activities</h2>
-    <p class="lead">Every activity runs on New Year's Eve (31 December) and New Year's Day (1 January).</p>
+    <p class="lead">Afternoon tea, the glögg tour and ice skating run on New Year's Eve (31 December) and New Year's Day (1 January). The Galterö, Vrångö and city trips are on New Year's Day only.</p>
     <div class="cards">
 
       <article class="card">
@@ -91,6 +91,7 @@
           <p>Take the island ferry to Brännö and walk out to the Galterö nature reserve: bare pink granite, heath and wide views over the sea. Have lunch at Brännö Värdshus, or bring a packed lunch.</p>
           <ul class="facts">
             <li>Ferry from Styrsö Tången or Styrsö Bratten</li>
+            <li><strong>New Year's Day only</strong></li>
             <li>About 4 hours with the ferry and lunch</li>
             <li>Times: 10:00 or 12:00</li>
           </ul>
@@ -106,6 +107,7 @@
           <p>Take the ferry to Vrångö, the southernmost island in the archipelago, and walk through the nature reserve to its coves and sea views. Then, if you like, warm up at Kajkanten's floating sauna raft in the harbour: a wood-fired sauna, a hot tub and a ladder straight into the sea.</p>
           <ul class="facts">
             <li>Ferry from Styrsö Tången or Styrsö Bratten</li>
+            <li><strong>New Year's Day only</strong></li>
             <li>About 4 hours with the ferry, longer with the sauna</li>
             <li>Bring swimwear and a towel for the sauna</li>
             <li>Times: 10:00 or 12:00</li>
@@ -123,9 +125,11 @@
           <ul class="facts">
             <li>Ferry and tram into town, and back to Styrsö</li>
             <li>Skate or just watch, whichever you like</li>
+            <li><strong>New Year's Day only</strong></li>
             <li>About 6 hours</li>
             <li>Times: 10:00 or 11:00</li>
           </ul>
+          <div class="price-box" data-prices="city"></div>
           <a class="button" href="#book" data-service="city">Book the city trip</a>
         </div>
       </article>
@@ -134,8 +138,9 @@
   </section>
 
   <section id="map" class="section section-alt">
-    <h2>The glögg tour map</h2>
-    <p class="lead">Tap a numbered stop on the map to see what you'll find there. Drag and zoom to explore the island.</p>
+    <h2>Route maps</h2>
+    <p class="lead">Choose a trip to see its route. Tap a numbered stop on the map to see what you'll find there.</p>
+    <div class="route-picker" id="route-picker" role="group" aria-label="Choose a route"></div>
 
     <div class="map-layout">
       <div>
@@ -149,7 +154,12 @@
         <p id="stop-text">We meet on Madvägen in the middle of the island.</p>
       </aside>
     </div>
-    <p class="small">The dashed line follows the island's paths and roads. We'll send the meeting point when we confirm your booking.</p>
+    <p class="map-legend small">
+      <span class="legend-walk">Walking</span>
+      <span class="legend-ferry">Ferry</span>
+      <span class="legend-tram">Tram or bus</span>
+    </p>
+    <p class="small">Walking routes follow the paths and roads. Ferry and tram lines are drawn roughly between the stops, so check the Västtrafik timetable for the real route. We'll send the meeting point when we confirm your booking.</p>
   </section>
 
   <section id="gallery" class="section">
@@ -267,6 +277,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="tour-path.js"></script>
+<script src="routes.js"></script>
 <script src="wishlist-data.js"></script>
 <script src="script.js"></script>
 </body>

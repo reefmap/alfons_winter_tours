@@ -9,7 +9,7 @@ All in `script.js`, at the top (`CONFIG`):
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
 - `times` for each activity (the booking time slots)
-- `days`: the only days people can book (now New Year's Eve and New Year's Day)
+- `days`: the only days people can book (now New Year's Eve and New Year's Day). An activity with its own `days` list (the Galterö, Vrångö and city trips: New Year's Day only) can only be booked on those days.
 - `lunch` and `sauna` for the Galterö and Vrångö trips: the choices and prices shown on the cards and in the booking form (prices came from the venues' websites in November 2026; check them before New Year)
 
 The business name appears in `index.html` and `wishlist.html` (search for "Alfon's Winter Tours Ltd").
@@ -23,9 +23,9 @@ The pictures in `images/` are illustrations. To use your own photos, put a photo
 
 Photos around 1600 pixels wide, saved as JPG, load quickly.
 
-## The tour map
+## The route maps
 
-The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it needs an internet connection (if it can't load, the stops are still listed under the map). The stops are in `script.js` (`STOPS`), each with a name, text, picture and latitude/longitude. To move a stop or add one, find the spot on openstreetmap.org, right-click and choose "Show address", and copy the two numbers.
+Visitors choose a route above the map: the glögg tour (stops in `script.js`, path in `tour-path.js`) or the Galterö, Vrångö and city trips (`routes.js`). The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it needs an internet connection (if it can't load, the stops are still listed under the map). The stops are in `script.js` (`STOPS`), each with a name, text, picture and latitude/longitude. To move a stop or add one, find the spot on openstreetmap.org, right-click and choose "Show address", and copy the two numbers.
 
 ## The wish list page
 

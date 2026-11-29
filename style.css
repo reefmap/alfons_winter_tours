@@ -95,6 +95,20 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
   padding: 0.7rem 1rem; background: #fff6e0; border-left: 5px solid var(--saffron); border-radius: 8px;
   font-family: system-ui, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
+.route-picker { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.2rem; }
+.route-button {
+  padding: 0.55rem 1.1rem; border: 2px solid #d9c9b0; border-radius: 999px; background: #fffdf9;
+  font: bold 0.95rem system-ui, sans-serif; color: var(--sea); cursor: pointer;
+}
+.route-button:hover { border-color: var(--red); color: var(--red); }
+.route-button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1rem; }
+.map-legend span::before {
+  content: ""; display: inline-block; width: 2.2rem; height: 0; margin-right: 0.45rem; vertical-align: middle;
+  border-top: 4px dashed var(--red);
+}
+.map-legend .legend-ferry::before { border-top: 4px dotted #1f6fb2; }
+.map-legend .legend-tram::before { border-top-color: #2e7d32; }
 .map-offline { padding: 2rem; font-family: system-ui, sans-serif; }
 .stop-marker {
   display: flex; align-items: center; justify-content: center;
