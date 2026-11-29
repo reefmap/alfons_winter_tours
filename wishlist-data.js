@@ -5,7 +5,7 @@
 
 const WISHLIST = {
   title: "Wish list",
-  intro: "Pick something from the list and chip in with any of the amounts. Every contribution helps!",
+  intro: "This year's wish is a gaming laptop. Chip in with any of the amounts. Every contribution helps!",
 
   // Amounts people can choose for any item (kr)
   amounts: [50, 100, 250, 500],
@@ -21,8 +21,6 @@ const WISHLIST = {
 
   // price = a short note on what it costs (prices checked in Swedish shops, 29 Nov 2026)
   items: [
-    { name: "EarPods / headphones", icon: "🎧", goal: 500, raised: 0,
-      price: "About 500 kr. Apple EarPods 229–269 kr, JBL wireless in-ear about 490 kr, AirPods 4 about 1,340–1,550 kr." },
     { name: "Gaming laptop", icon: "💻", goal: 7500, raised: 0,
       price: "About 7,500 kr, for a good used gaming laptop or a budget new one." },
   ],
