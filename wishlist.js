@@ -12,63 +12,86 @@
   document.getElementById("wl-title").textContent = W.title;
   document.getElementById("wl-intro").textContent = W.intro;
 
-  const grid = document.getElementById("wl-grid");
   const dialog = document.getElementById("wl-dialog");
+  const chooseBox = document.getElementById("wl-d-choose");
   const amountsBox = document.getElementById("wl-d-amounts");
+  const sendStep = document.getElementById("wl-d-send");
   const bankBox = document.getElementById("wl-d-bank");
   const hasBank = Boolean(W.bank.account && W.bank.clearing && W.bank.name);
 
-  W.items.forEach((item) => {
-    const raised = Math.max(0, item.raised || 0);
-    const pct = item.goal > 0 ? Math.min(100, Math.round((raised / item.goal) * 100)) : 0;
-    const done = item.goal > 0 && raised >= item.goal;
+  // ---- The laptop: chip in any amount ----
+  const L = W.laptop;
+  const raised = Math.max(0, L.raised || 0);
+  const pct = L.goal > 0 ? Math.min(100, Math.round((raised / L.goal) * 100)) : 0;
+  const funded = L.goal > 0 && raised >= L.goal;
 
-    const card = el("article", "wl-card" + (done ? " wl-done" : ""));
-    card.appendChild(el("div", "wl-icon", item.icon || "🎁"));
-    card.appendChild(el("h3", null, item.name));
-    if (item.price) card.appendChild(el("p", "wl-price", item.price));
+  const lap = el("article", "wl-card wl-feature" + (funded ? " wl-done" : ""));
+  const lapHead = el("div", "wl-feature-head");
+  lapHead.appendChild(el("div", "wl-icon", L.icon || "💻"));
+  const lapText = el("div");
+  lapText.appendChild(el("h3", null, L.name));
+  if (L.note) lapText.appendChild(el("p", "wl-price", L.note));
+  lapHead.appendChild(lapText);
+  lap.appendChild(lapHead);
 
-    if (item.options) {
-      if (item.note) card.appendChild(el("p", "wl-note", item.note));
-      const ul = el("ul", "wl-options");
-      item.options.forEach((o) => ul.appendChild(el("li", null, o)));
-      card.appendChild(ul);
-    }
+  const bar = el("div", "wl-bar");
+  bar.setAttribute("role", "progressbar");
+  bar.setAttribute("aria-valuemin", "0");
+  bar.setAttribute("aria-valuemax", String(L.goal));
+  bar.setAttribute("aria-valuenow", String(Math.min(raised, L.goal)));
+  bar.setAttribute("aria-label", `${L.name}: ${kr(raised)} of ${kr(L.goal)} raised`);
+  const fill = el("div", "wl-fill");
+  fill.style.width = pct + "%";
+  bar.appendChild(fill);
+  lap.appendChild(bar);
+  lap.appendChild(el("p", "wl-raised", funded ? `Fully funded! ${kr(raised)} raised` : `${kr(raised)} of ${kr(L.goal)} raised`));
 
-    const bar = el("div", "wl-bar");
-    bar.setAttribute("role", "progressbar");
-    bar.setAttribute("aria-valuemin", "0");
-    bar.setAttribute("aria-valuemax", String(item.goal));
-    bar.setAttribute("aria-valuenow", String(Math.min(raised, item.goal)));
-    bar.setAttribute("aria-label", `${item.name}: ${kr(raised)} of ${kr(item.goal)} raised`);
-    const fill = el("div", "wl-fill");
-    fill.style.width = pct + "%";
-    bar.appendChild(fill);
-    card.appendChild(bar);
-    card.appendChild(el("p", "wl-raised", done ? `Fully funded! ${kr(raised)} raised` : `${kr(raised)} of ${kr(item.goal)} raised`));
+  const lapBtn = el("button", "button", funded ? "Fully funded" : "Chip in");
+  lapBtn.type = "button";
+  lapBtn.disabled = funded;
+  lapBtn.addEventListener("click", () => openDialog({ name: L.name, icon: L.icon, amounts: L.amounts }));
+  lap.appendChild(lapBtn);
+  document.getElementById("wl-laptop").appendChild(lap);
 
-    const btn = el("button", "button", done ? "Fully funded" : "Chip in");
+  // ---- Small gifts: give the whole thing ----
+  const grid = document.getElementById("wl-grid");
+  W.gifts.forEach((g) => {
+    const card = el("article", "wl-card" + (g.given ? " wl-done" : ""));
+    card.appendChild(el("div", "wl-icon", g.icon || "🎁"));
+    card.appendChild(el("h3", null, g.name));
+    card.appendChild(el("p", "wl-gift-price", kr(g.price)));
+    if (g.note) card.appendChild(el("p", "wl-price", g.note));
+    const btn = el("button", "button", g.given ? "Already given" : "Give this");
     btn.type = "button";
-    btn.disabled = done;
-    btn.addEventListener("click", () => openDialog(item));
+    btn.disabled = Boolean(g.given);
+    btn.addEventListener("click", () => openDialog({ name: g.name, icon: g.icon, fixed: g.price }));
     card.appendChild(btn);
     grid.appendChild(card);
   });
 
-  function openDialog(item) {
-    document.getElementById("wl-d-icon").textContent = item.icon || "🎁";
-    document.getElementById("wl-d-title").textContent = item.name;
+  // ---- Dialog ----
+  function openDialog(w) {
+    document.getElementById("wl-d-icon").textContent = w.icon || "🎁";
+    document.getElementById("wl-d-title").textContent = w.name;
     amountsBox.innerHTML = "";
-    W.amounts.forEach((a, i) => {
-      const b = el("button", "amount" + (i === 1 ? " active" : ""), kr(a));
-      b.type = "button";
-      b.addEventListener("click", () => {
-        amountsBox.querySelectorAll(".amount").forEach((x) => x.classList.toggle("active", x === b));
-        showBank(item, a);
+    if (w.fixed) {
+      chooseBox.hidden = true;
+      sendStep.textContent = "Send it by bank transfer";
+      showBank(w, w.fixed);
+    } else {
+      chooseBox.hidden = false;
+      sendStep.textContent = "2. Send it by bank transfer";
+      w.amounts.forEach((a, i) => {
+        const b = el("button", "amount" + (i === 1 ? " active" : ""), kr(a));
+        b.type = "button";
+        b.addEventListener("click", () => {
+          amountsBox.querySelectorAll(".amount").forEach((x) => x.classList.toggle("active", x === b));
+          showBank(w, a);
+        });
+        amountsBox.appendChild(b);
       });
-      amountsBox.appendChild(b);
-    });
-    showBank(item, W.amounts[1] ?? W.amounts[0]);
+      showBank(w, w.amounts[1] ?? w.amounts[0]);
+    }
     dialog.showModal();
   }
 
@@ -79,10 +102,10 @@
     return p;
   }
 
-  function showBank(item, amount) {
+  function showBank(w, amount) {
     bankBox.innerHTML = "";
     if (!hasBank) {
-      bankBox.appendChild(el("p", "wl-coming", `Bank details coming soon. You chose ${kr(amount)} for ${item.name}.`));
+      bankBox.appendChild(el("p", "wl-coming", `Bank details coming soon. ${kr(amount)} for ${w.name}.`));
       return;
     }
     bankBox.appendChild(row("Amount", kr(amount)));
@@ -90,7 +113,7 @@
     if (W.bank.bank) bankBox.appendChild(row("Bank", W.bank.bank));
     bankBox.appendChild(row("Clearing number", W.bank.clearing));
     bankBox.appendChild(row("Account number", W.bank.account));
-    bankBox.appendChild(row("Reference", item.name));
+    bankBox.appendChild(row("Reference", w.name));
     bankBox.appendChild(el("p", "small", "Please use the reference so we know what your gift is for. Thank you!"));
   }
 })();

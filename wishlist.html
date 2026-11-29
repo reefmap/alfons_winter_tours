@@ -25,7 +25,15 @@
 <main class="section">
   <h1 id="wl-title" class="wl-title">Wish list</h1>
   <p id="wl-intro" class="lead"></p>
-  <div id="wl-grid" class="wl-grid"></div>
+  <section class="wl-section" aria-labelledby="wl-laptop-h">
+    <h2 id="wl-laptop-h">Chip in for the gaming laptop</h2>
+    <div id="wl-laptop"></div>
+  </section>
+
+  <section class="wl-section" aria-labelledby="wl-gifts-h">
+    <h2 id="wl-gifts-h">Or give a small gift</h2>
+    <div id="wl-grid" class="wl-grid"></div>
+  </section>
   <p class="small">Amounts raised are updated by hand, so new contributions can take a little while to show.</p>
 </main>
 
@@ -35,9 +43,11 @@
   </form>
   <p class="wl-d-icon" id="wl-d-icon"></p>
   <h2 id="wl-d-title"></h2>
-  <p class="wl-d-step">1. Choose an amount</p>
-  <div class="donate-amounts" id="wl-d-amounts" role="group" aria-label="Choose an amount"></div>
-  <p class="wl-d-step">2. Send it by bank transfer</p>
+  <div id="wl-d-choose">
+    <p class="wl-d-step">1. Choose an amount</p>
+    <div class="donate-amounts" id="wl-d-amounts" role="group" aria-label="Choose an amount"></div>
+  </div>
+  <p class="wl-d-step" id="wl-d-send">2. Send it by bank transfer</p>
   <div id="wl-d-bank" class="wl-bank"></div>
 </dialog>
 

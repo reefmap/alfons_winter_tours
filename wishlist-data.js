@@ -1,16 +1,17 @@
 // ---- Wish list: edit this file, then republish ---------------------------
 //
-// goal   = the target amount in kronor (rough estimates: please check them)
-// raised = how much has come in so far. Update this by hand when money arrives.
+// Two kinds of wish:
+//   gifts  = small things. Someone gives the whole item (pays its price).
+//            Set given: true once someone has taken it.
+//   laptop = the big wish. People chip in any of the amounts below.
+//            Update raised by hand when money arrives.
+// Prices were checked in Swedish shops on 29 Nov 2026.
 
 const WISHLIST = {
   title: "Wish list",
-  intro: "This year's wish is a gaming laptop. Chip in with any of the amounts. Every contribution helps!",
+  intro: "Give one of the small gifts, or chip in towards the gaming laptop. Every contribution helps!",
 
-  // Amounts people can choose for any item (kr)
-  amounts: [50, 100, 250, 500],
-
-  // Bank details for contributions. Leave empty until you add your real details:
+  // Bank details for gifts and contributions. Leave empty until you add your real details:
   // the page then says "coming soon" instead of showing an account number.
   bank: {
     name: "",          // account holder, e.g. "Anna Svensson"
@@ -19,9 +20,28 @@ const WISHLIST = {
     account: "",       // account number
   },
 
-  // price = a short note on what it costs (prices checked in Swedish shops, 29 Nov 2026)
-  items: [
-    { name: "Gaming laptop", icon: "💻", goal: 7500, raised: 0,
-      price: "About 7,500 kr, for a good used gaming laptop or a budget new one." },
+  // Small gifts: one person gives the whole thing at this price
+  gifts: [
+    { name: "Wool socks", icon: "🧦", price: 150, given: false,
+      note: "Merino socks 99–149 kr (Lindex, Naturkompaniet)." },
+    { name: "Pyjamas", icon: "🛌", price: 300, given: false,
+      note: "Lindex 229 kr, KappAhl 279–499 kr." },
+    { name: "Liseberg annual pass", icon: "🎢", price: 400, given: false,
+      note: "Liseberg Pass (entry) 395 kr. With unlimited rides (Gold Pass) 2,595 kr." },
+    { name: "Pocket knife", icon: "🧰", price: 450, given: false,
+      note: "Victorinox Spartan 343–459 kr." },
+    { name: "EarPods / headphones", icon: "🎧", price: 500, given: false,
+      note: "Apple EarPods 229–269 kr, JBL wireless in-ear about 490 kr." },
+    { name: "Xbox One controller", icon: "🎮", price: 600, given: false,
+      note: "Official controller 549–699 kr (Power, Webhallen)." },
+    { name: "Spotify Premium (1 year)", icon: "🎵", price: 1800, given: false,
+      note: "149 kr a month. Six months would be about 900 kr." },
   ],
+
+  // The big wish: people chip in towards it
+  laptop: {
+    name: "Gaming laptop", icon: "💻", goal: 7500, raised: 0,
+    note: "About 7,500 kr, for a good used gaming laptop or a budget new one.",
+    amounts: [50, 100, 250, 500],   // amounts people can choose
+  },
 };
