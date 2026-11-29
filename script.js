@@ -99,7 +99,10 @@ if (window.L) {
   }).addTo(map);
 
   const points = STOPS.map((s) => [s.lat, s.lng]);
-  L.polyline([...points, points[0]], { color: "#a3322a", weight: 4, dashArray: "8 10", opacity: 0.85 }).addTo(map);
+  // Walking route along the real paths (tour-path.js); straight lines between stops if it's missing
+  const path = (typeof TOUR_PATH !== "undefined" && TOUR_PATH.length) ? TOUR_PATH : [...points, points[0]];
+  L.polyline(path, { color: "#ffffff", weight: 8, opacity: 0.7 }).addTo(map);
+  L.polyline(path, { color: "#a3322a", weight: 4, dashArray: "8 8", opacity: 0.95 }).addTo(map);
 
   STOPS.forEach((s, i) => {
     const icon = L.divIcon({ className: "stop-marker", html: String(i + 1), iconSize: [36, 36], iconAnchor: [18, 18] });
