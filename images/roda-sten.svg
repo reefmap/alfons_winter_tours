@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Cartoon of four happy friends on a crisp winter day at Röda Sten in Gothenburg: high across the top of the picture a huge grey steel suspension bridge with two tall pylons and long sweeping main cables carries its deck far above the wide river that leads out to sea. Directly under the bridge on the riverbank stands an old tall red-brick boiler house with arched windows, a tall brick chimney and bright abstract graffiti murals of swirls, blobs and zigzags on its lower walls. The friends walk along the snowy quayside path towards a big rounded boulder painted bright red at the water's edge: one points up at the bridge, one takes a photo with a phone, one waves at a small white-and-yellow ferry passing on the river, and the last one is laughing. Far out at sea two ships sit on the horizon under a pale low winter sun, with gulls and light snowfall">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fbce0"/>
+      <stop offset="0.6" stop-color="#dfe2ea"/>
+      <stop offset="1" stop-color="#fbe6cc"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9c3d6"/>
+      <stop offset="1" stop-color="#5f88a8"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a4a"/>
+      <stop offset="1" stop-color="#c4221f"/>
+    </linearGradient>
+    <radialGradient id="sunglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3d0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff3d0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brick" width="28" height="14" patternUnits="userSpaceOnUse">
+      <rect width="28" height="14" fill="#b4583f"/>
+      <path d="M0 0.5 H28 M0 7.5 H28 M14 0 V7 M0.5 7 V14 M27.5 7 V14" stroke="#99462f" stroke-width="1.2"/>
+    </pattern>
+    <clipPath id="muralwall">
+      <rect x="34" y="338" width="224" height="120"/>
+    </clipPath>
+
+    <!-- Cartoon face: big round head, large white eyes looking right, happy open mouth -->
+    <g id="face">
+      <circle r="25" style="fill:var(--skin)"/>
+      <ellipse cx="-8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <ellipse cx="8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <circle cx="-5" cy="-1" r="2.6" fill="#1d1d24"/>
+      <circle cx="11" cy="-1" r="2.6" fill="#1d1d24"/>
+      <path d="M-8 12 q8 9 16 0 z" fill="#5a1f22"/>
+      <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+      <circle cx="17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+    </g>
+
+    <!-- Face looking up and to the right, for the friend admiring the bridge -->
+    <g id="face-up">
+      <circle r="25" style="fill:var(--skin)"/>
+      <ellipse cx="-8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <ellipse cx="8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <circle cx="-4" cy="-7" r="2.6" fill="#1d1d24"/>
+      <circle cx="12" cy="-7" r="2.6" fill="#1d1d24"/>
+      <ellipse cx="2" cy="13" rx="6" ry="5" fill="#5a1f22"/>
+      <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+      <circle cx="17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+    </g>
+
+    <!-- Laughing face: squeezed happy eyes and a big open mouth -->
+    <g id="face-laugh">
+      <circle r="25" style="fill:var(--skin)"/>
+      <path d="M-15 -3 q7 -9 14 0 M1 -3 q7 -9 14 0" stroke="#1d1d24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M-11 6 q11 17 22 0 z" fill="#5a1f22"/>
+      <path d="M-6 11 q6 5 12 0 z" fill="#ff8a8a"/>
+      <circle cx="-17" cy="8" r="4" fill="#f08a8a" opacity="0.6"/>
+      <circle cx="17" cy="8" r="4" fill="#f08a8a" opacity="0.6"/>
+    </g>
+
+    <!-- Walking body facing right, mid-stride: back arm swung back, back foot pushing off,
+         front foot landing on the heel, scarf tail fluttering behind. The front arm is drawn per person. -->
+    <g id="walk">
+      <path d="M-12 24 Q-22 36 -30 44" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+      <circle cx="-31" cy="46" r="6" style="fill:var(--hat)"/>
+      <path d="M-5 50 L-18 78 M6 50 L20 77" stroke="#2b2b35" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="-19" cy="81" rx="9" ry="5" fill="#3b2a22" transform="rotate(22 -19 81)"/>
+      <ellipse cx="24" cy="81" rx="9" ry="5" fill="#3b2a22" transform="rotate(-14 24 81)"/>
+      <rect x="-17" y="14" width="34" height="42" rx="12" style="fill:var(--coat)"/>
+      <path d="M-12 16 q-14 2 -24 12 q12 0 22 -4 z" style="fill:var(--scarf)"/>
+      <rect x="-15" y="14" width="30" height="8" rx="4" style="fill:var(--scarf)"/>
+    </g>
+
+    <!-- Arched window with pale glass and white frame, origin at the bottom left -->
+    <g id="archwin">
+      <path d="M0 0 V-30 a11 11 0 0 1 22 0 V0 Z" fill="#c9d8e8" stroke="#f3e6da" stroke-width="3"/>
+      <path d="M11 0 V-41 M0 -18 H22" stroke="#f3e6da" stroke-width="2"/>
+      <path d="M-3 2 h28" stroke="#8c3c28" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Small generic passenger ferry sailing left: white hull with a yellow band and funnel, no markings.
+         Origin at the waterline in the middle of the hull. -->
+    <g id="ferry">
+      <path d="M-66 -20 L62 -20 L58 0 L-54 0 Z" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M-62.4 -14 L60.8 -14 L60 -10 L-60 -10 Z" fill="#ffd23f"/>
+      <path d="M-56.4 -4 L58.8 -4 L58 0 L-54 0 Z" fill="#2c3e57"/>
+      <rect x="-44" y="-36" width="90" height="16" rx="3" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <g fill="#2c4a6b">
+        <rect x="-38" y="-32" width="8" height="7" rx="2"/><rect x="-26" y="-32" width="8" height="7" rx="2"/>
+        <rect x="-14" y="-32" width="8" height="7" rx="2"/><rect x="-2" y="-32" width="8" height="7" rx="2"/>
+        <rect x="10" y="-32" width="8" height="7" rx="2"/><rect x="22" y="-32" width="8" height="7" rx="2"/>
+        <rect x="34" y="-32" width="8" height="7" rx="2"/>
+      </g>
+      <rect x="-36" y="-48" width="34" height="12" rx="3" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <g fill="#2c4a6b">
+        <rect x="-33" y="-45" width="7" height="5" rx="1.5"/><rect x="-23" y="-45" width="7" height="5" rx="1.5"/>
+        <rect x="-13" y="-45" width="7" height="5" rx="1.5"/>
+      </g>
+      <path d="M-19 -48 V-60" stroke="#1d1d24" stroke-width="2" stroke-linecap="round"/>
+      <rect x="14" y="-50" width="12" height="14" fill="#ffd23f" stroke="#1d1d24" stroke-width="1.2"/>
+      <rect x="14" y="-53" width="12" height="4" fill="#2b2b35"/>
+    </g>
+
+    <!-- Distant cargo ship silhouette, origin at the waterline in the middle -->
+    <g id="ship">
+      <path d="M-40 -8 H40 L34 0 H-36 Z" fill="#5d6a7c"/>
+      <rect x="-30" y="-15" width="44" height="7" fill="#c0625a"/>
+      <rect x="-14" y="-15" width="10" height="7" fill="#d9b25a"/>
+      <rect x="20" y="-20" width="14" height="12" fill="#eef0f4"/>
+      <rect x="26" y="-25" width="5" height="5" fill="#5d6a7c"/>
+    </g>
+  </defs>
+
+  <!-- soft winter sky and a pale low sun -->
+  <rect width="800" height="310" fill="url(#sky)"/>
+  <circle cx="480" cy="250" r="70" fill="url(#sunglow)"/>
+  <circle cx="480" cy="250" r="28" fill="#fff4d6"/>
+
+  <!-- gulls -->
+  <g stroke="#3b3b48" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M360 210 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M408 196 q6 -6 12 0 q6 -6 12 0"/>
+    <path d="M690 210 q7 -7 14 0 q7 -7 14 0"/>
+    <path d="M300 60 q6 -6 12 0 q6 -6 12 0"/>
+    <path d="M720 40 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+
+  <!-- the far shore across the river, with the open sea on the right -->
+  <path d="M0 302 V264 Q60 252 130 258 Q210 246 290 258 Q370 268 440 302 Z" fill="#9aa2b6"/>
+  <path d="M8 262 Q60 254 130 260 Q210 250 290 260 Q330 265 360 272 Q300 266 250 266 Q170 262 120 266 Q60 264 8 262 Z" fill="#ffffff"/>
+  <g fill="#8890a6">
+    <rect x="300" y="270" width="18" height="14"/><rect x="322" y="276" width="14" height="10"/>
+    <rect x="60" y="270" width="22" height="16"/><rect x="88" y="274" width="14" height="12"/>
+  </g>
+  <path d="M120 300 V240 M100 240 H160 M150 240 V256" stroke="#8890a6" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- the wide river leading out to sea -->
+  <rect y="300" width="800" height="160" fill="url(#river)"/>
+  <path d="M440 301 H800" stroke="#8aa8c0" stroke-width="2"/>
+  <!-- two ships far out at sea -->
+  <use href="#ship" transform="translate(700 301) scale(0.6)"/>
+  <use href="#ship" transform="translate(560 302) scale(0.35)"/>
+  <!-- sun glitter on the water -->
+  <g stroke="#fff0cf" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+    <path d="M456 312 h48 M466 326 h28 M450 340 h40 M472 354 h22"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5">
+    <path d="M300 330 h50 M640 340 h40 M560 372 h60 M300 380 h40 M700 420 h60 M330 430 h50"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="380" cy="318" rx="14" ry="3"/>
+    <ellipse cx="720" cy="372" rx="10" ry="2.5"/>
+  </g>
+
+  <!-- ===== the great suspension bridge across the top ===== -->
+  
+  <g stroke="#5d6573" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M184 336 L190 18 L198 18 L196 336 Z" fill="#8b95a3"/>
+    <path d="M204 336 L202 18 L210 18 L216 336 Z" fill="#78828f"/>
+    <rect x="188" y="16" width="24" height="12" rx="2" fill="#8b95a3"/>
+    <rect x="189" y="86" width="22" height="9" fill="#8b95a3"/>
+    <rect x="186" y="176" width="28" height="9" fill="#8b95a3"/>
+    <rect x="185" y="250" width="30" height="8" fill="#8b95a3"/>
+  </g>
+  <path d="M190 16 q10 -6 20 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <g stroke="#5d6573" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M584 336 L590 18 L598 18 L596 336 Z" fill="#8b95a3"/>
+    <path d="M604 336 L602 18 L610 18 L616 336 Z" fill="#78828f"/>
+    <rect x="588" y="16" width="24" height="12" rx="2" fill="#8b95a3"/>
+    <rect x="589" y="86" width="22" height="9" fill="#8b95a3"/>
+    <rect x="586" y="176" width="28" height="9" fill="#8b95a3"/>
+    <rect x="585" y="250" width="30" height="8" fill="#8b95a3"/>
+  </g>
+  <path d="M590 16 q10 -6 20 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- concrete footing of the far pylon in the river -->
+  <rect x="578" y="328" width="44" height="12" rx="2" fill="#a7acb5" stroke="#5d6573" stroke-width="1.2"/>
+  <!-- vertical hangers from the main cables down to the deck -->
+  <path d="M20 105.0 V150 M40 96.5 V150 M60 87.8 V150 M80 78.9 V150 M100 70.0 V150 M120 60.9 V150 M140 51.8 V150 M160 42.5 V150 M180 33.0 V150 M220 45.2 V150 M240 64.5 V150 M260 81.6 V150 M280 96.5 V150 M300 109.0 V150 M320 119.3 V150 M340 127.2 V150 M360 132.9 V150 M380 136.4 V150 M400 137.5 V150 M420 136.4 V150 M440 132.9 V150 M460 127.2 V150 M480 119.3 V150 M500 109.0 V150 M520 96.5 V150 M540 81.6 V150 M560 64.5 V150 M580 45.2 V150 M620 33.0 V150 M640 42.5 V150 M660 51.8 V150 M680 60.9 V150 M700 70.0 V150 M720 78.9 V150 M740 87.8 V150 M760 96.5 V150 M780 105.0 V150" stroke="#6d7684" stroke-width="1.6"/>
+  <!-- the long sweeping main cables -->
+  <path d="M0 112 Q100 70 200 22 Q400 250 600 22 Q700 70 800 112" stroke="#4f5764" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M0 112 Q100 70 200 22 Q400 250 600 22 Q700 70 800 112" stroke="#aab2bd" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- the deck high above the water, with a steel truss beneath -->
+  <path d="M0 164 L10 174 L20 164 M20 164 L30 174 L40 164 M40 164 L50 174 L60 164 M60 164 L70 174 L80 164 M80 164 L90 174 L100 164 M100 164 L110 174 L120 164 M120 164 L130 174 L140 164 M140 164 L150 174 L160 164 M160 164 L170 174 L180 164 M180 164 L190 174 L200 164 M200 164 L210 174 L220 164 M220 164 L230 174 L240 164 M240 164 L250 174 L260 164 M260 164 L270 174 L280 164 M280 164 L290 174 L300 164 M300 164 L310 174 L320 164 M320 164 L330 174 L340 164 M340 164 L350 174 L360 164 M360 164 L370 174 L380 164 M380 164 L390 174 L400 164 M400 164 L410 174 L420 164 M420 164 L430 174 L440 164 M440 164 L450 174 L460 164 M460 164 L470 174 L480 164 M480 164 L490 174 L500 164 M500 164 L510 174 L520 164 M520 164 L530 174 L540 164 M540 164 L550 174 L560 164 M560 164 L570 174 L580 164 M580 164 L590 174 L600 164 M600 164 L610 174 L620 164 M620 164 L630 174 L640 164 M640 164 L650 174 L660 164 M660 164 L670 174 L680 164 M680 164 L690 174 L700 164 M700 164 L710 174 L720 164 M720 164 L730 174 L740 164 M740 164 L750 174 L760 164 M760 164 L770 174 L780 164 M780 164 L790 174 L800 164" stroke="#6d7684" stroke-width="2" fill="none"/>
+  <rect x="-2" y="164" width="804" height="10" fill="none" stroke="#6d7684" stroke-width="2"/>
+  <rect x="-2" y="148" width="804" height="17" fill="#9aa3af" stroke="#4f5764" stroke-width="1.4"/>
+  <path d="M0 153 H800" stroke="#b9c0ca" stroke-width="2"/>
+  <path d="M0 144 H800" stroke="#5d6573" stroke-width="2"/>
+  <path d="M6 144 V148 M18 144 V148 M30 144 V148 M42 144 V148 M54 144 V148 M66 144 V148 M78 144 V148 M90 144 V148 M102 144 V148 M114 144 V148 M126 144 V148 M138 144 V148 M150 144 V148 M162 144 V148 M174 144 V148 M186 144 V148 M198 144 V148 M210 144 V148 M222 144 V148 M234 144 V148 M246 144 V148 M258 144 V148 M270 144 V148 M282 144 V148 M294 144 V148 M306 144 V148 M318 144 V148 M330 144 V148 M342 144 V148 M354 144 V148 M366 144 V148 M378 144 V148 M390 144 V148 M402 144 V148 M414 144 V148 M426 144 V148 M438 144 V148 M450 144 V148 M462 144 V148 M474 144 V148 M486 144 V148 M498 144 V148 M510 144 V148 M522 144 V148 M534 144 V148 M546 144 V148 M558 144 V148 M570 144 V148 M582 144 V148 M594 144 V148 M606 144 V148 M618 144 V148 M630 144 V148 M642 144 V148 M654 144 V148 M666 144 V148 M678 144 V148 M690 144 V148 M702 144 V148 M714 144 V148 M726 144 V148 M738 144 V148 M750 144 V148 M762 144 V148 M774 144 V148 M786 144 V148 M798 144 V148" stroke="#5d6573" stroke-width="1.2"/>
+  <path d="M0 147 q40 -5 80 -1 q60 -4 120 0 q80 -5 160 -1 q90 -4 180 0 q70 -5 140 -1 q60 -4 120 0" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- ===== the old red-brick boiler house under the bridge ===== -->
+  <!-- tall brick chimney with pale bands -->
+  <path d="M68 210 L74 90 L96 90 L102 210 Z" fill="url(#brick)" stroke="#6e3020" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="71" y="84" width="28" height="9" rx="2" fill="#8c3c28" stroke="#6e3020" stroke-width="1.2"/>
+  <path d="M73 112 H97 M72 150 H98" stroke="#e8d6c6" stroke-width="4"/>
+  <path d="M72 86 q13 -6 26 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M86 80 q-8 -10 0 -20 q8 -10 0 -20"/>
+  </g>
+  <!-- main hall with a low pitched roof -->
+  <rect x="34" y="204" width="224" height="254" fill="url(#brick)" stroke="#6e3020" stroke-width="1.4"/>
+  <path d="M28 206 L146 178 L264 206 Z" fill="#5b4a4a" stroke="#3b3034" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M34 203 L146 177 L258 203 L240 205 L146 184 L52 205 Z" fill="#ffffff"/>
+  <rect x="30" y="204" width="232" height="8" fill="#8c3c28"/>
+  <!-- tall arched windows, upper row -->
+  <use href="#archwin" transform="translate(50 284)"/>
+  <use href="#archwin" transform="translate(92 284)"/>
+  <use href="#archwin" transform="translate(134 284)"/>
+  <use href="#archwin" transform="translate(176 284)"/>
+  <use href="#archwin" transform="translate(218 284)"/>
+  <!-- smaller arched windows, second row -->
+  <use href="#archwin" transform="translate(56 330) scale(0.7)"/>
+  <use href="#archwin" transform="translate(98 330) scale(0.7)"/>
+  <use href="#archwin" transform="translate(182 330) scale(0.7)"/>
+  <use href="#archwin" transform="translate(224 330) scale(0.7)"/>
+  <!-- colourful abstract graffiti murals on the lower walls: shapes and swirls only -->
+  <g clip-path="url(#muralwall)">
+    <path d="M30 400 Q50 350 100 362 Q140 372 128 408 Q118 444 70 440 Q26 436 30 400 Z" fill="#ff5fa2"/>
+    <path d="M110 458 Q140 380 200 390 Q250 400 262 360 V460 Z" fill="#2fbfa8"/>
+    <circle cx="214" cy="372" r="22" fill="#ffd23f"/>
+    <circle cx="214" cy="372" r="12" fill="none" stroke="#ff8a3d" stroke-width="5"/>
+    <path d="M70 402 m0 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0" stroke="#7b4fa0" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M34 350 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12 l14 12 l14 -12" stroke="#5cb84a" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M150 410 q14 -18 30 0 q16 18 32 0 q14 -18 30 0" stroke="#4d96ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M40 458 q10 -24 26 -6 q14 -26 30 -2 q8 -14 18 8 Z" fill="#ffd23f"/>
+    <g fill="#ffffff"><circle cx="112" cy="378" r="3"/><circle cx="124" cy="388" r="2.5"/><circle cx="244" cy="398" r="3"/><circle cx="182" cy="440" r="3"/></g>
+    <g fill="#1d1d24" opacity="0.7"><circle cx="56" cy="384" r="2.5"/><circle cx="238" cy="430" r="2.5"/><circle cx="160" cy="370" r="2.5"/></g>
+    <path d="M232 344 v18 q0 6 4 6 q4 0 4 -6 v-18 Z" fill="#ff5fa2"/>
+  </g>
+  <!-- arched wooden doorway -->
+  <path d="M130 458 V414 a16 16 0 0 1 32 0 V458 Z" fill="#4a2f2a" stroke="#2b1c18" stroke-width="1.4"/>
+  <path d="M146 400 V458" stroke="#2b1c18" stroke-width="1.6"/>
+  <circle cx="140" cy="432" r="2" fill="#ffd23f"/><circle cx="152" cy="432" r="2" fill="#ffd23f"/>
+
+  <!-- the quay edge -->
+  <rect x="258" y="440" width="542" height="18" fill="#7a7686"/>
+  <rect x="258" y="438" width="542" height="5" fill="#a19dab"/>
+  <path d="M300 440 v-8 q0 -4 6 -4 q6 0 6 4 v8 z" fill="#3b3440"/>
+
+  <!-- granite rocks at the water's edge with the bright red stone -->
+  <path d="M620 460 Q630 430 680 432 Q740 426 800 434 V460 Z" fill="#8f9fab"/>
+  <path d="M630 446 Q660 434 700 436 Q670 440 640 450 Z" fill="#b5c1ca"/>
+  <ellipse cx="716" cy="458" rx="78" ry="7" fill="#4f5764" opacity="0.3"/>
+  <path d="M652 456 Q640 404 690 386 Q740 370 776 396 Q796 420 784 456 Z" fill="url(#stone)" stroke="#1d1d24" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M668 420 Q676 398 704 392 Q688 404 680 424 Z" fill="#ff9a8a" opacity="0.8"/>
+  <path d="M760 412 Q774 428 772 450 Q762 432 752 424 Z" fill="#8f1716" opacity="0.5"/>
+  <path d="M694 386 Q716 376 742 379 Q756 383 764 390 Q740 386 718 388 Q704 389 694 386 Z" fill="#ffffff"/>
+  <path d="M632 460 q20 -10 40 -2 q-20 6 -40 2 Z M760 452 q20 -8 40 -2 v4 q-20 4 -40 -2 Z" fill="#ffffff"/>
+
+  <!-- the snowy quayside path -->
+  <rect y="458" width="800" height="142" fill="#d9d3cc"/>
+  <path d="M0 458 H800" stroke="#b8b0a8" stroke-width="2"/>
+  <g stroke="#c6beb6" stroke-width="2" stroke-linecap="round">
+    <path d="M0 520 H800 M120 458 V520 M360 520 V600 M600 458 V520"/>
+  </g>
+  <g fill="#ffffff">
+    <ellipse cx="60" cy="476" rx="40" ry="7"/>
+    <ellipse cx="200" cy="590" rx="50" ry="7"/>
+    <ellipse cx="520" cy="586" rx="40" ry="6"/>
+    <ellipse cx="730" cy="584" rx="54" ry="8"/>
+    <ellipse cx="660" cy="480" rx="30" ry="5"/>
+  </g>
+  <!-- footprints in the snow behind the walkers -->
+  <g fill="#c4b2a6">
+    <ellipse cx="120" cy="552" rx="5" ry="2.5"/><ellipse cx="156" cy="546" rx="5" ry="2.5"/>
+    <ellipse cx="192" cy="550" rx="5" ry="2.5"/>
+  </g>
+
+  <!-- the ferry passing on the river with its wake -->
+  <ellipse cx="432" cy="403" rx="46" ry="3" fill="#4f7d9c" opacity="0.4"/>
+  <use href="#ferry" transform="translate(430 402) scale(0.7)"/>
+  <g stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M474 400 q14 2 30 1 M472 404 q18 4 34 8"/>
+    <path d="M390 401 q-8 -2 -14 0 M392 404 q-8 2 -16 5"/>
+  </g>
+
+  <!-- shadows of the walkers -->
+  <g fill="#6f6a7a" opacity="0.22">
+    <ellipse cx="272" cy="544" rx="32" ry="5"/>
+    <ellipse cx="372" cy="544" rx="32" ry="5"/>
+    <ellipse cx="472" cy="544" rx="32" ry="5"/>
+    <ellipse cx="572" cy="544" rx="32" ry="5"/>
+  </g>
+
+  <!-- ===== four friends walking along the quay towards the red stone ===== -->
+
+  <!-- last in line: laughing, earflap hat -->
+  <g transform="translate(270 458)" style="--skin:#f6d6bd;--coat:#7b4fa0;--hat:#ffffff;--scarf:#4d96ff">
+    <use href="#walk"/>
+    <circle cx="-31" cy="46" r="6" style="fill:var(--hat)" stroke="#d6dbe2" stroke-width="1"/>
+    <use href="#face-laugh" transform="translate(2 -6)"/>
+    <path d="M-23 -14 q25 -42 50 0 z" fill="#4d96ff"/>
+    <rect x="-26" y="-17" width="9" height="22" rx="4.5" fill="#4d96ff"/>
+    <rect x="21" y="-17" width="9" height="22" rx="4.5" fill="#4d96ff"/>
+    <path d="M-19 -22 h42" stroke="#ffffff" stroke-width="4"/>
+    <circle cx="2" cy="-37" r="6" fill="#ffffff"/>
+    <path d="M13 24 Q26 34 34 42" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="35" cy="44" r="6" style="fill:var(--hat)" stroke="#d6dbe2" stroke-width="1"/>
+  </g>
+
+  <!-- third in line: holding up a phone to take a photo -->
+  <g transform="translate(370 456)" style="--skin:#8d5a3b;--coat:#3d8fc6;--hat:#e94f37;--scarf:#ffffff">
+    <use href="#walk"/>
+    <use href="#face" transform="translate(2 -6)"/>
+    <path d="M-22 -18 q24 -36 48 0 z" fill="#e94f37"/>
+    <rect x="-24" y="-22" width="52" height="8" rx="3" fill="#ffffff"/>
+    <circle cx="2" cy="-40" r="7" fill="#ffffff"/>
+    <path d="M13 22 Q30 22 36 4" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <rect x="34" y="-14" width="10" height="17" rx="2.5" fill="#2b2b35" stroke="#1d1d24" stroke-width="1" transform="rotate(10 39 -6)"/>
+    <circle cx="36" cy="2" r="6" style="fill:var(--hat)"/>
+    <g stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round">
+      <path d="M50 -16 l6 -4 M52 -8 h7 M48 -23 l3 -6"/>
+    </g>
+  </g>
+
+  <!-- second in line: waving at the passing ferry -->
+  <g transform="translate(470 454)" style="--skin:#f6d6bd;--coat:#2f9e6b;--hat:#ffd23f;--scarf:#e94f37">
+    <use href="#walk"/>
+    <use href="#face-laugh" transform="translate(2 -6)"/>
+    <path d="M-22 -18 q24 -36 48 0 z" fill="#ffd23f"/>
+    <path d="M-17 -27 h38" stroke="#e94f37" stroke-width="4"/>
+    <rect x="-24" y="-22" width="52" height="7" rx="3" fill="#e94f37"/>
+    <circle cx="2" cy="-40" r="7" fill="#e94f37"/>
+    <path d="M13 24 Q34 10 30 -20" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="30" cy="-22" r="6.5" style="fill:var(--hat)"/>
+    <g stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M18 -34 q-4 6 -2 12 M42 -34 q4 6 2 12"/>
+    </g>
+  </g>
+
+  <!-- leader: pointing up at the bridge -->
+  <g transform="translate(570 452)" style="--skin:#c99477;--coat:#e94f37;--hat:#2c3e57;--scarf:#ffd23f">
+    <use href="#walk"/>
+    <use href="#face-up" transform="translate(2 -6)"/>
+    <path d="M-22 -18 q24 -36 48 0 z" fill="#2c3e57"/>
+    <path d="M-17 -27 h38" stroke="#ffd23f" stroke-width="4"/>
+    <rect x="-24" y="-22" width="52" height="7" rx="3" fill="#ffd23f"/>
+    <circle cx="2" cy="-40" r="7" fill="#ffd23f"/>
+    <path d="M13 22 Q32 10 36 -22" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <path d="M37 -28 L39 -41" stroke-width="4.5" stroke-linecap="round" style="stroke:var(--hat)"/>
+    <circle cx="36" cy="-25" r="6" style="fill:var(--hat)"/>
+  </g>
+
+  <!-- light snowfall -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="40" cy="60" r="3"/><circle cx="150" cy="120" r="2.5"/><circle cx="270" cy="210" r="3"/>
+    <circle cx="390" cy="70" r="2.5"/><circle cx="520" cy="110" r="3"/><circle cx="640" cy="230" r="2.5"/>
+    <circle cx="740" cy="200" r="3"/><circle cx="780" cy="20" r="2.5"/><circle cx="420" cy="250" r="2"/>
+    <circle cx="20" cy="250" r="2.5"/><circle cx="300" cy="300" r="2"/><circle cx="540" cy="340" r="2"/>
+    <circle cx="660" cy="520" r="2.5"/><circle cx="320" cy="560" r="2"/><circle cx="60" cy="540" r="2.5"/>
+    <circle cx="780" cy="500" r="2"/><circle cx="440" cy="580" r="2.5"/><circle cx="20" cy="140" r="2"/>
+  </g>
+</svg>

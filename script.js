@@ -190,7 +190,9 @@ function refreshTimes() {
   ferryField.hidden = !svc.ferry;
   lunchField.hidden = !svc.lunch;
   saunaField.hidden = !svc.sauna;
-  extrasFields.hidden = !svc.ferry && !svc.lunch && !svc.sauna;
+  addCityField.hidden = !svc.addCity;
+  if (!svc.addCity) addCity.checked = false;
+  extrasFields.hidden = !svc.ferry && !svc.lunch && !svc.sauna && !svc.addCity;
   if (svcKey !== lastService) {
     fillOptions(lunchSelect, svc.lunch);
     fillOptions(saunaSelect, svc.sauna);
@@ -209,6 +211,8 @@ const lunchSelect = document.getElementById("lunch");
 const saunaField = document.getElementById("sauna-field");
 const saunaSelect = document.getElementById("sauna");
 const extrasTotal = document.getElementById("extras-total");
+const addCityField = document.getElementById("add-city-field");
+const addCity = document.getElementById("add-city");
 let lastService = null;
 
 const fmtKr = (n) => n.toLocaleString("sv-SE") + " kr";
@@ -235,13 +239,14 @@ function updateExtrasTotal() {
   const people = parseInt(peopleInput.value, 10) || 0;
   const lunch = chosen(svc.lunch, lunchSelect);
   const sauna = chosen(svc.sauna, saunaSelect);
-  const travel = (svc.travelPerPerson || 0) * people;
+  const withCity = Boolean(svc.addCity && addCity.checked);
+  const travel = ((svc.travelPerPerson || 0) + (withCity ? CONFIG.services.city.travelPerPerson || 0 : 0)) * people;
   const total = (lunch ? lunch.price * people : 0) + (sauna ? sauna.price : 0) + travel;
   extrasTotal.hidden = !total;
   extrasTotal.textContent = total
     ? `Estimated cost: ${fmtKr(total)} in total${travel ? ", including Västtrafik tickets at the adult price" : ""}`
     : "";
-  return { lunch, sauna, travel, total };
+  return { lunch, sauna, travel, total, withCity };
 }
 
 // Price lists on the activity cards, from CONFIG so the card and the form always agree
@@ -302,6 +307,7 @@ form.querySelectorAll('input[name="service"]').forEach((r) =>
 );
 lunchSelect.addEventListener("change", updateExtrasTotal);
 saunaSelect.addEventListener("change", updateExtrasTotal);
+addCity.addEventListener("change", updateExtrasTotal);
 peopleInput.addEventListener("input", updateExtrasTotal);
 refreshServices();
 
@@ -355,7 +361,7 @@ form.addEventListener("submit", (e) => {
     }
   }
 
-  const { lunch, sauna, travel, total } = updateExtrasTotal();
+  const { lunch, sauna, travel, total, withCity } = updateExtrasTotal();
   if (lunch && lunch.eveOnly && !day.eve) {
     errorEl.textContent = `${lunch.label.replace("Kajkanten ", "Kajkanten's ")} is only for New Year's Eve. Please choose New Year's Eve or another lunch.`;
     return;
@@ -380,6 +386,7 @@ form.addEventListener("submit", (e) => {
     svc.ferry ? `  Ferry from: ${ferrySelect.value}` : "",
     lunch ? `  Lunch: ${lunch.label}${lunch.price ? ` (${fmtKr(lunch.price)} x ${people} = ${fmtKr(lunch.price * people)})` : ""}` : "",
     sauna && sauna.price ? `  Sauna raft: ${sauna.label} (${fmtKr(sauna.price)})` : "",
+    withCity ? `  Afternoon: ${CONFIG.services.city.name}, from ${CONFIG.services.city.times[0]}` : "",
     travel ? `  Tickets: about ${fmtKr(travel)} (adult price, there and back)` : "",
     `  Estimated cost: ${total ? fmtKr(total) : "nothing extra"}`,
     "",

@@ -8,7 +8,8 @@ const CONFIG = {
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"], days: ["2026-12-31"] },
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"], days: ["2026-12-31"] },
     galtero: {
-      name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
+      name: "Nature walk on Galterö, Brännö", times: ["09:00", "10:00"], ferry: true,
+      addCity: true,        // can add the afternoon city trip
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       prices: [
@@ -35,7 +36,8 @@ const CONFIG = {
       },
     },
     vrango: {
-      name: "Nature walk and sauna on Vrångö", times: ["10:00", "12:00"], ferry: true,
+      name: "Nature walk and sauna on Vrångö", times: ["09:00", "10:00"], ferry: true,
+      addCity: true,        // can add the afternoon city trip
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       prices: [
@@ -67,7 +69,7 @@ const CONFIG = {
       },
     },
     city: {
-      name: "City trip: Röda Sten, Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"],
+      name: "City trip: Röda Sten, Lindholmen, skatepark and Karlatornet at dusk", times: ["13:00"],
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       // Shown on the card only (not chosen in the booking form)
@@ -86,8 +88,8 @@ const CONFIG = {
           options: [{ label: "Entry ticket", priceText: "shown when booking" }],
         },
         {
-          title: "Lunch and sights", per: "",
-          note: "Lindholmen Street Food Market opens on Saturdays only (12:00 to 17:00), so it's closed on New Year's Day (a Friday). We'll find somewhere else that's open, or bring a packed lunch. The skatepark is outdoors and free.",
+          title: "Food and sights", per: "",
+          note: "Have lunch before we go, or on the island walk in the morning. Lindholmen Street Food Market opens on Saturdays only, so it's closed on New Year's Day (a Friday); the café at Gothenburg View is usually open 10:00 to 16:00 and its bar until 23:00. The skatepark is outdoors and free.",
           options: [
             { label: "Street food market", priceText: "closed on New Year's Day" },
             { label: "Skateboarding park", priceText: "free" },
