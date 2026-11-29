@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styrsö Fika &amp; Glögg | Afternoon tea and island tours</title>
+  <meta name="description" content="Home-made afternoon tea with cinnamon buns and lussekatter, and guided tours of Styrsö with hot glögg and sea views.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="#top">Styrsö Fika &amp; Glögg</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#map">Tour map</a></li>
+      <li><a href="#gallery">Pictures</a></li>
+      <li><a href="#book" class="nav-cta">Book</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="background-image: url('images/havsutsikt.svg')">
+    <div class="hero-text">
+      <p class="eyebrow">Styrsö · Gothenburg southern archipelago</p>
+      <h1>Home-made cakes, hot glögg and the best sea views on the island</h1>
+      <p>Join us for afternoon tea by the window, or walk the island with a warm cup of glögg in your hands.</p>
+      <a class="button" href="#book">Book a time</a>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2>What we offer</h2>
+    <div class="cards">
+
+      <article class="card">
+        <img src="images/afternoon-tea.svg" alt="Afternoon tea with cinnamon buns and lussekatter">
+        <div class="card-body">
+          <h3>Afternoon tea with home-made cakes</h3>
+          <p>Tea or coffee with freshly baked cinnamon buns (kanelbullar) and saffron lussekatter, served in a cosy room with a view of the sea.</p>
+          <ul class="facts">
+            <li>About 1½ hours</li>
+            <li>Times: 14:00 or 15:30</li>
+          </ul>
+          <p class="price"><strong>90 kr</strong> per person</p>
+          <a class="button" href="#book" data-service="tea">Book afternoon tea</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/glogg-on-the-rocks.svg" alt="Friends drinking hot glögg on the rocks by the sea">
+        <div class="card-body">
+          <h3>Tour of Styrsö with hot glögg</h3>
+          <p>A relaxed guided walk around the island: the ferry piers, the old village paths and the granite hills with wide sea views (havsutsikt). We stop for hot glögg along the way.</p>
+          <ul class="facts">
+            <li>About 2 hours, easy walking</li>
+            <li>Times: 11:00 or 13:00</li>
+          </ul>
+          <p class="price"><strong>115 kr</strong> per person</p>
+          <a class="button" href="#book" data-service="tour">Book the tour</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="negotiable">Prices are negotiable. Ask us about groups, families or combining tea and the tour.</p>
+  </section>
+
+  <section id="map" class="section section-alt">
+    <h2>The glögg tour map</h2>
+    <p class="lead">Tap a numbered stop to see what you'll find there.</p>
+
+    <div class="map-layout">
+      <div class="map-wrap">
+        <svg class="island-map" viewBox="0 0 600 800" role="img" aria-labelledby="map-title">
+          <title id="map-title">Illustrated map of Styrsö with the tour route and six stops</title>
+          <rect width="600" height="800" fill="#bcd6e6"/>
+          <g fill="#a9cbe0">
+            <path d="M40 80 q30 -20 60 0 q-30 20 -60 0z"/>
+            <path d="M500 700 q30 -16 60 0 q-30 16 -60 0z"/>
+            <path d="M470 160 q24 -14 48 0 q-24 14 -48 0z"/>
+          </g>
+          <!-- neighbouring islets -->
+          <g fill="#d9d3c4" stroke="#b8ae98" stroke-width="2">
+            <path d="M500 60 q40 -10 60 20 q-10 40 -50 30 q-30 -20 -10 -50z"/>
+            <path d="M60 640 q30 -20 50 10 q-10 30 -40 24 q-24 -10 -10 -34z"/>
+            <path d="M520 560 q24 -8 34 14 q-8 24 -30 18 q-16 -12 -4 -32z"/>
+          </g>
+          <!-- Styrsö -->
+          <path class="land" d="M300 70 q60 -10 80 40 q10 40 50 60 q40 30 20 80 q-20 40 10 80 q40 50 30 110 q-10 50 -60 60 q-40 10 -40 50 q0 60 -50 90 q-60 30 -110 0 q-40 -30 -70 -70 q-30 -50 0 -100 q20 -40 -10 -80 q-30 -50 10 -100 q30 -40 50 -90 q30 -70 90 -80z"/>
+          <!-- woods and hills -->
+          <g fill="#9fb98a" opacity="0.8">
+            <ellipse cx="380" cy="330" rx="60" ry="40"/>
+            <ellipse cx="260" cy="620" rx="70" ry="45"/>
+          </g>
+          <g fill="#b9a99a">
+            <path d="M190 380 l30 -40 l30 40z"/>
+            <path d="M150 580 l26 -34 l26 34z"/>
+          </g>
+          <!-- route -->
+          <path class="route" d="M330 120 Q300 180 300 250 Q290 310 220 360 Q160 450 170 560 Q240 520 330 450 Q390 470 440 480"/>
+          <!-- labels -->
+          <g class="map-label">
+            <text x="352" y="104">Bratten</text>
+            <text x="462" y="534">Tången</text>
+            <text x="188" y="742">Skäret</text>
+            <text x="64" y="40" class="map-sea">Kattegat</text>
+            <text x="470" y="250" class="map-sea">to Gothenburg ↗</text>
+          </g>
+          <!-- compass -->
+          <g transform="translate(540 760)">
+            <circle r="22" fill="#ffffff" opacity="0.8"/>
+            <path d="M0 -18 l6 16 l-6 -4 l-6 4z" fill="#a3322a"/>
+            <text y="16" text-anchor="middle" class="map-compass">N</text>
+          </g>
+        </svg>
+
+        <!-- stops: positions are % of the map (x/600, y/800) -->
+        <button class="stop" style="left:55%;top:15%" data-stop="0" aria-label="Stop 1: Bratten ferry pier">1</button>
+        <button class="stop" style="left:50%;top:31.25%" data-stop="1" aria-label="Stop 2: The village paths">2</button>
+        <button class="stop" style="left:36.7%;top:45%" data-stop="2" aria-label="Stop 3: The lookout hill">3</button>
+        <button class="stop" style="left:28.3%;top:70%" data-stop="3" aria-label="Stop 4: The western rocks">4</button>
+        <button class="stop" style="left:55%;top:56.25%" data-stop="4" aria-label="Stop 5: Glögg on the granite">5</button>
+        <button class="stop" style="left:73.3%;top:60%" data-stop="5" aria-label="Stop 6: Tången and afternoon tea">6</button>
+      </div>
+
+      <aside class="stop-panel" aria-live="polite">
+        <img id="stop-img" src="images/ferry-pier.svg" alt="">
+        <h3 id="stop-title">1. Bratten ferry pier</h3>
+        <p id="stop-text">We meet the ferry from Saltholmen and set off on foot. Styrsö has almost no cars, so the island is quiet and easy to walk.</p>
+      </aside>
+    </div>
+    <p class="small">Illustrated map, not to scale. We'll send the exact meeting point when we confirm your booking.</p>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2>Sea views and glögg</h2>
+    <div class="gallery">
+      <figure><img src="images/havsutsikt.svg" alt="Sea view from the granite rocks at golden hour"><figcaption>Golden hour over the skerries</figcaption></figure>
+      <figure><img src="images/glogg-on-the-rocks.svg" alt="Friends drinking hot glögg by the sea"><figcaption>Hot glögg on the rocks</figcaption></figure>
+      <figure><img src="images/sunset-bench.svg" alt="Two people on a bench watching the sunset with glögg"><figcaption>Sunset from the lookout</figcaption></figure>
+      <figure><img src="images/afternoon-tea.svg" alt="Afternoon tea with buns by the window"><figcaption>Cinnamon buns and lussekatter</figcaption></figure>
+      <figure><img src="images/village-path.svg" alt="A path between wooden houses"><figcaption>The village paths</figcaption></figure>
+      <figure><img src="images/ferry-pier.svg" alt="The ferry arriving at the pier"><figcaption>Arriving by ferry</figcaption></figure>
+    </div>
+    <p class="small">Pictures are illustrations.</p>
+  </section>
+
+  <section id="book" class="section section-alt">
+    <h2>Book a time</h2>
+    <p class="lead">Fill in the form and press send. Your email app opens with the booking ready to go, and we'll reply to confirm.</p>
+
+    <form id="booking-form" class="booking" novalidate>
+      <fieldset>
+        <legend>What would you like?</legend>
+        <label class="choice"><input type="radio" name="service" value="tea" checked> Afternoon tea with home-made cakes <span>90 kr per person</span></label>
+        <label class="choice"><input type="radio" name="service" value="tour"> Tour of Styrsö with hot glögg <span>115 kr per person</span></label>
+      </fieldset>
+
+      <div class="row">
+        <label>Date
+          <input type="date" name="date" id="date" required>
+        </label>
+        <label>Time
+          <select name="time" id="time" required></select>
+        </label>
+        <label>Number of people
+          <input type="number" name="people" id="people" min="1" max="20" value="2" required>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Your name
+          <input type="text" name="name" id="name" autocomplete="name" required>
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" id="phone" autocomplete="tel">
+        </label>
+      </div>
+
+      <label>Anything we should know? <span class="optional">(optional)</span>
+        <textarea name="note" id="note" rows="3" placeholder="Allergies, a celebration, a price you'd like to suggest…"></textarea>
+      </label>
+
+      <p class="total" id="total" aria-live="polite"></p>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button type="submit" class="button">Send booking request</button>
+      <p class="small">Prices are negotiable. Nothing is booked until we reply to confirm.</p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>Styrsö Fika &amp; Glögg</strong></p>
+  <p>Email: <a id="contact-email" href="mailto:bookings@example.com">bookings@example.com</a> · Phone: <span id="contact-phone">070-000 00 00</span></p>
+  <p class="small">Styrsö, Gothenburg southern archipelago · Ferry from Saltholmen</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

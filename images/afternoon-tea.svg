@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Afternoon tea with cinnamon buns and lussekatter by a window with a sea view">
+  <rect width="800" height="600" fill="#f4ecdf"/>
+  <!-- window -->
+  <rect x="120" y="40" width="560" height="270" rx="8" fill="#ffffff"/>
+  <rect x="136" y="56" width="528" height="238" fill="#8fb0c8"/>
+  <rect x="136" y="200" width="528" height="94" fill="#4f7593"/>
+  <path d="M136 205 q80 -30 170 -4 q40 -10 70 4 z" fill="#3a4654"/>
+  <circle cx="540" cy="140" r="30" fill="#fbe6b5"/>
+  <rect x="396" y="56" width="8" height="238" fill="#ffffff"/>
+  <rect x="136" y="171" width="528" height="8" fill="#ffffff"/>
+  <!-- table -->
+  <rect y="330" width="800" height="270" fill="#e9dcc5"/>
+  <rect y="330" width="800" height="14" fill="#d9c8ab"/>
+  <!-- candle -->
+  <rect x="660" y="300" width="22" height="60" rx="3" fill="#fffaf0"/>
+  <path d="M671 286 q-9 10 0 18 q9 -8 0 -18z" fill="#f5a623"/>
+  <!-- teapot -->
+  <ellipse cx="170" cy="380" rx="70" ry="56" fill="#3f6d8a"/>
+  <rect x="140" y="316" width="60" height="16" rx="6" fill="#335a72"/>
+  <circle cx="170" cy="312" r="8" fill="#335a72"/>
+  <path d="M238 370 q40 -10 50 -40" stroke="#3f6d8a" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M102 360 q-30 20 0 46" stroke="#3f6d8a" stroke-width="10" fill="none"/>
+  <!-- cups -->
+  <g>
+    <ellipse cx="330" cy="420" rx="52" ry="14" fill="#ffffff"/>
+    <path d="M296 380 h68 v26 q-34 22 -68 0 z" fill="#ffffff"/>
+    <ellipse cx="330" cy="380" rx="34" ry="8" fill="#a5612f"/>
+    <path d="M364 386 q18 4 0 18" stroke="#ffffff" stroke-width="6" fill="none"/>
+  </g>
+  <!-- plate -->
+  <ellipse cx="540" cy="470" rx="190" ry="54" fill="#ffffff"/>
+  <ellipse cx="540" cy="466" rx="168" ry="44" fill="#f7f3ea"/>
+  <!-- cinnamon buns -->
+  <g>
+    <circle cx="460" cy="448" r="38" fill="#b77834"/>
+    <path d="M460 448 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0 a24 24 0 1 1 -48 0" fill="none" stroke="#7a4a1f" stroke-width="5"/>
+    <circle cx="448" cy="432" r="3" fill="#fff"/><circle cx="472" cy="440" r="3" fill="#fff"/><circle cx="458" cy="466" r="3" fill="#fff"/>
+    <circle cx="540" cy="482" r="36" fill="#b77834"/>
+    <path d="M540 482 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0 a24 24 0 1 1 -48 0" fill="none" stroke="#7a4a1f" stroke-width="5"/>
+    <circle cx="530" cy="468" r="3" fill="#fff"/><circle cx="556" cy="490" r="3" fill="#fff"/>
+  </g>
+  <!-- lussekatter (S-shaped saffron buns) -->
+  <g stroke="#e9a61c" stroke-width="20" fill="none" stroke-linecap="round">
+    <path d="M590 430 q30 -18 40 4 q6 22 -20 22 q-26 0 -20 22 q10 22 40 4"/>
+  </g>
+  <g fill="#4a1f1f"><circle cx="594" cy="430" r="6"/><circle cx="630" cy="482" r="6"/></g>
+  <g stroke="#e9a61c" stroke-width="18" fill="none" stroke-linecap="round">
+    <path d="M660 450 q26 -16 34 4 q5 18 -18 18 q-22 0 -17 18 q8 18 34 4"/>
+  </g>
+  <g fill="#4a1f1f"><circle cx="663" cy="450" r="5"/><circle cx="693" cy="494" r="5"/></g>
+  <!-- steam -->
+  <g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M320 366 q-8 -14 0 -26 q8 -12 0 -24"/>
+    <path d="M342 366 q-8 -14 0 -26 q8 -12 0 -24"/>
+  </g>
+</svg>

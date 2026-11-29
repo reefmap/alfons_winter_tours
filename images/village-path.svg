@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="A gravel path between red and yellow wooden houses, with the sea at the end">
+  <rect width="800" height="600" fill="#cfdbe4"/>
+  <rect y="250" width="800" height="40" fill="#5d7f99"/>
+  <!-- left houses -->
+  <rect x="0" y="170" width="220" height="200" fill="#a3322a"/>
+  <path d="M-10 176 l120 -90 l120 90 z" fill="#4a2420"/>
+  <rect x="40" y="220" width="40" height="46" fill="#fbe7b5" stroke="#ffffff" stroke-width="6"/>
+  <rect x="130" y="220" width="40" height="46" fill="#fbe7b5" stroke="#ffffff" stroke-width="6"/>
+  <rect x="230" y="210" width="110" height="130" fill="#e3b23c"/>
+  <path d="M222 214 l63 -52 l63 52 z" fill="#4a3a20"/>
+  <rect x="262" y="246" width="34" height="36" fill="#fbe7b5" stroke="#ffffff" stroke-width="5"/>
+  <!-- right houses -->
+  <rect x="560" y="180" width="240" height="190" fill="#f2efe8"/>
+  <path d="M552 186 l128 -86 l128 86 z" fill="#3c3c3c"/>
+  <rect x="600" y="230" width="40" height="46" fill="#7fa5c0" stroke="#a3322a" stroke-width="6"/>
+  <rect x="700" y="230" width="40" height="46" fill="#7fa5c0" stroke="#a3322a" stroke-width="6"/>
+  <rect x="460" y="220" width="100" height="120" fill="#a3322a"/>
+  <path d="M452 224 l58 -46 l58 46 z" fill="#4a2420"/>
+  <!-- stone walls -->
+  <path d="M0 370 L360 320 L360 340 L0 410 z" fill="#8f8a84"/>
+  <path d="M800 370 L440 320 L440 340 L800 410 z" fill="#8f8a84"/>
+  <!-- path -->
+  <path d="M360 290 L440 290 L800 600 L0 600 z" fill="#d8c6a3"/>
+  <path d="M380 300 L420 300 L560 600 L240 600 z" fill="#cdb993"/>
+  <!-- bare trees -->
+  <g stroke="#4b3f36" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M200 380 L200 260 M200 300 L170 270 M200 290 L232 254 M200 320 L240 300"/>
+    <path d="M610 390 L610 280 M610 320 L580 296 M610 310 L640 276"/>
+  </g>
+</svg>

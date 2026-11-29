@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Two people on a bench with hot glögg looking out at the sunset over the islands">
+  <defs>
+    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3f6b"/>
+      <stop offset="0.6" stop-color="#e0806a"/>
+      <stop offset="1" stop-color="#f7c27f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#k)"/>
+  <circle cx="400" cy="356" r="56" fill="#ffe0a3"/>
+  <rect y="350" width="800" height="250" fill="#40526a"/>
+  <g fill="#f5c38a" opacity="0.7">
+    <rect x="360" y="370" width="80" height="4" rx="2"/><rect x="340" y="396" width="120" height="4" rx="2"/>
+  </g>
+  <g fill="#2a3341">
+    <path d="M40 354 q50 -24 110 -4 z"/><path d="M560 354 q60 -30 130 -6 q20 -6 50 6 z"/>
+    <path d="M240 356 q30 -14 70 -2 z"/>
+  </g>
+  <path d="M0 600 L0 470 q200 -50 400 -40 q220 10 400 50 L800 600 z" fill="#4a3c3a"/>
+  <!-- bench -->
+  <rect x="250" y="440" width="300" height="16" rx="4" fill="#2b2220"/>
+  <rect x="250" y="404" width="300" height="12" rx="4" fill="#2b2220"/>
+  <rect x="270" y="456" width="12" height="50" fill="#2b2220"/><rect x="518" y="456" width="12" height="50" fill="#2b2220"/>
+  <!-- people seen from behind -->
+  <g fill="#1d1a22">
+    <path d="M300 444 q0 -90 50 -90 q50 0 50 90 z"/>
+    <circle cx="350" cy="330" r="30"/>
+    <path d="M410 444 q0 -84 46 -84 q46 0 46 84 z"/>
+    <circle cx="456" cy="338" r="27"/>
+    <path d="M326 316 q24 -38 48 0 z"/>
+  </g>
+  <rect x="396" y="382" width="16" height="20" rx="3" fill="#8e1f2c"/>
+  <g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M404 376 q-6 -10 0 -20 q6 -10 0 -20"/>
+  </g>
+</svg>
