@@ -51,7 +51,7 @@ const CONFIG = {
       },
     },
     vrango: {
-      name: "Nature walk on Vrångö", times: ["09:00", "10:00"], ferry: true,
+      name: "Nature walk and sauna on Vrångö", times: ["09:00", "10:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       lunch: {
@@ -59,6 +59,14 @@ const CONFIG = {
         note: "Bring a packed lunch: the harbour restaurant (Hamnkrogen Lotsen) is closed from 20 December to late February, and no other place on Vrångö has said it's open on New Year's Day.",
         options: [
           { label: "Bring your own packed lunch", price: 0 },
+        ],
+      },
+      sauna: {
+        title: "Kajkanten sauna raft: wood-fired sauna and hot tub", per: "for the whole raft",
+        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website. Kajkanten rents the raft out in three slots a day; we only offer the morning one, so everyone is back in good time for the airport. A note on their calendar says the raft is reserved for overnight guests on New Year's Day, so we'll check with Kajkanten that we can book it, and the sauna isn't confirmed until we reply.",
+        options: [
+          { label: "No sauna", price: 0 },
+          { label: "Morning, 09:00 to 12:00", price: 2500 },
         ],
       },
     },
