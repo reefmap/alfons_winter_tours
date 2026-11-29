@@ -1,7 +1,7 @@
 // ---- Settings shared by every page: edit these to match your business ----
 const CONFIG = {
   email: "alfonshumegunnartz@gmail.com",   // where booking requests are sent
-  phone: "070-000 00 00",
+  phone: "+46 73 917 45 47",
   services: {
     // New Year's Eve only
     tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"], days: ["2026-12-31"] },
