@@ -154,6 +154,16 @@ function refreshTimes() {
     timeSelect.appendChild(opt);
   });
   if (svc.times.includes(previous)) timeSelect.value = previous;
+  // Shoe sizes are only needed for skating (we fetch skates to fit from Fritidsbanken)
+  shoeField.hidden = selectedService() !== "skating";
+}
+
+const shoeField = document.getElementById("shoe-sizes-field");
+const shoeInput = document.getElementById("shoe-sizes");
+
+// Read EU shoe sizes such as "38, 41, 44.5" into a list of numbers
+function parseShoeSizes(text) {
+  return (text.match(/\d+(?:[.,]5)?/g) || []).map((s) => parseFloat(s.replace(",", ".")));
 }
 
 dateInput.min = localDateString(new Date());
@@ -185,6 +195,9 @@ form.addEventListener("submit", (e) => {
   if (!date) missing.push("a date");
   else if (date < dateInput.min) missing.push("a date that isn't in the past");
   if (!Number.isInteger(people) || people < 1 || people > 20) missing.push("the number of people (1 to 20)");
+  const skating = selectedService() === "skating";
+  const sizes = skating ? parseShoeSizes(shoeInput.value) : [];
+  if (skating && !sizes.length) missing.push("everyone's shoe size");
   if (!name) missing.push("your name");
   if (missing.length) {
     const list = missing.length > 1
@@ -192,6 +205,16 @@ form.addEventListener("submit", (e) => {
       : missing[0];
     errorEl.textContent = "Please add " + list + ".";
     return;
+  }
+  if (skating) {
+    if (sizes.some((s) => s < 20 || s > 50)) {
+      errorEl.textContent = "Please check the shoe sizes. Use EU sizes, between 20 and 50.";
+      return;
+    }
+    if (sizes.length !== people) {
+      errorEl.textContent = `Please give one shoe size for each person: ${people} ${people === 1 ? "person" : "people"}, ${sizes.length} ${sizes.length === 1 ? "size" : "sizes"} so far.`;
+      return;
+    }
   }
 
   const niceDate = new Date(date + "T12:00:00").toLocaleDateString("en-GB", {
@@ -207,6 +230,7 @@ form.addEventListener("submit", (e) => {
     `  Date: ${niceDate}`,
     `  Time: ${timeSelect.value}`,
     `  People: ${people}`,
+    skating ? `  Shoe sizes (EU): ${sizes.join(", ")}` : "",
     "",
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : "",

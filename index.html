@@ -73,10 +73,10 @@
         <img src="images/ice-skating.svg" alt="People ice skating on a frozen lake">
         <div class="card-body">
           <h3>Ice skating on the lake</h3>
-          <p>Skate on the island's little lake, a few minutes' walk from Madvägen, surrounded by snowy rocks and pines. We bring skates in all sizes and show beginners how to get going.</p>
+          <p>Skate on the island's little lake, a few minutes' walk from Madvägen, surrounded by snowy rocks and pines. We fetch skates in everyone's size from Fritidsbanken and show beginners how to get going.</p>
           <ul class="facts">
             <li>About 1 hour</li>
-            <li>Ice skates provided</li>
+            <li>Ice skates provided: tell us everyone's shoe size when you book</li>
             <li>Only when the ice is thick enough to be safe</li>
             <li>Times: 10:00 or 15:00</li>
           </ul>
@@ -145,6 +145,11 @@
           <input type="number" name="people" id="people" min="1" max="20" value="2" required>
         </label>
       </div>
+
+      <label id="shoe-sizes-field" hidden>Shoe sizes (EU), one for each person
+        <input type="text" name="shoe-sizes" id="shoe-sizes" inputmode="numeric" placeholder="For example: 38, 41, 44">
+        <span class="hint">So we can fetch skates that fit from Fritidsbanken.</span>
+      </label>
 
       <div class="row">
         <label>Your name
