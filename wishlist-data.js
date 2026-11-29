@@ -40,7 +40,7 @@ const WISHLIST = {
   // The big wish: people chip in towards it
   laptop: {
     name: "Laptop for 3D modelling and maths", icon: "💻", goal: 7500,
-    note: "About 7,500 kr, for a laptop powerful enough for 3D modelling work and interesting maths homework: a good used one or a budget new one.",
+    note: "About 7,500 kr, for a laptop powerful enough for 3D modelling work and interesting maths homework (definitely not computer games): a good used one or a budget new one.",
     amounts: [50, 100, 250, 500],   // amounts people can choose
 
     // Who said they'd chip in, and how much. Add one line per person, for example:
