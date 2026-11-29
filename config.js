@@ -1,6 +1,6 @@
 // ---- Settings shared by every page: edit these to match your business ----
 const CONFIG = {
-  email: "bookings@example.com",   // where booking requests are sent
+  email: "alfonshumegunnartz@gmail.com",   // where booking requests are sent
   phone: "070-000 00 00",
   services: {
     // New Year's Eve only
