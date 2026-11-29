@@ -67,7 +67,7 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 .lead { font-size: 1.1rem; color: var(--muted); margin-top: -0.4rem; }
 .small { font-size: 0.85rem; color: var(--muted); font-family: system-ui, sans-serif; }
 
-/* Service cards */
+/* Activity cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
 .card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 20px rgba(60, 40, 20, 0.1); display: flex; flex-direction: column; }
 .card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }

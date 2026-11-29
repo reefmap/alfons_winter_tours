@@ -1,4 +1,4 @@
-# Styrsö Fika & Glögg
+# Alfon's Winter Tours Ltd
 
 A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, and ice skating on the lake. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
 
@@ -8,15 +8,15 @@ All in `script.js`, at the top (`CONFIG`):
 
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
-- `times` for each service (the booking time slots)
+- `times` for each activity (the booking time slots)
 
-The business name appears in `index.html` (search for "Styrsö Fika & Glögg").
+The business name appears in `index.html` and `wishlist.html` (search for "Alfon's Winter Tours Ltd").
 
 ## Swapping in real photos
 
 The pictures in `images/` are illustrations. To use your own photos, put a photo in `images/` (for example `havsutsikt.jpg`) and change the file name where it is used:
 
-- `index.html`: the hero background, service cards and gallery
+- `index.html`: the hero background, activity cards and gallery
 - `script.js`: the map stops (`STOPS`)
 
 Photos around 1600 pixels wide, saved as JPG, load quickly.

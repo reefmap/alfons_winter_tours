@@ -162,7 +162,7 @@ form.querySelectorAll('input[name="service"]').forEach((r) =>
 );
 refreshTimes();
 
-// "Book" buttons on the service cards pre-select the service
+// "Book" buttons on the activity cards pre-select the activity
 document.querySelectorAll("[data-service]").forEach((a) =>
   a.addEventListener("click", () => {
     const radio = form.querySelector(`input[name="service"][value="${a.dataset.service}"]`);
