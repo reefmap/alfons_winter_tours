@@ -82,10 +82,24 @@ STOPS.forEach((s, i) => {
 
 if (window.L) {
   const map = L.map("leaflet-map", { scrollWheelZoom: false });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
+
+  // If the map pictures can't load (no internet, or the page was opened as a file
+  // rather than from its web address), say so instead of showing an empty box.
+  let tileWarned = false;
+  tiles.on("tileerror", () => {
+    if (tileWarned) return;
+    tileWarned = true;
+    const note = document.createElement("p");
+    note.className = "map-tile-warning";
+    note.textContent = location.protocol === "file:"
+      ? "The map can't load when the page is opened as a file. Open the website from its web address to see it."
+      : "The map couldn't load. Check your internet connection and reload the page.";
+    document.getElementById("leaflet-map").appendChild(note);
+  });
 
   const points = STOPS.map((s) => [s.lat, s.lng]);
   // Walking route along the real paths (tour-path.js); straight lines between stops if it's missing
