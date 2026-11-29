@@ -39,15 +39,10 @@ const CONFIG = {
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       lunch: {
-        title: "Lunch at Brännö Värdshus", per: "per person",
-        note: "From the restaurant's menu (September 2026). Brännö Värdshus hasn't published opening hours after 13 December, so it may be closed on New Year's Day. We'll check, and if it's closed, bring a packed lunch.",
+        title: "Lunch on Galterö", per: "per person",
+        note: "Bring a packed lunch: Brännö Värdshus hasn't published opening hours between 14 December and mid-February, so we assume it is closed on New Year's Day.",
         options: [
           { label: "Bring your own packed lunch", price: 0 },
-          { label: "Vegetarian lasagne", price: 189 },
-          { label: "Wallenbergare (Swedish veal patty)", price: 235 },
-          { label: "Fish and chips", price: 255 },
-          { label: "Brännö burger", price: 255 },
-          { label: "Fish and shellfish soup", price: 275 },
         ],
       },
     },
