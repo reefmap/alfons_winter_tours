@@ -30,16 +30,6 @@ const WISHLIST = {
     { name: "Walkie-talkies",                icon: "📻", goal: 400,   raised: 0 },
     { name: "Pocket knife",                  icon: "🧰", goal: 300,   raised: 0 },
     { name: "Wool socks",                    icon: "🧦", goal: 200,   raised: 0 },
-    { name: "Gaming laptop",                 icon: "💻", goal: 10000, raised: 0,
-      note: "Any one of these models (Ryzen versions where noted):",
-      options: [
-        "Lenovo Legion 5 15ACH6",
-        "HP Pavilion Gaming 15",
-        "ASUS TUF Gaming A15 FA506ICB",
-        "Acer Nitro 5 AN515 (Ryzen)",
-        "Lenovo IdeaPad Gaming 3 15ACH6",
-        "HP Victus 15 (Ryzen)",
-        "ASUS ROG Strix G15 (Ryzen)",
-      ] },
+    { name: "Gaming laptop",                 icon: "💻", goal: 10000, raised: 0 },
   ],
 };
