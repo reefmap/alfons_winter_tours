@@ -2,7 +2,7 @@
 const CONFIG = {
   email: "bookings@example.com",   // where booking requests are sent
   phone: "070-000 00 00",
-  swish: "123 456 78 90",          // Swish number for donations
+  swish: "",                       // your Swish number for donations, e.g. "123 456 78 90" (empty = "coming soon")
   services: {
     tea:  { name: "Afternoon tea with home-made cakes", price: 90,  times: ["14:00", "15:30"] },
     tour: { name: "Tour of Styrsö with hot glögg",      price: 115, times: ["11:00", "13:00"] },
@@ -33,7 +33,12 @@ document.getElementById("contact-email").href = "mailto:" + CONFIG.email;
 document.getElementById("contact-phone").textContent = CONFIG.phone;
 
 // ---- Donations (Swish) ----
-document.getElementById("swish-number").textContent = CONFIG.swish;
+if (CONFIG.swish) {
+  document.getElementById("swish-number").textContent = CONFIG.swish;
+} else {
+  document.getElementById("swish-number").textContent = "Swish number coming soon";
+  document.getElementById("copy-swish").hidden = true;
+}
 const amountButtons = document.querySelectorAll(".amount");
 const otherAmount = document.getElementById("donate-other");
 const amountEl = document.getElementById("donate-amount");
