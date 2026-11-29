@@ -8,8 +8,7 @@ const CONFIG = {
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"], days: ["2026-12-31"] },
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"], days: ["2026-12-31"] },
     galtero: {
-      name: "Nature walk on Galterö, Brännö", times: ["09:00", "10:00"], ferry: true,
-      addCity: true,        // can add the afternoon city trip
+      name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       prices: [
@@ -36,8 +35,7 @@ const CONFIG = {
       },
     },
     vrango: {
-      name: "Nature walk and sauna on Vrångö", times: ["09:00", "10:00"], ferry: true,
-      addCity: true,        // can add the afternoon city trip
+      name: "Nature walk and sauna on Vrångö", times: ["10:00", "12:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       prices: [
@@ -67,37 +65,6 @@ const CONFIG = {
           { label: "Evening, 18:00 to 23:00", price: 4250 },
         ],
       },
-    },
-    city: {
-      name: "City trip: Röda Sten, Lindholmen, skatepark and Karlatornet at dusk", times: ["13:00"],
-      days: ["2027-01-01"], // New Year's Day only
-      travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
-      // Shown on the card only (not chosen in the booking form)
-      prices: [
-        {
-          title: "Ferries and tram (Västtrafik, zone A)", per: "per journey",
-          note: "A single ticket lasts 90 minutes and covers the island ferry, the tram and the Älvsnabben river ferry from Klippan; with the walk at Röda Sten, plan on one ticket there and one back each. The short river ferry from Lindholmspiren to Stenpiren (line 286) is free. Prices from vasttrafik.se. Boats and trams run a holiday timetable on New Year's Day.",
-          options: [
-            { label: "Adult ticket", price: 38 },
-            { label: "Youth ticket", price: 29 },
-          ],
-        },
-        {
-          title: "Karlatornet viewing deck (Gothenburg View, floor 69)", per: "",
-          note: "Ticket prices change with the day and time and are shown when you book at gothenburgview.se. Its usual Friday hours are 10:00 to 23:00 and New Year's Day isn't listed as a change, but we'll check the booking calendar.",
-          options: [{ label: "Entry ticket", priceText: "shown when booking" }],
-        },
-        {
-          title: "Food and sights", per: "",
-          note: "Have lunch before we go, or on the island walk in the morning. Lindholmen Street Food Market opens on Saturdays only, so it's closed on New Year's Day (a Friday); the café at Gothenburg View is usually open 10:00 to 16:00 and its bar until 23:00. The skatepark is outdoors and free.",
-          options: [
-            { label: "Street food market", priceText: "closed on New Year's Day" },
-            { label: "Skateboarding park", priceText: "free" },
-            { label: "Röda Sten walk and graffiti walls", priceText: "free" },
-            { label: "Röda Sten art gallery", priceText: "closed on New Year's Day" },
-          ],
-        },
-      ],
     },
   },
   // The only days you can book (value = year-month-day)

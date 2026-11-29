@@ -1,6 +1,6 @@
 # Alfon's Winter Tours Ltd
 
-A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, a nature walk on Galterö (Brännö) with lunch, a nature walk on Vrångö with lunch and Kajkanten's sauna raft, and a city trip to Röda Sten, Lindholmen and Karlatornet. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
+A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, a nature walk on Galterö (Brännö) with lunch and a nature walk on Vrångö with lunch and Kajkanten's sauna raft. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
 
 ## Before going live: things to change
 
@@ -9,7 +9,7 @@ All in `config.js` (`CONFIG`), which every page uses:
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
 - `times` for each activity (the booking time slots)
-- `days`: the only days people can book (now New Year's Eve and New Year's Day). Each activity has its own `days` list (tea, the glögg tour and skating: New Year's Eve; the Galterö, Vrångö and city trips: New Year's Day), and the booking form offers only that day's activities.
+- `days`: the only days people can book (now New Year's Eve and New Year's Day). Each activity has its own `days` list (tea, the glögg tour and skating: New Year's Eve; the Galterö and Vrångö walks: New Year's Day), and the booking form offers only that day's activities.
 - `lunch` and `sauna` for the Galterö and Vrångö trips: the choices and prices shown on the cards and in the booking form (prices came from the venues' websites in November 2026; check them before New Year)
 
 The business name appears in `index.html` and `wishlist.html` (search for "Alfon's Winter Tours Ltd").
@@ -25,7 +25,7 @@ Photos around 1600 pixels wide, saved as JPG, load quickly.
 
 ## The route maps
 
-Visitors choose a route above the map: the glögg tour (stops in `script.js`, path in `tour-path.js`) or the Galterö, Vrångö and city trips (`routes.js`). The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it needs an internet connection (if it can't load, the stops are still listed under the map). The stops are in `script.js` (`STOPS`), each with a name, text, picture and latitude/longitude. To move a stop or add one, find the spot on openstreetmap.org, right-click and choose "Show address", and copy the two numbers.
+Visitors choose a route above the map: the glögg tour (stops in `script.js`, path in `tour-path.js`) or the Galterö and Vrångö walks (`routes.js`). The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it needs an internet connection (if it can't load, the stops are still listed under the map). The stops are in `script.js` (`STOPS`), each with a name, text, picture and latitude/longitude. To move a stop or add one, find the spot on openstreetmap.org, right-click and choose "Show address", and copy the two numbers.
 
 ## The wish list page
 
