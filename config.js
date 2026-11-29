@@ -63,7 +63,7 @@ const CONFIG = {
       },
       sauna: {
         title: "Kajkanten sauna raft: wood-fired sauna and hot tub", per: "for the whole raft",
-        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website. Kajkanten rents the raft out in three slots a day; we only offer the morning one, so everyone is back in good time for the airport. A note on their calendar says the raft is reserved for overnight guests on New Year's Day, so we'll check with Kajkanten that we can book it, and the sauna isn't confirmed until we reply.",
+        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website. Kajkanten rents the raft out in three slots a day; we only offer the morning one, so everyone is back in good time for the airport. Kajkanten's New Year package page says the raft is opened for its overnight guests from 09:00 to 12:00 on New Year's Day and doesn't say whether day visitors can book it, so we'll check with Kajkanten, and the sauna isn't confirmed until we reply.",
         options: [
           { label: "No sauna", price: 0 },
           { label: "Morning, 09:00 to 12:00", price: 2500 },
