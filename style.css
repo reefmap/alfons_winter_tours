@@ -132,6 +132,29 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 .total { font-size: 1.15rem; font-weight: bold; color: var(--sea); }
 .form-error { color: var(--red-dark); font-weight: bold; min-height: 1.2em; }
 
+/* Donations */
+.donate {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;
+  background: #fff; padding: 2rem; border-radius: var(--radius); box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  font-family: system-ui, sans-serif;
+}
+.donate-amounts { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: flex-end; align-content: flex-start; }
+.amount {
+  padding: 0.8rem 1.3rem; border: 2px solid #eadfcf; border-radius: 999px; background: #fffdf9;
+  font: bold 1.05rem system-ui, sans-serif; color: var(--ink); cursor: pointer;
+}
+.amount.active, .amount:hover { border-color: var(--red); background: #fff4f2; color: var(--red); }
+.amount-other { display: block; font-weight: 600; width: 100%; }
+.amount-other input {
+  display: block; width: 10rem; margin-top: 0.3rem; padding: 0.65rem 0.75rem;
+  font: inherit; font-weight: normal; border: 1px solid #cfc3b2; border-radius: 8px;
+}
+.donate-how { border-left: 5px solid var(--saffron); padding-left: 1.4rem; }
+.donate-step { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.swish-number { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0 0 0.8rem; }
+.swish-number span { font-size: 1.8rem; font-weight: bold; letter-spacing: 0.04em; color: var(--sea); }
+.button-small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+
 /* Footer */
 .site-footer { background: var(--sea); color: #e9eef3; text-align: center; padding: 2.5rem 1.2rem; font-family: system-ui, sans-serif; }
 .site-footer a { color: #ffd98f; }

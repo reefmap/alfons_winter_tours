@@ -18,6 +18,7 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#map">Tour map</a></li>
       <li><a href="#gallery">Pictures</a></li>
+      <li><a href="#donate">Donate</a></li>
       <li><a href="#book" class="nav-cta">Book</a></li>
     </ul>
   </nav>
@@ -56,9 +57,10 @@
         <img src="images/glogg-on-the-rocks.svg" alt="Friends drinking hot glögg on the rocks by the sea">
         <div class="card-body">
           <h3>Tour of Styrsö with hot glögg</h3>
-          <p>A relaxed guided walk around the island: the ferry piers, the old village paths and the granite hills with wide sea views (havsutsikt). We stop for hot glögg along the way.</p>
+          <p>A guided walk round the island from Madvägen: glögg at Halsvik, a game of football at Ämneviksvallen, more glögg with a sea view (havsutsikt) at Brännholmsviken and on the hilltop at Stora Rös, then ice skating on the lake before we walk back.</p>
           <ul class="facts">
-            <li>About 2 hours, easy walking</li>
+            <li>Starts and ends on Madvägen</li>
+            <li>Ice skates provided</li>
             <li>Times: 11:00 or 13:00</li>
           </ul>
           <p class="price"><strong>115 kr</strong> per person</p>
@@ -96,6 +98,8 @@
       <figure><img src="images/glogg-on-the-rocks.svg" alt="Friends drinking hot glögg by the sea"><figcaption>Hot glögg on the rocks</figcaption></figure>
       <figure><img src="images/sunset-bench.svg" alt="Two people on a bench watching the sunset with glögg"><figcaption>Sunset from the lookout</figcaption></figure>
       <figure><img src="images/afternoon-tea.svg" alt="Afternoon tea with buns by the window"><figcaption>Cinnamon buns and lussekatter</figcaption></figure>
+      <figure><img src="images/football.svg" alt="People playing football on the island pitch"><figcaption>Football at Ämneviksvallen</figcaption></figure>
+      <figure><img src="images/ice-skating.svg" alt="People ice skating on the frozen lake"><figcaption>Skating on the lake (skates provided)</figcaption></figure>
       <figure><img src="images/village-path.svg" alt="A path between wooden houses"><figcaption>The village paths</figcaption></figure>
       <figure><img src="images/ferry-pier.svg" alt="The ferry arriving at the pier"><figcaption>Arriving by ferry</figcaption></figure>
     </div>
@@ -143,6 +147,29 @@
       <button type="submit" class="button">Send booking request</button>
       <p class="small">Prices are negotiable. Nothing is booked until we reply to confirm.</p>
     </form>
+  </section>
+
+  <section id="donate" class="section">
+    <h2>Support us with a donation</h2>
+    <p class="lead">Enjoyed the cakes or the tour? A donation helps us keep the glögg warm and the skates sharp. Any amount is welcome.</p>
+    <div class="donate">
+      <div class="donate-amounts" role="group" aria-label="Choose an amount">
+        <button type="button" class="amount" data-amount="50">50 kr</button>
+        <button type="button" class="amount active" data-amount="100">100 kr</button>
+        <button type="button" class="amount" data-amount="200">200 kr</button>
+        <label class="amount-other">Other amount
+          <input type="number" id="donate-other" min="1" placeholder="kr">
+        </label>
+      </div>
+      <div class="donate-how">
+        <p class="donate-step">Open <strong>Swish</strong> on your phone and send <strong id="donate-amount">100 kr</strong> to:</p>
+        <p class="swish-number"><span id="swish-number">123 456 78 90</span>
+          <button type="button" class="button button-small" id="copy-swish">Copy number</button>
+        </p>
+        <p class="donate-step">Message: <strong id="donate-message">Donation</strong></p>
+        <p class="small" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
   </section>
 
 </main>

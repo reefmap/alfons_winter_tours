@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="People ice skating on a small frozen lake surrounded by rocks and trees">
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb4cc"/>
+      <stop offset="1" stop-color="#f1d3b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#sk)"/>
+  <path d="M0 300 q100 -80 220 -60 q80 10 140 40 q120 -70 240 -40 q120 30 200 10 L800 330 L0 330 z" fill="#8c7a72"/>
+  <g fill="#3f5a45">
+    <path d="M90 270 l24 -90 l24 90z"/><path d="M140 280 l20 -70 l20 70z"/>
+    <path d="M620 260 l24 -90 l24 90z"/><path d="M680 270 l18 -64 l18 64z"/>
+  </g>
+  <!-- frozen lake -->
+  <ellipse cx="400" cy="450" rx="420" ry="170" fill="#d9eaf3"/>
+  <ellipse cx="400" cy="450" rx="380" ry="140" fill="#e8f3f8"/>
+  <g stroke="#b7d2e2" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M180 470 q80 -30 160 0 q80 30 160 0"/>
+    <path d="M260 520 q60 -20 120 0"/>
+    <path d="M480 400 q60 -20 120 0"/>
+  </g>
+  <!-- skater 1 -->
+  <g>
+    <rect x="260" y="330" width="56" height="80" rx="24" fill="#2f5d62" transform="rotate(-10 288 370)"/>
+    <circle cx="282" cy="310" r="22" fill="#f0cdb3"/>
+    <path d="M260 306 q22 -36 44 0z" fill="#b8323a"/>
+    <path d="M276 404 l-20 52 M298 404 l34 40" stroke="#2c3e57" stroke-width="14" stroke-linecap="round"/>
+    <path d="M240 458 h32 M322 448 l28 6" stroke="#444" stroke-width="5" stroke-linecap="round"/>
+    <path d="M262 350 l-46 -12 M310 344 l44 -20" stroke="#2f5d62" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- skater 2 -->
+  <g>
+    <rect x="480" y="340" width="58" height="82" rx="25" fill="#6c4a7d"/>
+    <circle cx="509" cy="318" r="22" fill="#c99677"/>
+    <path d="M487 314 q22 -36 44 0z" fill="#e9a61c"/>
+    <path d="M498 418 l-12 54 M520 418 l14 54" stroke="#3a3a3a" stroke-width="14" stroke-linecap="round"/>
+    <path d="M470 474 h30 M524 474 h30" stroke="#444" stroke-width="5" stroke-linecap="round"/>
+    <path d="M484 360 l-34 24 M534 360 l34 24" stroke="#6c4a7d" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- pile of skates -->
+  <g transform="translate(90 500)">
+    <path d="M0 0 h40 v-30 h18 v30 h14 v10 h-72z" fill="#f2efe8" stroke="#999" stroke-width="2"/>
+    <path d="M-4 16 h80" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+    <path d="M70 10 h40 v-30 h18 v30 h14 v10 h-72z" fill="#2c3e57"/>
+    <path d="M66 26 h80" stroke="#666" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

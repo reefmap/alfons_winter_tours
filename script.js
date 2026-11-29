@@ -2,6 +2,7 @@
 const CONFIG = {
   email: "bookings@example.com",   // where booking requests are sent
   phone: "070-000 00 00",
+  swish: "123 456 78 90",          // Swish number for donations
   services: {
     tea:  { name: "Afternoon tea with home-made cakes", price: 90,  times: ["14:00", "15:30"] },
     tour: { name: "Tour of Styrsö with hot glögg",      price: 115, times: ["11:00", "13:00"] },
@@ -9,22 +10,58 @@ const CONFIG = {
 };
 // ----------------------------------------------------------------------
 
-// Tour stops. Coordinates are from OpenStreetMap (latitude, longitude).
+// Tour stops, in walking order. Coordinates are from OpenStreetMap (latitude, longitude).
+// The tour is a loop: it ends back at the first stop.
 const STOPS = [
-  { name: "Bratten ferry pier", lat: 57.61609, lng: 11.79420, img: "images/ferry-pier.svg",
-    text: "We meet the ferry from Saltholmen here and set off on foot. Styrsö has almost no cars, so the island is quiet and easy to walk." },
-  { name: "Styrsö church and the village paths", lat: 57.61647, lng: 11.78337, img: "images/village-path.svg",
-    text: "Narrow paths wind past the church, red and yellow wooden houses, old stone walls and gardens." },
-  { name: "Uttervik: sea view and hot glögg", lat: 57.61263, lng: 11.75443, img: "images/glogg-on-the-rocks.svg",
-    text: "On the west side the island opens up to a wide sea view (havsutsikt) over the skerries. We stop on the smooth granite rocks for hot glögg with almonds and raisins (alcohol-free is available)." },
-  { name: "Tången pier", lat: 57.62149, lng: 11.76989, img: "images/afternoon-tea.svg",
-    text: "The walk ends at Tången pier, with ferries back towards Saltholmen. Join us for afternoon tea with cinnamon buns and lussekatter afterwards if you like." },
+  { name: "Madvägen: start and finish", lat: 57.61509, lng: 11.78576, img: "images/village-path.svg",
+    text: "We meet on Madvägen in the middle of the island. Styrsö has almost no cars, so the walk is quiet and easy. The tour ends back here." },
+  { name: "Halsvik: first glögg stop", lat: 57.61252, lng: 11.77059, img: "images/glogg-on-the-rocks.svg",
+    text: "We walk down to Halsvik for our first pause with hot glögg, almonds and raisins (alcohol-free is available), looking out over the water." },
+  { name: "Ämneviksvallen: a game of football", lat: 57.61069, lng: 11.77637, img: "images/football.svg",
+    text: "Up to the island's football pitch for a friendly kick-about to warm up. Everyone can join in, or cheer from the side." },
+  { name: "Brännholmsviken: more glögg by the sea", lat: 57.60063, lng: 11.77273, img: "images/havsutsikt.svg",
+    text: "We walk up to Brännholmsviken in the south for more glögg and a wide sea view (havsutsikt) over the skerries." },
+  { name: "Stora Rös: glögg on the hilltop", lat: 57.60967, lng: 11.78474, img: "images/sunset-bench.svg",
+    text: "On to Stora Rös, a hilltop with an ancient stone cairn and views across the island, for another cup of glögg." },
+  { name: "The lake: ice skating", lat: 57.61069, lng: 11.78890, img: "images/ice-skating.svg",
+    text: "Down to the lake for ice skating. We bring the skates. We only go on the ice when it is thick enough to be safe." },
 ];
 
 // Contact details
 document.getElementById("contact-email").textContent = CONFIG.email;
 document.getElementById("contact-email").href = "mailto:" + CONFIG.email;
 document.getElementById("contact-phone").textContent = CONFIG.phone;
+
+// ---- Donations (Swish) ----
+document.getElementById("swish-number").textContent = CONFIG.swish;
+const amountButtons = document.querySelectorAll(".amount");
+const otherAmount = document.getElementById("donate-other");
+const amountEl = document.getElementById("donate-amount");
+
+function setAmount(kr) {
+  amountEl.textContent = kr ? `${kr} kr` : "any amount";
+}
+amountButtons.forEach((b) =>
+  b.addEventListener("click", () => {
+    amountButtons.forEach((x) => x.classList.toggle("active", x === b));
+    otherAmount.value = "";
+    setAmount(b.dataset.amount);
+  })
+);
+otherAmount.addEventListener("input", () => {
+  const kr = parseInt(otherAmount.value, 10);
+  amountButtons.forEach((x) => x.classList.remove("active"));
+  setAmount(Number.isInteger(kr) && kr > 0 ? kr : null);
+});
+document.getElementById("copy-swish").addEventListener("click", async () => {
+  const status = document.getElementById("copy-status");
+  try {
+    await navigator.clipboard.writeText(CONFIG.swish.replace(/\s/g, ""));
+    status.textContent = "Number copied. Paste it into Swish.";
+  } catch {
+    status.textContent = "Couldn't copy automatically. Please type the number into Swish.";
+  }
+});
 
 // ---- Map (Leaflet + OpenStreetMap) ----
 const stopList = document.getElementById("stop-list");
@@ -62,7 +99,7 @@ if (window.L) {
   }).addTo(map);
 
   const points = STOPS.map((s) => [s.lat, s.lng]);
-  L.polyline(points, { color: "#a3322a", weight: 4, dashArray: "8 10", opacity: 0.85 }).addTo(map);
+  L.polyline([...points, points[0]], { color: "#a3322a", weight: 4, dashArray: "8 10", opacity: 0.85 }).addTo(map);
 
   STOPS.forEach((s, i) => {
     const icon = L.divIcon({ className: "stop-marker", html: String(i + 1), iconSize: [36, 36], iconAnchor: [18, 18] });

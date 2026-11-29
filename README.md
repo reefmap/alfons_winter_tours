@@ -8,6 +8,7 @@ All in `script.js`, at the top (`CONFIG`):
 
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
+- `swish`: the Swish number shown in the donation section
 - `price` and `times` for each service
 
 The business name appears in `index.html` (search for "Styrsö Fika & Glögg").
