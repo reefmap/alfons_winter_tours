@@ -9,19 +9,16 @@ const CONFIG = {
 };
 // ----------------------------------------------------------------------
 
+// Tour stops. Coordinates are from OpenStreetMap (latitude, longitude).
 const STOPS = [
-  { title: "1. Bratten ferry pier", img: "images/ferry-pier.svg",
-    text: "We meet the ferry from Saltholmen and set off on foot. Styrsö has almost no cars, so the island is quiet and easy to walk." },
-  { title: "2. The village paths", img: "images/village-path.svg",
-    text: "Narrow paths wind between red and yellow wooden houses, old stone walls and gardens." },
-  { title: "3. The lookout hill", img: "images/havsutsikt.svg",
-    text: "A short climb up smooth granite to the best sea view (havsutsikt) on the island, out over the skerries to the open sea." },
-  { title: "4. The western rocks", img: "images/sunset-bench.svg",
-    text: "Our favourite spot for the low winter sun. Time for a cup of hot glögg with almonds and raisins." },
-  { title: "5. Glögg on the granite", img: "images/glogg-on-the-rocks.svg",
-    text: "A second round of glögg (alcohol-free is available) while we share stories about island life." },
-  { title: "6. Tången and afternoon tea", img: "images/afternoon-tea.svg",
-    text: "The walk ends near Tången pier. Stay on for afternoon tea with cinnamon buns and lussekatter if you like." },
+  { name: "Bratten ferry pier", lat: 57.61609, lng: 11.79420, img: "images/ferry-pier.svg",
+    text: "We meet the ferry from Saltholmen here and set off on foot. Styrsö has almost no cars, so the island is quiet and easy to walk." },
+  { name: "Styrsö church and the village paths", lat: 57.61647, lng: 11.78337, img: "images/village-path.svg",
+    text: "Narrow paths wind past the church, red and yellow wooden houses, old stone walls and gardens." },
+  { name: "Uttervik: sea view and hot glögg", lat: 57.61263, lng: 11.75443, img: "images/glogg-on-the-rocks.svg",
+    text: "On the west side the island opens up to a wide sea view (havsutsikt) over the skerries. We stop on the smooth granite rocks for hot glögg with almonds and raisins (alcohol-free is available)." },
+  { name: "Tången pier", lat: 57.62149, lng: 11.76989, img: "images/afternoon-tea.svg",
+    text: "The walk ends at Tången pier, with ferries back towards Saltholmen. Join us for afternoon tea with cinnamon buns and lussekatter afterwards if you like." },
 ];
 
 // Contact details
@@ -29,17 +26,64 @@ document.getElementById("contact-email").textContent = CONFIG.email;
 document.getElementById("contact-email").href = "mailto:" + CONFIG.email;
 document.getElementById("contact-phone").textContent = CONFIG.phone;
 
-// ---- Map stops ----
-const stopButtons = document.querySelectorAll(".stop");
-function showStop(i) {
+// ---- Map (Leaflet + OpenStreetMap) ----
+const stopList = document.getElementById("stop-list");
+const markers = [];
+
+function showStop(i, fromMap) {
   const s = STOPS[i];
   document.getElementById("stop-img").src = s.img;
-  document.getElementById("stop-title").textContent = s.title;
+  document.getElementById("stop-img").alt = s.name;
+  document.getElementById("stop-title").textContent = `${i + 1}. ${s.name}`;
   document.getElementById("stop-text").textContent = s.text;
-  stopButtons.forEach((b, j) => b.classList.toggle("active", j === i));
+  stopList.querySelectorAll("button").forEach((b, j) => b.classList.toggle("active", j === i));
+  markers.forEach((m, j) => {
+    const el = m.getElement && m.getElement();
+    if (el) el.classList.toggle("active", j === i);
+  });
+  if (markers[i] && !fromMap) markers[i].openPopup();
 }
-stopButtons.forEach((b) => b.addEventListener("click", () => showStop(Number(b.dataset.stop))));
-showStop(0);
+
+STOPS.forEach((s, i) => {
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = s.name;
+  b.addEventListener("click", () => showStop(i));
+  li.appendChild(b);
+  stopList.appendChild(li);
+});
+
+if (window.L) {
+  const map = L.map("leaflet-map", { scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  const points = STOPS.map((s) => [s.lat, s.lng]);
+  L.polyline(points, { color: "#a3322a", weight: 4, dashArray: "8 10", opacity: 0.85 }).addTo(map);
+
+  STOPS.forEach((s, i) => {
+    const icon = L.divIcon({ className: "stop-marker", html: String(i + 1), iconSize: [36, 36], iconAnchor: [18, 18] });
+    const m = L.marker([s.lat, s.lng], { icon, title: s.name, alt: `Stop ${i + 1}: ${s.name}` })
+      .addTo(map)
+      .bindPopup(`<strong>${i + 1}. ${s.name}</strong>`);
+    m.on("click", () => showStop(i, true));
+    markers.push(m);
+  });
+
+  // Fit the island once the page layout is final (the map may be laid out at zero size at first)
+  const bounds = L.latLngBounds(points).pad(0.2);
+  const fit = () => { map.invalidateSize(); map.fitBounds(bounds); };
+  map.setView(bounds.getCenter(), 14);
+  if (document.readyState === "complete") fit();
+  else window.addEventListener("load", fit);
+} else {
+  document.getElementById("leaflet-map").innerHTML =
+    '<p class="map-offline">The map needs an internet connection. The tour stops are listed below.</p>';
+}
+showStop(0, true);
 
 // ---- Booking form ----
 const form = document.getElementById("booking-form");

@@ -84,23 +84,21 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 
 /* Map */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
-.map-wrap { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
-.island-map { width: 100%; height: auto; display: block; }
-.island-map .land { fill: #e8dfc9; stroke: #b8ae98; stroke-width: 3; }
-.island-map .route { fill: none; stroke: var(--red); stroke-width: 5; stroke-dasharray: 12 10; stroke-linecap: round; }
-.map-label text { font: bold 20px Georgia, serif; fill: #3d3630; }
-.map-label .map-sea { font: italic 18px Georgia, serif; fill: #4f7593; }
-.map-compass { font: bold 12px system-ui, sans-serif; fill: #3d3630; }
-.stop {
-  position: absolute; transform: translate(-50%, -50%);
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 3px solid #fff; background: var(--sea); color: #fff;
-  font: bold 1.05rem system-ui, sans-serif; cursor: pointer;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-  transition: transform 0.15s, background 0.15s;
+.map-wrap { height: 520px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #bcd6e6; }
+.map-offline { padding: 2rem; font-family: system-ui, sans-serif; }
+.stop-marker {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 3px solid #fff; background: var(--sea); color: #fff;
+  font: bold 1rem system-ui, sans-serif; box-shadow: 0 3px 8px rgba(0,0,0,0.35);
 }
-.stop:hover, .stop:focus-visible { transform: translate(-50%, -50%) scale(1.15); }
-.stop.active { background: var(--red); transform: translate(-50%, -50%) scale(1.2); }
+.stop-marker.active { background: var(--red); }
+.stop-list { margin: 1rem 0 0; padding-left: 1.6rem; font-family: system-ui, sans-serif; }
+.stop-list li { margin-bottom: 0.3rem; }
+.stop-list button {
+  background: none; border: none; padding: 0.2rem 0; font: inherit; color: var(--sea);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;
+}
+.stop-list button.active { color: var(--red); font-weight: bold; }
 .stop-panel { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.1); position: sticky; top: 5rem; }
 .stop-panel img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 .stop-panel h3 { margin: 1.2rem 1.4rem 0.4rem; color: var(--sea); }
@@ -144,5 +142,5 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
   .stop-panel { position: static; }
   .hero { min-height: 70vh; }
   .hero-text { padding: 1.4rem; }
-  .stop { width: 34px; height: 34px; }
+  .map-wrap { height: 380px; }
 }

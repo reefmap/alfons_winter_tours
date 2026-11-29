@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Styrsö Fika &amp; Glögg | Afternoon tea and island tours</title>
   <meta name="description" content="Home-made afternoon tea with cinnamon buns and lussekatter, and guided tours of Styrsö with hot glögg and sea views.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -70,60 +72,12 @@
 
   <section id="map" class="section section-alt">
     <h2>The glögg tour map</h2>
-    <p class="lead">Tap a numbered stop to see what you'll find there.</p>
+    <p class="lead">Tap a numbered stop on the map to see what you'll find there. Drag and zoom to explore the island.</p>
 
     <div class="map-layout">
-      <div class="map-wrap">
-        <svg class="island-map" viewBox="0 0 600 800" role="img" aria-labelledby="map-title">
-          <title id="map-title">Illustrated map of Styrsö with the tour route and six stops</title>
-          <rect width="600" height="800" fill="#bcd6e6"/>
-          <g fill="#a9cbe0">
-            <path d="M40 80 q30 -20 60 0 q-30 20 -60 0z"/>
-            <path d="M500 700 q30 -16 60 0 q-30 16 -60 0z"/>
-            <path d="M470 160 q24 -14 48 0 q-24 14 -48 0z"/>
-          </g>
-          <!-- neighbouring islets -->
-          <g fill="#d9d3c4" stroke="#b8ae98" stroke-width="2">
-            <path d="M500 60 q40 -10 60 20 q-10 40 -50 30 q-30 -20 -10 -50z"/>
-            <path d="M60 640 q30 -20 50 10 q-10 30 -40 24 q-24 -10 -10 -34z"/>
-            <path d="M520 560 q24 -8 34 14 q-8 24 -30 18 q-16 -12 -4 -32z"/>
-          </g>
-          <!-- Styrsö -->
-          <path class="land" d="M300 70 q60 -10 80 40 q10 40 50 60 q40 30 20 80 q-20 40 10 80 q40 50 30 110 q-10 50 -60 60 q-40 10 -40 50 q0 60 -50 90 q-60 30 -110 0 q-40 -30 -70 -70 q-30 -50 0 -100 q20 -40 -10 -80 q-30 -50 10 -100 q30 -40 50 -90 q30 -70 90 -80z"/>
-          <!-- woods and hills -->
-          <g fill="#9fb98a" opacity="0.8">
-            <ellipse cx="380" cy="330" rx="60" ry="40"/>
-            <ellipse cx="260" cy="620" rx="70" ry="45"/>
-          </g>
-          <g fill="#b9a99a">
-            <path d="M190 380 l30 -40 l30 40z"/>
-            <path d="M150 580 l26 -34 l26 34z"/>
-          </g>
-          <!-- route -->
-          <path class="route" d="M330 120 Q300 180 300 250 Q290 310 220 360 Q160 450 170 560 Q240 520 330 450 Q390 470 440 480"/>
-          <!-- labels -->
-          <g class="map-label">
-            <text x="352" y="104">Bratten</text>
-            <text x="462" y="534">Tången</text>
-            <text x="188" y="742">Skäret</text>
-            <text x="64" y="40" class="map-sea">Kattegat</text>
-            <text x="470" y="250" class="map-sea">to Gothenburg ↗</text>
-          </g>
-          <!-- compass -->
-          <g transform="translate(540 760)">
-            <circle r="22" fill="#ffffff" opacity="0.8"/>
-            <path d="M0 -18 l6 16 l-6 -4 l-6 4z" fill="#a3322a"/>
-            <text y="16" text-anchor="middle" class="map-compass">N</text>
-          </g>
-        </svg>
-
-        <!-- stops: positions are % of the map (x/600, y/800) -->
-        <button class="stop" style="left:55%;top:15%" data-stop="0" aria-label="Stop 1: Bratten ferry pier">1</button>
-        <button class="stop" style="left:50%;top:31.25%" data-stop="1" aria-label="Stop 2: The village paths">2</button>
-        <button class="stop" style="left:36.7%;top:45%" data-stop="2" aria-label="Stop 3: The lookout hill">3</button>
-        <button class="stop" style="left:28.3%;top:70%" data-stop="3" aria-label="Stop 4: The western rocks">4</button>
-        <button class="stop" style="left:55%;top:56.25%" data-stop="4" aria-label="Stop 5: Glögg on the granite">5</button>
-        <button class="stop" style="left:73.3%;top:60%" data-stop="5" aria-label="Stop 6: Tången and afternoon tea">6</button>
+      <div>
+        <div id="leaflet-map" class="map-wrap" role="region" aria-label="Map of Styrsö with the tour stops"></div>
+        <ol class="stop-list" id="stop-list" aria-label="Tour stops"></ol>
       </div>
 
       <aside class="stop-panel" aria-live="polite">
@@ -132,7 +86,7 @@
         <p id="stop-text">We meet the ferry from Saltholmen and set off on foot. Styrsö has almost no cars, so the island is quiet and easy to walk.</p>
       </aside>
     </div>
-    <p class="small">Illustrated map, not to scale. We'll send the exact meeting point when we confirm your booking.</p>
+    <p class="small">The dashed line shows the order of the stops, not the exact paths we walk. We'll send the meeting point when we confirm your booking.</p>
   </section>
 
   <section id="gallery" class="section">
@@ -199,6 +153,8 @@
   <p class="small">Styrsö, Gothenburg southern archipelago · Ferry from Saltholmen</p>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="script.js"></script>
 </body>
 </html>

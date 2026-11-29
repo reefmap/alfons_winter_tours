@@ -21,6 +21,10 @@ The pictures in `images/` are illustrations. To use your own photos, put a photo
 
 Photos around 1600 pixels wide, saved as JPG, load quickly.
 
+## The tour map
+
+The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it needs an internet connection (if it can't load, the stops are still listed under the map). The stops are in `script.js` (`STOPS`), each with a name, text, picture and latitude/longitude. To move a stop or add one, find the spot on openstreetmap.org, right-click and choose "Show address", and copy the two numbers.
+
 ## How bookings work
 
 GitHub Pages can't store data, so the booking form opens the guest's email app with a ready-written booking request addressed to you. You confirm by replying. Nothing is booked automatically.
