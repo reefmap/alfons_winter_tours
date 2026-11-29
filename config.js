@@ -37,16 +37,6 @@ const CONFIG = {
       name: "Nature walk on Galterö, Brännö", times: ["09:00", "10:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
-      prices: [
-        {
-          title: "Island ferry (Västtrafik, zone A)", per: "per journey",
-          note: "One ticket there and one back each. Prices from vasttrafik.se. Boats run a holiday timetable on New Year's Day.",
-          options: [
-            { label: "Adult ticket", price: 38 },
-            { label: "Youth ticket", price: 29 },
-          ],
-        },
-      ],
       lunch: {
         title: "Lunch at Brännö Värdshus", per: "per person",
         note: "From the restaurant's menu (September 2026). Brännö Värdshus hasn't published opening hours after 13 December, so it may be closed on New Year's Day. We'll check, and if it's closed, bring a packed lunch.",
@@ -64,16 +54,6 @@ const CONFIG = {
       name: "Nature walk and sauna on Vrångö", times: ["09:00", "10:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
-      prices: [
-        {
-          title: "Island ferry (Västtrafik, zone A)", per: "per journey",
-          note: "One ticket there and one back each. Prices from vasttrafik.se. Boats run a holiday timetable on New Year's Day.",
-          options: [
-            { label: "Adult ticket", price: 38 },
-            { label: "Youth ticket", price: 29 },
-          ],
-        },
-      ],
       lunch: {
         title: "Lunch on Vrångö", per: "per person",
         note: "Bring a packed lunch: the harbour restaurant (Hamnkrogen Lotsen) is closed from 20 December to late February, and no other place on Vrångö has said it's open on New Year's Day.",
