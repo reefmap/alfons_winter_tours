@@ -3,9 +3,10 @@ const CONFIG = {
   email: "bookings@example.com",   // where booking requests are sent
   phone: "070-000 00 00",
   services: {
-    tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"] },
-    tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"] },
-    skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"] },
+    // New Year's Eve only
+    tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"], days: ["2026-12-31"] },
+    tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"], days: ["2026-12-31"] },
+    skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"], days: ["2026-12-31"] },
     galtero: {
       name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only

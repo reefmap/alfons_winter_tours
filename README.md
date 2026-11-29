@@ -9,7 +9,7 @@ All in `script.js`, at the top (`CONFIG`):
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
 - `times` for each activity (the booking time slots)
-- `days`: the only days people can book (now New Year's Eve and New Year's Day). An activity with its own `days` list (the Galterö, Vrångö and city trips: New Year's Day only) can only be booked on those days.
+- `days`: the only days people can book (now New Year's Eve and New Year's Day). Each activity has its own `days` list (tea, the glögg tour and skating: New Year's Eve; the Galterö, Vrångö and city trips: New Year's Day), and the booking form offers only that day's activities.
 - `lunch` and `sauna` for the Galterö and Vrångö trips: the choices and prices shown on the cards and in the booking form (prices came from the venues' websites in November 2026; check them before New Year)
 
 The business name appears in `index.html` and `wishlist.html` (search for "Alfon's Winter Tours Ltd").
