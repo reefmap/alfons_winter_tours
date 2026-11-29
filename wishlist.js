@@ -26,6 +26,7 @@
     const card = el("article", "wl-card" + (done ? " wl-done" : ""));
     card.appendChild(el("div", "wl-icon", item.icon || "🎁"));
     card.appendChild(el("h3", null, item.name));
+    if (item.price) card.appendChild(el("p", "wl-price", item.price));
 
     if (item.options) {
       if (item.note) card.appendChild(el("p", "wl-note", item.note));
