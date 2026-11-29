@@ -1,0 +1,35 @@
+.wl-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--sea); margin: 0 0 0.5rem; }
+.wl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.4rem; margin: 2rem 0; }
+.wl-card {
+  background: #fff; border-radius: var(--radius); padding: 1.4rem;
+  box-shadow: 0 6px 20px rgba(60, 40, 20, 0.1);
+  display: flex; flex-direction: column; font-family: system-ui, sans-serif;
+}
+.wl-card h3 { font-family: Georgia, serif; color: var(--sea); margin: 0.3rem 0 0.6rem; font-size: 1.25rem; }
+.wl-icon { font-size: 2.6rem; line-height: 1; }
+.wl-note { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.9rem; }
+.wl-options { margin: 0 0 0.8rem; padding-left: 1.1rem; font-size: 0.9rem; color: var(--ink); }
+.wl-bar { height: 12px; background: #efe6d8; border-radius: 999px; overflow: hidden; margin-top: auto; }
+.wl-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), var(--red)); border-radius: 999px; }
+.wl-raised { margin: 0.5rem 0 1rem; font-size: 0.92rem; color: var(--muted); }
+.wl-card .button { align-self: flex-start; }
+.wl-card .button:disabled { background: #9aa9a0; cursor: default; }
+.wl-done { outline: 3px solid #7fb685; }
+.wl-done .wl-fill { background: #4f9a5a; }
+
+.wl-dialog {
+  border: none; border-radius: var(--radius); padding: 2rem; width: min(480px, 92vw);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3); font-family: system-ui, sans-serif; color: var(--ink);
+}
+.wl-dialog::backdrop { background: rgba(20, 30, 45, 0.55); }
+.wl-dialog h2 { font-family: Georgia, serif; margin: 0.2rem 0 1rem; color: var(--sea); }
+.wl-close {
+  position: absolute; top: 0.6rem; right: 0.8rem; background: none; border: none;
+  font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--muted);
+}
+.wl-d-icon { font-size: 2.6rem; margin: 0; line-height: 1; }
+.wl-d-step { font-weight: bold; margin: 1.2rem 0 0.6rem; }
+.wl-bank { border-left: 5px solid var(--saffron); padding-left: 1rem; }
+.wl-bank-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.3rem 0; }
+.wl-bank-label { color: var(--muted); }
+.wl-coming { margin: 0; }

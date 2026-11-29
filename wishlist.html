@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wish list | Styrsö Fika &amp; Glögg</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wishlist.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="index.html">Styrsö Fika &amp; Glögg</a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#map">Tour map</a></li>
+      <li><a href="index.html#donate">Donate</a></li>
+      <li><a href="wishlist.html" aria-current="page">Wish list</a></li>
+      <li><a href="index.html#book" class="nav-cta">Book</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="section">
+  <h1 id="wl-title" class="wl-title">Wish list</h1>
+  <p id="wl-intro" class="lead"></p>
+  <div id="wl-grid" class="wl-grid"></div>
+  <p class="small">Amounts raised are updated by hand, so new contributions can take a little while to show.</p>
+</main>
+
+<dialog id="wl-dialog" class="wl-dialog" aria-labelledby="wl-d-title">
+  <form method="dialog">
+    <button class="wl-close" value="close" aria-label="Close">×</button>
+  </form>
+  <p class="wl-d-icon" id="wl-d-icon"></p>
+  <h2 id="wl-d-title"></h2>
+  <p class="wl-d-step">1. Choose an amount</p>
+  <div class="donate-amounts" id="wl-d-amounts" role="group" aria-label="Choose an amount"></div>
+  <p class="wl-d-step">2. Send it by bank transfer</p>
+  <div id="wl-d-bank" class="wl-bank"></div>
+</dialog>
+
+<footer class="site-footer">
+  <p><strong>Styrsö Fika &amp; Glögg</strong></p>
+  <p class="small"><a href="index.html">Back to the main page</a></p>
+</footer>
+
+<script src="wishlist-data.js"></script>
+<script src="wishlist.js"></script>
+</body>
+</html>

@@ -26,6 +26,14 @@ Photos around 1600 pixels wide, saved as JPG, load quickly.
 
 The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it needs an internet connection (if it can't load, the stops are still listed under the map). The stops are in `script.js` (`STOPS`), each with a name, text, picture and latitude/longitude. To move a stop or add one, find the spot on openstreetmap.org, right-click and choose "Show address", and copy the two numbers.
 
+## The wish list page
+
+`wishlist.html` shows the wish list. Everything on it is set in `wishlist-data.js`:
+
+- `items`: each wish with a `goal` (target in kronor; the starting values are rough estimates) and `raised` (how much has come in; update it by hand when money arrives, then republish)
+- `amounts`: the contribution amounts people can pick
+- `bank`: your bank details. While these are empty the page says "Bank details coming soon".
+
 ## How bookings work
 
 GitHub Pages can't store data, so the booking form opens the guest's email app with a ready-written booking request addressed to you. You confirm by replying. Nothing is booked automatically.
