@@ -5,6 +5,7 @@ const CONFIG = {
   services: {
     tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"] },
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"] },
+    skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"] },
   },
 };
 // ----------------------------------------------------------------------
@@ -18,12 +19,10 @@ const STOPS = [
     text: "We walk down to Halsvik for our first pause with hot glögg, almonds and raisins (alcohol-free is available), looking out over the water." },
   { name: "Ämneviksvallen: a game of football", lat: 57.61069, lng: 11.77637, img: "images/football.svg",
     text: "Up to the island's football pitch for a friendly kick-about to warm up. Everyone can join in, or cheer from the side." },
-  { name: "Brännholmsviken: more glögg by the sea", lat: 57.60063, lng: 11.77273, img: "images/havsutsikt.svg",
-    text: "We walk up to Brännholmsviken in the south for more glögg and a wide sea view (havsutsikt) over the skerries." },
+  { name: "Brännholmsviken: sausage grilling and glögg", lat: 57.60063, lng: 11.77273, img: "images/sausage-grilling.svg",
+    text: "We walk on to Brännholmsviken in the south, light a fire on the rocks and grill sausages, with more glögg and a wide sea view (havsutsikt) over the skerries." },
   { name: "Stora Rös: glögg on the hilltop", lat: 57.60967, lng: 11.78474, img: "images/sunset-bench.svg",
-    text: "On to Stora Rös, a hilltop with an ancient stone cairn and views across the island, for another cup of glögg." },
-  { name: "The lake: ice skating", lat: 57.61069, lng: 11.78890, img: "images/ice-skating.svg",
-    text: "Down to the lake for ice skating. We bring the skates. We only go on the ice when it is thick enough to be safe." },
+    text: "On to Stora Rös, a hilltop with an ancient stone cairn and views across the island, for a last cup of glögg before we walk back to Madvägen." },
 ];
 
 // Contact details

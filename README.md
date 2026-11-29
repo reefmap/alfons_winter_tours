@@ -1,6 +1,6 @@
 # Styrsö Fika & Glögg
 
-A one-page website for afternoon tea with home-made cakes and tours of Styrsö with hot glögg. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
+A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, and ice skating on the lake. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
 
 ## Before going live: things to change
 
