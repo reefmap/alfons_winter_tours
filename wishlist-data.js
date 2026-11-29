@@ -32,8 +32,6 @@ const WISHLIST = {
       note: "Victorinox Spartan 343–459 kr." },
     { name: "EarPods / headphones", icon: "🎧", price: 500, given: false,
       note: "Apple EarPods 229–269 kr, JBL wireless in-ear about 490 kr." },
-    { name: "Xbox One controller", icon: "🎮", price: 600, given: false,
-      note: "Official controller 549–699 kr (Power, Webhallen)." },
     { name: "Spotify Premium (1 year)", icon: "🎵", price: 1800, given: false,
       note: "149 kr a month. Six months would be about 900 kr." },
   ],
