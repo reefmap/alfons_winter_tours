@@ -264,7 +264,6 @@ function refreshTimes() {
     timeSelect.appendChild(opt);
   });
   if (svc.times.includes(previous)) timeSelect.value = previous;
-  refreshDays(svc);
   // Shoe sizes only for skating (we fetch skates to fit from Fritidsbanken);
   // ferry pier, lunch and sauna only for the island trips that have them
   const svcKey = selectedService();
@@ -352,34 +351,47 @@ function parseShoeSizes(text) {
   return (text.match(/\d+(?:[.,]5)?/g) || []).map((s) => parseFloat(s.replace(",", ".")));
 }
 
-// The days you can book come from CONFIG.days; some activities run on fewer days
-function allowedDays(svc) {
-  return CONFIG.days.filter((d) => !svc.days || svc.days.includes(d.value));
+// The day is chosen first; only the activities that run on that day are offered
+function runsOn(svc, day) {
+  return !svc.days || svc.days.includes(day);
 }
-function refreshDays(svc) {
-  const previous = dateInput.value;
-  dateInput.innerHTML = "";
-  allowedDays(svc).forEach((d) => {
-    const opt = document.createElement("option");
-    opt.value = d.value;
-    opt.textContent = d.label;
-    dateInput.appendChild(opt);
+CONFIG.days.forEach((d) => {
+  const opt = document.createElement("option");
+  opt.value = d.value;
+  opt.textContent = d.label;
+  dateInput.appendChild(opt);
+});
+function refreshServices() {
+  const radios = [...form.querySelectorAll('input[name="service"]')];
+  radios.forEach((r) => {
+    r.closest("label").hidden = !runsOn(CONFIG.services[r.value], dateInput.value);
   });
-  if ([...dateInput.options].some((o) => o.value === previous)) dateInput.value = previous;
+  const checked = radios.find((r) => r.checked);
+  if (!checked || checked.closest("label").hidden) {
+    const first = radios.find((r) => !r.closest("label").hidden);
+    if (first) first.checked = true;
+  }
+  refreshTimes();
 }
+dateInput.addEventListener("change", refreshServices);
 form.querySelectorAll('input[name="service"]').forEach((r) =>
   r.addEventListener("change", refreshTimes)
 );
 lunchSelect.addEventListener("change", updateExtrasTotal);
 saunaSelect.addEventListener("change", updateExtrasTotal);
 peopleInput.addEventListener("input", updateExtrasTotal);
-refreshTimes();
+refreshServices();
 
 // "Book" buttons on the activity cards pre-select the activity
 document.querySelectorAll("[data-service]").forEach((a) =>
   a.addEventListener("click", () => {
     const radio = form.querySelector(`input[name="service"][value="${a.dataset.service}"]`);
-    if (radio) { radio.checked = true; refreshTimes(); }
+    if (!radio) return;
+    // If the activity doesn't run on the chosen day, switch to a day it does run on
+    const svc = CONFIG.services[radio.value];
+    if (!runsOn(svc, dateInput.value)) { dateInput.value = svc.days[0]; }
+    radio.checked = true;
+    refreshServices();
   })
 );
 
@@ -394,7 +406,7 @@ form.addEventListener("submit", (e) => {
   const people = parseInt(peopleInput.value, 10);
   const svc = CONFIG.services[selectedService()];
 
-  const day = allowedDays(svc).find((d) => d.value === date);
+  const day = CONFIG.days.find((d) => d.value === date && runsOn(svc, d.value));
   const missing = [];
   if (!day) missing.push("a day");
   if (!Number.isInteger(people) || people < 1 || people > 20) missing.push("the number of people (1 to 20)");

@@ -186,6 +186,10 @@
     <p class="lead">Fill in the form and press send. Your email app opens with the booking ready to go, and we'll reply to confirm.</p>
 
     <form id="booking-form" class="booking" novalidate>
+      <label class="day-field">Which day?
+        <select name="date" id="date" required></select>
+      </label>
+
       <fieldset>
         <legend>What would you like?</legend>
         <label class="choice"><input type="radio" name="service" value="tea" checked> Afternoon tea with home-made cakes</label>
@@ -197,9 +201,6 @@
       </fieldset>
 
       <div class="row">
-        <label>Day
-          <select name="date" id="date" required></select>
-        </label>
         <label>Time
           <select name="time" id="time" required></select>
         </label>

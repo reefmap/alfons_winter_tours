@@ -154,6 +154,7 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 .booking input:focus, .booking select:focus, .booking textarea:focus { outline: 3px solid #f1c48a; border-color: var(--red); }
 .optional { font-weight: normal; color: var(--muted); }
 .booking [hidden] { display: none; }
+.booking .day-field { max-width: 24rem; margin-bottom: 1.4rem; }
 .hint { display: block; margin-top: 0.3rem; font-weight: normal; font-size: 0.9rem; color: var(--muted); }
 .total { font-size: 1.15rem; font-weight: bold; color: var(--sea); }
 .form-error { color: var(--red-dark); font-weight: bold; min-height: 1.2em; }
