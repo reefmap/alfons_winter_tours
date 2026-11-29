@@ -30,6 +30,6 @@ const WISHLIST = {
     { name: "Walkie-talkies",                icon: "📻", goal: 400,   raised: 0 },
     { name: "Pocket knife",                  icon: "🧰", goal: 300,   raised: 0 },
     { name: "Wool socks",                    icon: "🧦", goal: 200,   raised: 0 },
-    { name: "Gaming laptop",                 icon: "💻", goal: 10000, raised: 0 },
+    { name: "Gaming laptop",                 icon: "💻", goal: 7500, raised: 0 },
   ],
 };
