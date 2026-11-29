@@ -8,7 +8,6 @@ All in `script.js`, at the top (`CONFIG`):
 
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
-- `swish`: the Swish number shown in the donation section
 - `price` and `times` for each service
 
 The business name appears in `index.html` (search for "Styrsö Fika & Glögg").
@@ -30,7 +29,7 @@ The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it ne
 
 `wishlist.html` shows the wish list. Everything on it is set in `wishlist-data.js`:
 
-- `laptop`: the big wish people chip in towards, with a `goal` and `raised` (update `raised` by hand when money arrives, then republish) and the `amounts` people can choose
+- `laptop`: the big wish people chip in towards (its progress also shows in the "Laptop fund" section of the main page, and the tour card says tour money goes to it), with a `goal` and `raised` (update `raised` by hand when money arrives, then republish) and the `amounts` people can choose
 - `gifts`: small gifts that one person gives in full, each with a `price`. Set `given: true` once someone has taken it, so the button says "Already given".
 - `bank`: your bank details. While these are empty the page says "Bank details coming soon".
 

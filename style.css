@@ -151,9 +151,18 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 }
 .donate-how { border-left: 5px solid var(--saffron); padding-left: 1.4rem; }
 .donate-step { margin: 0 0 0.6rem; font-size: 1.05rem; }
-.swish-number { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 0 0 0.8rem; }
-.swish-number span { font-size: 1.8rem; font-weight: bold; letter-spacing: 0.04em; color: var(--sea); }
 .button-small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+
+/* Progress bar (laptop fund here and on the wish list) */
+.wl-bar { height: 14px; background: #efe6d8; border-radius: 999px; overflow: hidden; }
+.wl-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), var(--red)); border-radius: 999px; }
+.laptop-fund { align-items: center; }
+.laptop-fund-title { font-size: 1.3rem; margin: 0 0 0.8rem; }
+.laptop-fund .wl-bar { margin-bottom: 0.6rem; }
+.laptop-note {
+  font-family: system-ui, sans-serif; font-size: 0.95rem; margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem; background: #fff6e0; border-radius: 8px; border-left: 4px solid var(--saffron);
+}
 
 /* Footer */
 .site-footer { background: var(--sea); color: #e9eef3; text-align: center; padding: 2.5rem 1.2rem; font-family: system-ui, sans-serif; }

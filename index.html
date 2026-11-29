@@ -18,7 +18,7 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#map">Tour map</a></li>
       <li><a href="#gallery">Pictures</a></li>
-      <li><a href="#donate">Donate</a></li>
+      <li><a href="#donate">Laptop fund</a></li>
       <li><a href="wishlist.html">Wish list</a></li>
       <li><a href="#book" class="nav-cta">Book</a></li>
     </ul>
@@ -66,6 +66,7 @@
             <li>Times: 11:00 or 13:00</li>
           </ul>
           <p class="price"><strong>115 kr</strong> per person</p>
+          <p class="laptop-note">💻 All the money from the tour goes towards a <a href="#donate">gaming laptop</a>.</p>
           <a class="button" href="#book" data-service="tour">Book the tour</a>
         </div>
       </article>
@@ -152,24 +153,17 @@
   </section>
 
   <section id="donate" class="section">
-    <h2>Support us with a donation</h2>
-    <p class="lead">Enjoyed the cakes or the tour? A donation helps us keep the glögg warm and the skates sharp. Any amount is welcome.</p>
-    <div class="donate">
-      <div class="donate-amounts" role="group" aria-label="Choose an amount">
-        <button type="button" class="amount" data-amount="50">50 kr</button>
-        <button type="button" class="amount active" data-amount="100">100 kr</button>
-        <button type="button" class="amount" data-amount="200">200 kr</button>
-        <label class="amount-other">Other amount
-          <input type="number" id="donate-other" min="1" placeholder="kr">
-        </label>
+    <h2>The gaming laptop fund</h2>
+    <p class="lead">Everything you pay for the glögg tour goes towards a gaming laptop. You can also chip in extra, or give one of the small gifts on the wish list.</p>
+    <div class="donate laptop-fund">
+      <div>
+        <p class="laptop-fund-title">💻 <strong>Gaming laptop</strong></p>
+        <div class="wl-bar" role="progressbar" aria-valuemin="0" id="fund-bar"><div class="wl-fill" id="fund-fill"></div></div>
+        <p class="donate-step" id="fund-raised"></p>
       </div>
       <div class="donate-how">
-        <p class="donate-step">Open <strong>Swish</strong> on your phone and send <strong id="donate-amount">100 kr</strong> to:</p>
-        <p class="swish-number"><span id="swish-number">Swish number coming soon</span>
-          <button type="button" class="button button-small" id="copy-swish">Copy number</button>
-        </p>
-        <p class="donate-step">Message: <strong id="donate-message">Donation</strong></p>
-        <p class="small" id="copy-status" aria-live="polite"></p>
+        <p class="donate-step">Chip in 50, 100, 250 or 500 kr, or pick a small gift.</p>
+        <a class="button" href="wishlist.html">Chip in for the laptop</a>
       </div>
     </div>
   </section>
@@ -185,6 +179,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="tour-path.js"></script>
+<script src="wishlist-data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

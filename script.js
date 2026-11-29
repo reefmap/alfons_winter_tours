@@ -2,7 +2,6 @@
 const CONFIG = {
   email: "bookings@example.com",   // where booking requests are sent
   phone: "070-000 00 00",
-  swish: "",                       // your Swish number for donations, e.g. "123 456 78 90" (empty = "coming soon")
   services: {
     tea:  { name: "Afternoon tea with home-made cakes", price: 90,  times: ["14:00", "15:30"] },
     tour: { name: "Tour of Styrsö with hot glögg",      price: 115, times: ["11:00", "13:00"] },
@@ -32,41 +31,26 @@ document.getElementById("contact-email").textContent = CONFIG.email;
 document.getElementById("contact-email").href = "mailto:" + CONFIG.email;
 document.getElementById("contact-phone").textContent = CONFIG.phone;
 
-// ---- Donations (Swish) ----
-if (CONFIG.swish) {
-  document.getElementById("swish-number").textContent = CONFIG.swish;
-} else {
-  document.getElementById("swish-number").textContent = "Swish number coming soon";
-  document.getElementById("copy-swish").hidden = true;
-}
-const amountButtons = document.querySelectorAll(".amount");
-const otherAmount = document.getElementById("donate-other");
-const amountEl = document.getElementById("donate-amount");
-
-function setAmount(kr) {
-  amountEl.textContent = kr ? `${kr} kr` : "any amount";
-}
-amountButtons.forEach((b) =>
-  b.addEventListener("click", () => {
-    amountButtons.forEach((x) => x.classList.toggle("active", x === b));
-    otherAmount.value = "";
-    setAmount(b.dataset.amount);
-  })
-);
-otherAmount.addEventListener("input", () => {
-  const kr = parseInt(otherAmount.value, 10);
-  amountButtons.forEach((x) => x.classList.remove("active"));
-  setAmount(Number.isInteger(kr) && kr > 0 ? kr : null);
-});
-document.getElementById("copy-swish").addEventListener("click", async () => {
-  const status = document.getElementById("copy-status");
-  try {
-    await navigator.clipboard.writeText(CONFIG.swish.replace(/\s/g, ""));
-    status.textContent = "Number copied. Paste it into Swish.";
-  } catch {
-    status.textContent = "Couldn't copy automatically. Please type the number into Swish.";
+// ---- Laptop fund (progress comes from wishlist-data.js) ----
+(function () {
+  const raisedEl = document.getElementById("fund-raised");
+  if (typeof WISHLIST === "undefined" || !WISHLIST.laptop) {
+    raisedEl.textContent = "See the wish list for how it's going.";
+    return;
   }
-});
+  const L = WISHLIST.laptop;
+  const fmt = (n) => n.toLocaleString("sv-SE") + " kr";
+  const raised = Math.max(0, L.raised || 0);
+  const pct = L.goal > 0 ? Math.min(100, Math.round((raised / L.goal) * 100)) : 0;
+  document.getElementById("fund-fill").style.width = pct + "%";
+  const bar = document.getElementById("fund-bar");
+  bar.setAttribute("aria-valuemax", String(L.goal));
+  bar.setAttribute("aria-valuenow", String(Math.min(raised, L.goal)));
+  bar.setAttribute("aria-label", `Gaming laptop: ${fmt(raised)} of ${fmt(L.goal)} raised`);
+  raisedEl.textContent = raised >= L.goal
+    ? `Fully funded! ${fmt(raised)} raised. Thank you!`
+    : `${fmt(raised)} of ${fmt(L.goal)} raised`;
+})();
 
 // ---- Map (Leaflet + OpenStreetMap) ----
 const stopList = document.getElementById("stop-list");

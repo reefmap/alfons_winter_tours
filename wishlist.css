@@ -20,8 +20,7 @@
 .wl-price { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
 .wl-note { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.9rem; }
 .wl-options { margin: 0 0 0.8rem; padding-left: 1.1rem; font-size: 0.9rem; color: var(--ink); }
-.wl-bar { height: 12px; background: #efe6d8; border-radius: 999px; overflow: hidden; margin-top: auto; }
-.wl-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), var(--red)); border-radius: 999px; }
+.wl-bar { margin-top: auto; }
 .wl-raised { margin: 0.5rem 0 1rem; font-size: 0.92rem; color: var(--muted); }
 .wl-card .button { align-self: flex-start; }
 .wl-card .button:disabled { background: #9aa9a0; cursor: default; }
