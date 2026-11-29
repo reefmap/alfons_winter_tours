@@ -65,6 +65,10 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 .section-alt { max-width: none; background: var(--sand); }
 .section-alt > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
 .lead { font-size: 1.1rem; color: var(--muted); margin-top: -0.4rem; }
+.organiser-note {
+  margin: -0.2rem 0 1.6rem; padding: 0.7rem 1rem; background: #fff6e0; border-left: 5px solid var(--saffron);
+  border-radius: 8px; font-family: system-ui, sans-serif; font-size: 1.02rem;
+}
 .small { font-size: 0.85rem; color: var(--muted); font-family: system-ui, sans-serif; }
 
 /* Activity cards */

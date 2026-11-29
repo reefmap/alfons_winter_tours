@@ -34,7 +34,7 @@ document.getElementById("contact-phone").textContent = CONFIG.phone;
   const bar = document.getElementById("fund-bar");
   bar.setAttribute("aria-valuemax", String(L.goal));
   bar.setAttribute("aria-valuenow", String(Math.min(raised, L.goal)));
-  bar.setAttribute("aria-label", `Gaming laptop: ${fmt(raised)} of ${fmt(L.goal)} raised`);
+  bar.setAttribute("aria-label", `${L.name}: ${fmt(raised)} of ${fmt(L.goal)} raised`);
   raisedEl.textContent = raised >= L.goal
     ? `Fully funded! ${fmt(raised)} raised. Thank you!`
     : `${fmt(raised)} of ${fmt(L.goal)} raised`;

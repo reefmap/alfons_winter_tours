@@ -9,8 +9,8 @@
 // Prices were checked in Swedish shops on 29 Nov 2026.
 
 const WISHLIST = {
-  title: "Wish list",
-  intro: "Give one of the small gifts, or chip in towards the gaming laptop. Every contribution helps!",
+  title: "Alfons's Christmas wish list",
+  intro: "All the organising of the New Year activities is done by Alfons. In return, contributions to his Christmas wish list would be very much appreciated! Give one of the small gifts, or chip in towards his laptop for 3D modelling and maths homework.",
 
   // Bank details for gifts and contributions. Leave empty until you add your real details:
   // the page then says "coming soon" instead of showing an account number.
@@ -39,8 +39,8 @@ const WISHLIST = {
 
   // The big wish: people chip in towards it
   laptop: {
-    name: "Gaming laptop", icon: "💻", goal: 7500,
-    note: "About 7,500 kr, for a good used gaming laptop or a budget new one.",
+    name: "Laptop for 3D modelling and maths", icon: "💻", goal: 7500,
+    note: "About 7,500 kr, for a laptop powerful enough for 3D modelling work and interesting maths homework: a good used one or a budget new one.",
     amounts: [50, 100, 250, 500],   // amounts people can choose
 
     // Who said they'd chip in, and how much. Add one line per person, for example:
