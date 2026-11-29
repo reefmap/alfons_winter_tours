@@ -49,7 +49,6 @@
             <li>About 1½ hours</li>
             <li>Times: 14:00 or 15:30</li>
           </ul>
-          <p class="price"><strong>90 kr</strong> per person</p>
           <a class="button" href="#book" data-service="tea">Book afternoon tea</a>
         </div>
       </article>
@@ -65,14 +64,12 @@
             <li>Ice skates provided</li>
             <li>Times: 11:00 or 13:00</li>
           </ul>
-          <p class="price"><strong>115 kr</strong> per person</p>
           <p class="laptop-note">💻 All the money from the tour goes towards a <a href="#donate">gaming laptop</a>.</p>
           <a class="button" href="#book" data-service="tour">Book the tour</a>
         </div>
       </article>
 
     </div>
-    <p class="negotiable">Prices are negotiable. Ask us about groups, families or combining tea and the tour.</p>
   </section>
 
   <section id="map" class="section section-alt">
@@ -116,8 +113,8 @@
     <form id="booking-form" class="booking" novalidate>
       <fieldset>
         <legend>What would you like?</legend>
-        <label class="choice"><input type="radio" name="service" value="tea" checked> Afternoon tea with home-made cakes <span>90 kr per person</span></label>
-        <label class="choice"><input type="radio" name="service" value="tour"> Tour of Styrsö with hot glögg <span>115 kr per person</span></label>
+        <label class="choice"><input type="radio" name="service" value="tea" checked> Afternoon tea with home-made cakes</label>
+        <label class="choice"><input type="radio" name="service" value="tour"> Tour of Styrsö with hot glögg</label>
       </fieldset>
 
       <div class="row">
@@ -142,13 +139,12 @@
       </div>
 
       <label>Anything we should know? <span class="optional">(optional)</span>
-        <textarea name="note" id="note" rows="3" placeholder="Allergies, a celebration, a price you'd like to suggest…"></textarea>
+        <textarea name="note" id="note" rows="3" placeholder="Allergies, a celebration, anything we should know…"></textarea>
       </label>
 
-      <p class="total" id="total" aria-live="polite"></p>
       <p class="form-error" id="form-error" role="alert"></p>
       <button type="submit" class="button">Send booking request</button>
-      <p class="small">Prices are negotiable. Nothing is booked until we reply to confirm.</p>
+      <p class="small">Nothing is booked until we reply to confirm.</p>
     </form>
   </section>
 

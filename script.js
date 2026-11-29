@@ -3,8 +3,8 @@ const CONFIG = {
   email: "bookings@example.com",   // where booking requests are sent
   phone: "070-000 00 00",
   services: {
-    tea:  { name: "Afternoon tea with home-made cakes", price: 90,  times: ["14:00", "15:30"] },
-    tour: { name: "Tour of Styrsö with hot glögg",      price: 115, times: ["11:00", "13:00"] },
+    tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"] },
+    tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"] },
   },
 };
 // ----------------------------------------------------------------------
@@ -119,7 +119,6 @@ const form = document.getElementById("booking-form");
 const timeSelect = document.getElementById("time");
 const dateInput = document.getElementById("date");
 const peopleInput = document.getElementById("people");
-const totalEl = document.getElementById("total");
 const errorEl = document.getElementById("form-error");
 
 function selectedService() {
@@ -144,29 +143,17 @@ function refreshTimes() {
   if (svc.times.includes(previous)) timeSelect.value = previous;
 }
 
-function refreshTotal() {
-  const svc = CONFIG.services[selectedService()];
-  const n = parseInt(peopleInput.value, 10);
-  if (!Number.isInteger(n) || n < 1) {
-    totalEl.textContent = "";
-    return;
-  }
-  totalEl.textContent = `Estimated total: ${n} × ${svc.price} kr = ${n * svc.price} kr (negotiable)`;
-}
-
 dateInput.min = localDateString(new Date());
 form.querySelectorAll('input[name="service"]').forEach((r) =>
-  r.addEventListener("change", () => { refreshTimes(); refreshTotal(); })
+  r.addEventListener("change", refreshTimes)
 );
-peopleInput.addEventListener("input", refreshTotal);
 refreshTimes();
-refreshTotal();
 
 // "Book" buttons on the service cards pre-select the service
 document.querySelectorAll("[data-service]").forEach((a) =>
   a.addEventListener("click", () => {
     const radio = form.querySelector(`input[name="service"][value="${a.dataset.service}"]`);
-    if (radio) { radio.checked = true; refreshTimes(); refreshTotal(); }
+    if (radio) { radio.checked = true; refreshTimes(); }
   })
 );
 
@@ -207,7 +194,6 @@ form.addEventListener("submit", (e) => {
     `  Date: ${niceDate}`,
     `  Time: ${timeSelect.value}`,
     `  People: ${people}`,
-    `  Estimated total: ${people * svc.price} kr`,
     "",
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : "",
