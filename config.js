@@ -3,11 +3,12 @@ const CONFIG = {
   email: "alfonshumegunnartz@gmail.com",   // where booking requests are sent
   phone: "+46 73 917 45 47",
   services: {
-    // New Year's Eve only, in the order of the day. Book them one by one, or "nye" for all four.
+    // New Year's Eve is one booking made of four parts, in the order of the day.
+    // Visitors tick the parts they want ("parts"); the form then asks only for what those parts need
+    // (shoe sizes for skating, ferry pier and tickets for the fireworks).
     nye: {
-      name: "The whole of New Year's Eve: skating, the glögg tour, afternoon tea and the fireworks",
-      times: ["10:00"], days: ["2026-12-31"], ferry: true, shoes: true,
-      travelPerPerson: 76,  // ferry and tram to the fireworks: there and back
+      name: "New Year's Eve", times: ["10:00"], days: ["2026-12-31"],
+      parts: ["skating", "tour", "tea", "fireworks"],
     },
     skating: { name: "Ice skating on the lake", times: ["10:00"], days: ["2026-12-31"], shoes: true },
     tour: { name: "Tour of Styrsö with hot glögg", times: ["11:15"], days: ["2026-12-31"] },

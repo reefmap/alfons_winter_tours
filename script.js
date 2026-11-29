@@ -172,6 +172,26 @@ function selectedService() {
   return form.querySelector('input[name="service"]:checked').value;
 }
 
+// New Year's Eve is made of parts (skating, tour, tea, fireworks) that can be ticked or skipped.
+// This works out what the booking needs from the parts that are ticked.
+const partBoxes = [...form.querySelectorAll('input[name="part"]')];
+function activeParts() {
+  const svc = CONFIG.services[selectedService()];
+  return svc.parts ? partBoxes.filter((b) => b.checked).map((b) => b.value) : null;
+}
+function needs() {
+  const key = selectedService();
+  const svc = CONFIG.services[key];
+  const parts = activeParts();
+  const list = parts ? parts.map((p) => CONFIG.services[p]) : [svc];
+  return {
+    parts,
+    shoes: list.some((p) => p.shoes),
+    ferry: list.some((p) => p.ferry),
+    travelPerPerson: list.reduce((t, p) => t + (p.travelPerPerson || 0), 0),
+  };
+}
+
 function refreshTimes() {
   const svc = CONFIG.services[selectedService()];
   const previous = timeSelect.value;
@@ -186,11 +206,14 @@ function refreshTimes() {
   // Shoe sizes only for skating (we fetch skates to fit from Fritidsbanken);
   // ferry pier, lunch and sauna only for the island trips that have them
   const svcKey = selectedService();
-  shoeField.hidden = !svc.shoes;
-  ferryField.hidden = !svc.ferry;
+  const need = needs();
+  nyeParts.hidden = !svc.parts;
+  timeField.hidden = Boolean(svc.parts);   // each part has its own fixed time
+  shoeField.hidden = !need.shoes;
+  ferryField.hidden = !need.ferry;
   lunchField.hidden = !svc.lunch;
   saunaField.hidden = !svc.sauna;
-  extrasFields.hidden = !svc.ferry && !svc.lunch && !svc.sauna;
+  extrasFields.hidden = !need.ferry && !svc.lunch && !svc.sauna;
   if (svcKey !== lastService) {
     fillOptions(lunchSelect, svc.lunch);
     fillOptions(saunaSelect, svc.sauna);
@@ -199,6 +222,8 @@ function refreshTimes() {
   updateExtrasTotal();
 }
 
+const nyeParts = document.getElementById("nye-parts");
+const timeField = document.getElementById("time-field");
 const shoeField = document.getElementById("shoe-sizes-field");
 const shoeInput = document.getElementById("shoe-sizes");
 const extrasFields = document.getElementById("extras-fields");
@@ -235,7 +260,7 @@ function updateExtrasTotal() {
   const people = parseInt(peopleInput.value, 10) || 0;
   const lunch = chosen(svc.lunch, lunchSelect);
   const sauna = chosen(svc.sauna, saunaSelect);
-  const travel = (svc.travelPerPerson || 0) * people;
+  const travel = needs().travelPerPerson * people;
   const total = (lunch ? lunch.price * people : 0) + (sauna ? sauna.price : 0) + travel;
   extrasTotal.hidden = !total;
   extrasTotal.textContent = total
@@ -300,6 +325,7 @@ dateInput.addEventListener("change", refreshServices);
 form.querySelectorAll('input[name="service"]').forEach((r) =>
   r.addEventListener("change", refreshTimes)
 );
+partBoxes.forEach((b) => b.addEventListener("change", refreshTimes));
 lunchSelect.addEventListener("change", updateExtrasTotal);
 saunaSelect.addEventListener("change", updateExtrasTotal);
 peopleInput.addEventListener("input", updateExtrasTotal);
@@ -308,8 +334,16 @@ refreshServices();
 // "Book" buttons on the activity cards pre-select the activity
 document.querySelectorAll("[data-service]").forEach((a) =>
   a.addEventListener("click", () => {
-    const radio = form.querySelector(`input[name="service"][value="${a.dataset.service}"]`);
-    if (!radio) return;
+    let radio = form.querySelector(`input[name="service"][value="${a.dataset.service}"]`);
+    if (!radio) {
+      // A part of New Year's Eve: choose New Year's Eve with only that part ticked
+      const part = partBoxes.find((b) => b.value === a.dataset.service);
+      if (!part) return;
+      partBoxes.forEach((b) => { b.checked = b === part; });
+      radio = form.querySelector('input[name="service"][value="nye"]');
+    } else if (radio.value === "nye") {
+      partBoxes.forEach((b) => { b.checked = true; });
+    }
     // If the activity doesn't run on the chosen day, switch to a day it does run on
     const svc = CONFIG.services[radio.value];
     if (!runsOn(svc, dateInput.value)) { dateInput.value = svc.days[0]; }
@@ -333,7 +367,9 @@ form.addEventListener("submit", (e) => {
   const missing = [];
   if (!day) missing.push("a day");
   if (!Number.isInteger(people) || people < 1 || people > 20) missing.push("the number of people (1 to 20)");
-  const skating = Boolean(svc.shoes);
+  const need = needs();
+  if (need.parts && !need.parts.length) missing.push("at least one part of the day");
+  const skating = need.shoes;
   const sizes = skating ? parseShoeSizes(shoeInput.value) : [];
   if (skating && !sizes.length) missing.push("everyone's shoe size");
   if (!name) missing.push("your name");
@@ -367,17 +403,27 @@ form.addEventListener("submit", (e) => {
 
   const niceDate = `${day.label} ${day.value.slice(0, 4)}`;
 
-  const subject = `Booking request: ${svc.name}, ${niceDate} at ${timeSelect.value}`;
+  const partLines = need.parts
+    ? need.parts.map((p) => `    ${CONFIG.services[p].times[0]}  ${CONFIG.services[p].name}`)
+    : [];
+  const skipped = need.parts
+    ? CONFIG.services.nye.parts.filter((p) => !need.parts.includes(p)).map((p) => CONFIG.services[p].name)
+    : [];
+  const subject = need.parts
+    ? `Booking request: New Year's Eve (${need.parts.length === CONFIG.services.nye.parts.length ? "the whole day" : need.parts.length + " of " + CONFIG.services.nye.parts.length + " parts"}), ${niceDate}`
+    : `Booking request: ${svc.name}, ${niceDate} at ${timeSelect.value}`;
   const body = [
     "Hello,",
     "",
     "I would like to book:",
     `  ${svc.name}`,
     `  Date: ${niceDate}`,
-    `  Time: ${timeSelect.value}`,
+    need.parts ? "  Parts of the day:" : `  Time: ${timeSelect.value}`,
+    ...partLines,
+    skipped.length ? `  Not joining: ${skipped.join("; ")}` : "",
     `  People: ${people}`,
     skating ? `  Shoe sizes (EU): ${sizes.join(", ")}` : "",
-    svc.ferry ? `  Ferry from: ${ferrySelect.value}` : "",
+    need.ferry ? `  Ferry from: ${ferrySelect.value}` : "",
     lunch ? `  Lunch: ${lunch.label}${lunch.price ? ` (${fmtKr(lunch.price)} x ${people} = ${fmtKr(lunch.price * people)})` : ""}` : "",
     sauna && sauna.price ? `  Sauna raft: ${sauna.label} (${fmtKr(sauna.price)})` : "",
     travel ? `  Tickets: about ${fmtKr(travel)} (adult price, there and back)` : "",

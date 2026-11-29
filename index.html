@@ -207,17 +207,20 @@
 
       <fieldset>
         <legend>What would you like?</legend>
-        <label class="choice"><input type="radio" name="service" value="nye" checked> <strong>The whole day:</strong> all four below, from 10:00 to about 19:00</label>
-        <label class="choice"><input type="radio" name="service" value="skating"> 10:00 Ice skating on the lake</label>
-        <label class="choice"><input type="radio" name="service" value="tour"> 11:15 Tour of Styrsö with hot glögg</label>
-        <label class="choice"><input type="radio" name="service" value="tea"> 14:00 Afternoon tea with home-made cakes</label>
-        <label class="choice"><input type="radio" name="service" value="fireworks"> 15:45 New Year's fireworks over the river in Gothenburg (17:00)</label>
+        <label class="choice"><input type="radio" name="service" value="nye" checked> <strong>New Year's Eve:</strong> the day in order, from 10:00 to about 19:00</label>
+        <div class="nye-parts" id="nye-parts">
+          <p class="hint">Everything is ticked. Untick any part you'd rather skip.</p>
+          <label class="part"><input type="checkbox" name="part" value="skating" checked> <strong>10:00</strong> Ice skating on the lake <span class="hint">(we need everyone's shoe size)</span></label>
+          <label class="part"><input type="checkbox" name="part" value="tour" checked> <strong>11:15</strong> Tour of Styrsö with hot glögg and sausages</label>
+          <label class="part"><input type="checkbox" name="part" value="tea" checked> <strong>14:00</strong> Afternoon tea with home-made cakes</label>
+          <label class="part"><input type="checkbox" name="part" value="fireworks" checked> <strong>15:45</strong> Ferry and tram to the fireworks in Gothenburg (17:00)</label>
+        </div>
         <label class="choice"><input type="radio" name="service" value="galtero"> Nature walk on Galterö, Brännö (with lunch)</label>
         <label class="choice"><input type="radio" name="service" value="vrango"> Nature walk on Vrångö, with lunch and Kajkanten's sauna raft</label>
       </fieldset>
 
       <div class="row">
-        <label>Time
+        <label id="time-field">Time
           <select name="time" id="time" required></select>
         </label>
         <label>Number of people
@@ -245,7 +248,7 @@
 
       <label id="shoe-sizes-field" hidden>Shoe sizes (EU), one for each person
         <input type="text" name="shoe-sizes" id="shoe-sizes" inputmode="numeric" placeholder="For example: 38, 41, 44">
-        <span class="hint">So we can fetch skates that fit from Fritidsbanken.</span>
+        <span class="hint">For the ice skating, so we can fetch skates that fit from Fritidsbanken.</span>
       </label>
 
       <div class="row">

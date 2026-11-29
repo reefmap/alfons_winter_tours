@@ -39,7 +39,7 @@
       const svc = CONFIG.services[b.activity];
       const tr = el("tr");
       tr.appendChild(el("td", null, b.name));
-      tr.appendChild(el("td", null, svc ? svc.name : "Activity to be confirmed"));
+      tr.appendChild(el("td", null, b.what ? `${svc ? svc.name : ""}: ${b.what}` : svc ? svc.name : "Activity to be confirmed"));
       tr.appendChild(el("td", "bk-num", String(b.people || 0)));
       tr.appendChild(el("td", "bk-num", b.cost ? kr(b.cost) : "nothing extra"));
       tr.appendChild(el("td", b.paid ? "bk-paid" : "bk-unpaid", b.cost ? (b.paid ? "✓ Paid" : "Not yet") : ""));
