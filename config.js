@@ -34,7 +34,7 @@ const CONFIG = {
       ],
     },
     galtero: {
-      name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
+      name: "Nature walk on Galterö, Brännö", times: ["09:00", "10:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       prices: [
@@ -61,7 +61,7 @@ const CONFIG = {
       },
     },
     vrango: {
-      name: "Nature walk and sauna on Vrångö", times: ["10:00", "12:00"], ferry: true,
+      name: "Nature walk and sauna on Vrångö", times: ["09:00", "10:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       prices: [
@@ -83,12 +83,10 @@ const CONFIG = {
       },
       sauna: {
         title: "Kajkanten sauna raft: wood-fired sauna and hot tub", per: "for the whole raft",
-        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website. On New Year's Day Kajkanten opens the raft to its overnight guests from 09:00 to 12:00; we'll ask whether we can book a slot, so the sauna isn't confirmed until we reply.",
+        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website. On New Year's Day Kajkanten opens the raft to its overnight guests from 09:00 to 12:00, and that is the only slot we offer, so everyone is back in good time for the airport. We'll ask whether we can book it, so the sauna isn't confirmed until we reply.",
         options: [
           { label: "No sauna", price: 0 },
           { label: "Morning, 09:00 to 12:00", price: 2500 },
-          { label: "Afternoon, 13:00 to 17:00", price: 3500 },
-          { label: "Evening, 18:00 to 23:00", price: 4250 },
         ],
       },
     },
