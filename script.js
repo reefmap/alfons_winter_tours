@@ -294,6 +294,21 @@ document.querySelectorAll("[data-prices]").forEach((box) => {
   });
 });
 
+// Optional promise towards Alfons's laptop (amounts come from wishlist-data.js)
+const laptopSelect = document.getElementById("laptop-amount");
+(function () {
+  const none = document.createElement("option");
+  none.value = "0";
+  none.textContent = "Not this time";
+  laptopSelect.appendChild(none);
+  ((typeof WISHLIST !== "undefined" && WISHLIST.laptop && WISHLIST.laptop.amounts) || []).forEach((n) => {
+    const opt = document.createElement("option");
+    opt.value = String(n);
+    opt.textContent = fmtKr(n);
+    laptopSelect.appendChild(opt);
+  });
+})();
+
 // Read EU shoe sizes such as "38, 41, 44.5" into a list of numbers
 function parseShoeSizes(text) {
   return (text.match(/\d+(?:[.,]5)?/g) || []).map((s) => parseFloat(s.replace(",", ".")));
@@ -427,11 +442,14 @@ form.addEventListener("submit", (e) => {
     travel ? `  Tickets: about ${fmtKr(travel)} (adult price, there and back)` : "",
     `  Estimated cost: ${total ? fmtKr(total) : "nothing extra"}`,
   ].filter(Boolean);
+  const laptopAmount = parseInt(laptopSelect.value, 10) || 0;
   const body = [
     "Hello,",
     "",
     "I would like to book:",
     ...details,
+    "",
+    laptopAmount ? `Laptop fund: I'd like to chip in ${fmtKr(laptopAmount)} towards Alfons's laptop (not included in the estimated cost above).` : "",
     "",
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : "",
