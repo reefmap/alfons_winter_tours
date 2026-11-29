@@ -40,9 +40,10 @@ const CONFIG = {
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       lunch: {
         title: "Lunch on Galterö", per: "per person",
-        note: "Bring a packed lunch: Brännö Värdshus hasn't published opening hours between 14 December and mid-February, so we assume it is closed on New Year's Day.",
+        note: "Bring a packed lunch, or we grill sausages by the sea and Alfons organises them. Brännö Värdshus hasn't published opening hours between 14 December and mid-February, so we assume it is closed on New Year's Day.",
         options: [
           { label: "Bring your own packed lunch", price: 0 },
+          { label: "Grilled sausages (Alfons organises)", price: 0 },
         ],
       },
     },
@@ -52,9 +53,10 @@ const CONFIG = {
       travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
       lunch: {
         title: "Lunch on Vrångö", per: "per person",
-        note: "Bring a packed lunch: the harbour restaurant (Hamnkrogen Lotsen) is closed from 20 December to late February, and no other place on Vrångö has said it's open on New Year's Day.",
+        note: "Bring a packed lunch, or we grill sausages by the water and Alfons organises them. The harbour restaurant (Hamnkrogen Lotsen) is closed from 20 December to late February, and no other place on Vrångö has said it's open on New Year's Day.",
         options: [
           { label: "Bring your own packed lunch", price: 0 },
+          { label: "Grilled sausages (Alfons organises)", price: 0 },
         ],
       },
       sauna: {
