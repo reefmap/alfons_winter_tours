@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alfon's Winter Tours Ltd | Afternoon tea, glögg tours, ice skating, nature walks and city trips</title>
+  <title>Alfon's Winter Tours Ltd | Afternoon tea, glögg tours, ice skating, nature walks, city trips and sauna</title>
   <meta name="description" content="Home-made afternoon tea with cinnamon buns and lussekatter, and guided tours of Styrsö with hot glögg and sea views.">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -87,15 +87,31 @@
       <article class="card">
         <img src="images/nature-walk.svg" alt="Friends on a winter walk over the coastal rocks, with a ferry passing">
         <div class="card-body">
-          <h3>Nature walk on Galterö or Vrångö</h3>
-          <p>Take the island ferry from Styrsö Tången or Styrsö Bratten and walk in a nature reserve: Galterö on Brännö, with its bare granite and heath, or Vrångö, the southernmost island in the archipelago.</p>
+          <h3>Nature walk on Galterö, Brännö</h3>
+          <p>Take the island ferry to Brännö and walk out to the Galterö nature reserve: bare pink granite, heath and wide views over the sea. Have lunch at Brännö Värdshus, or bring a packed lunch.</p>
           <ul class="facts">
-            <li>Choose Galterö (Brännö) or Vrångö</li>
             <li>Ferry from Styrsö Tången or Styrsö Bratten</li>
-            <li>About 3 hours with the ferry</li>
+            <li>About 4 hours with the ferry and lunch</li>
             <li>Times: 10:00 or 12:00</li>
           </ul>
-          <a class="button" href="#book" data-service="walk">Book the nature walk</a>
+          <div class="price-box" data-prices="galtero"></div>
+          <a class="button" href="#book" data-service="galtero">Book Galterö</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/sauna.svg" alt="Friends in a steaming hot tub next to a wooden sauna on a raft in the harbour">
+        <div class="card-body">
+          <h3>Nature walk and sauna on Vrångö</h3>
+          <p>Take the ferry to Vrångö, the southernmost island in the archipelago, and walk through the nature reserve to its coves and sea views. Then, if you like, warm up at Kajkanten's floating sauna raft in the harbour: a wood-fired sauna, a hot tub and a ladder straight into the sea.</p>
+          <ul class="facts">
+            <li>Ferry from Styrsö Tången or Styrsö Bratten</li>
+            <li>About 4 hours with the ferry, longer with the sauna</li>
+            <li>Bring swimwear and a towel for the sauna</li>
+            <li>Times: 10:00 or 12:00</li>
+          </ul>
+          <div class="price-box" data-prices="vrango"></div>
+          <a class="button" href="#book" data-service="vrango">Book Vrångö</a>
         </div>
       </article>
 
@@ -146,8 +162,9 @@
       <figure><img src="images/football.svg" alt="People playing football on the island pitch"><figcaption>Football at Ämneviksvallen</figcaption></figure>
       <figure><img src="images/sausage-grilling.svg" alt="Friends grilling sausages over a fire by the sea"><figcaption>Sausage grilling at Brännholmsviken</figcaption></figure>
       <figure><img src="images/ice-skating.svg" alt="People ice skating on the frozen lake"><figcaption>Skating on the lake (skates provided)</figcaption></figure>
-      <figure><img src="images/nature-walk.svg" alt="Friends on a winter walk over the coastal rocks, with a ferry passing"><figcaption>A winter walk on Galterö or Vrångö</figcaption></figure>
+      <figure><img src="images/nature-walk.svg" alt="Friends on a winter walk over the coastal rocks, with a ferry passing"><figcaption>A winter walk on Galterö</figcaption></figure>
       <figure><img src="images/city-trip.svg" alt="Skateboarding and street food by the river in Gothenburg"><figcaption>Lindholmen and the view from Karlatornet</figcaption></figure>
+      <figure><img src="images/sauna.svg" alt="Sauna and hot tub on a raft in Vrångö harbour"><figcaption>Kajkanten's sauna raft on Vrångö</figcaption></figure>
       <figure><img src="images/village-path.svg" alt="A path between wooden houses"><figcaption>The village paths</figcaption></figure>
       <figure><img src="images/ferry-pier.svg" alt="The ferry arriving at the pier"><figcaption>Arriving by ferry</figcaption></figure>
     </div>
@@ -164,7 +181,8 @@
         <label class="choice"><input type="radio" name="service" value="tea" checked> Afternoon tea with home-made cakes</label>
         <label class="choice"><input type="radio" name="service" value="tour"> Tour of Styrsö with hot glögg</label>
         <label class="choice"><input type="radio" name="service" value="skating"> Ice skating on the lake</label>
-        <label class="choice"><input type="radio" name="service" value="walk"> Nature walk on Galterö or Vrångö, with a ferry ride</label>
+        <label class="choice"><input type="radio" name="service" value="galtero"> Nature walk on Galterö, Brännö (with lunch)</label>
+        <label class="choice"><input type="radio" name="service" value="vrango"> Nature walk on Vrångö, with lunch and Kajkanten's sauna raft</label>
         <label class="choice"><input type="radio" name="service" value="city"> City trip: Lindholmen food hall, skatepark and Karlatornet</label>
       </fieldset>
 
@@ -180,19 +198,22 @@
         </label>
       </div>
 
-      <div class="row" id="walk-fields" hidden>
-        <label>Where to walk
-          <select id="walk-place">
-            <option>Galterö nature reserve on Brännö</option>
-            <option>Vrångö nature reserve</option>
-          </select>
-        </label>
-        <label>Ferry from
-          <select id="walk-ferry">
-            <option>Styrsö Tången</option>
-            <option>Styrsö Bratten</option>
-          </select>
-        </label>
+      <div id="extras-fields" hidden>
+        <div class="row">
+          <label id="ferry-field">Ferry from
+            <select id="ferry">
+              <option>Styrsö Tången</option>
+              <option>Styrsö Bratten</option>
+            </select>
+          </label>
+          <label id="lunch-field">Lunch
+            <select id="lunch"></select>
+          </label>
+          <label id="sauna-field">Sauna raft
+            <select id="sauna"></select>
+          </label>
+        </div>
+        <p class="total" id="extras-total" hidden></p>
       </div>
 
       <label id="shoe-sizes-field" hidden>Shoe sizes (EU), one for each person

@@ -6,12 +6,48 @@ const CONFIG = {
     tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"] },
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"] },
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"] },
-    walk:    { name: "Nature walk on Galterö or Vrångö, with a ferry ride", times: ["10:00", "12:00"] },
+    galtero: {
+      name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
+      lunch: {
+        title: "Lunch at Brännö Värdshus", per: "per person",
+        note: "From the restaurant's menu (September 2026). Their New Year opening hours aren't published yet, so we'll check when we confirm.",
+        options: [
+          { label: "Bring your own packed lunch", price: 0 },
+          { label: "Vegetarian lasagne", price: 189 },
+          { label: "Wallenbergare (Swedish veal patty)", price: 235 },
+          { label: "Fish and chips", price: 255 },
+          { label: "Brännö burger", price: 255 },
+          { label: "Fish and shellfish soup", price: 275 },
+        ],
+      },
+    },
+    vrango: {
+      name: "Nature walk and sauna on Vrångö", times: ["10:00", "12:00"], ferry: true,
+      lunch: {
+        title: "Lunch on Vrångö", per: "per person",
+        note: "The harbour restaurant is closed from 20 December to late February. Kajkanten's seafood boxes are for New Year's Eve, for 2 people or more; we'll check that day visitors can order them.",
+        options: [
+          { label: "Bring your own packed lunch", price: 0 },
+          { label: "Kajkanten Christmas seafood box", price: 550, eveOnly: true, minPeople: 2 },
+          { label: "Kajkanten New Year's seafood box with lobster", price: 795, eveOnly: true, minPeople: 2 },
+        ],
+      },
+      sauna: {
+        title: "Kajkanten sauna raft: wood-fired sauna and hot tub", per: "for the whole raft",
+        note: "For 2 to 15 people, shared by your group. Prices from Kajkanten's website.",
+        options: [
+          { label: "No sauna", price: 0 },
+          { label: "Morning, 09:00 to 12:00", price: 2500 },
+          { label: "Afternoon, 13:00 to 17:00", price: 3500 },
+          { label: "Evening, 18:00 to 23:00", price: 4250 },
+        ],
+      },
+    },
     city:    { name: "City trip: Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"] },
   },
   // The only days you can book (value = year-month-day)
   days: [
-    { value: "2026-12-31", label: "New Year's Eve, Thursday 31 December" },
+    { value: "2026-12-31", label: "New Year's Eve, Thursday 31 December", eve: true },
     { value: "2027-01-01", label: "New Year's Day, Friday 1 January" },
   ],
 };
@@ -156,17 +192,87 @@ function refreshTimes() {
     timeSelect.appendChild(opt);
   });
   if (svc.times.includes(previous)) timeSelect.value = previous;
-  // Shoe sizes are only needed for skating (we fetch skates to fit from Fritidsbanken);
-  // the place and ferry pier only for the nature walk
-  shoeField.hidden = selectedService() !== "skating";
-  walkFields.hidden = selectedService() !== "walk";
+  // Shoe sizes only for skating (we fetch skates to fit from Fritidsbanken);
+  // ferry pier, lunch and sauna only for the island trips that have them
+  const svcKey = selectedService();
+  shoeField.hidden = svcKey !== "skating";
+  ferryField.hidden = !svc.ferry;
+  lunchField.hidden = !svc.lunch;
+  saunaField.hidden = !svc.sauna;
+  extrasFields.hidden = !svc.ferry && !svc.lunch && !svc.sauna;
+  if (svcKey !== lastService) {
+    fillOptions(lunchSelect, svc.lunch);
+    fillOptions(saunaSelect, svc.sauna);
+    lastService = svcKey;
+  }
+  updateExtrasTotal();
 }
 
 const shoeField = document.getElementById("shoe-sizes-field");
 const shoeInput = document.getElementById("shoe-sizes");
-const walkFields = document.getElementById("walk-fields");
-const walkPlace = document.getElementById("walk-place");
-const walkFerry = document.getElementById("walk-ferry");
+const extrasFields = document.getElementById("extras-fields");
+const ferryField = document.getElementById("ferry-field");
+const ferrySelect = document.getElementById("ferry");
+const lunchField = document.getElementById("lunch-field");
+const lunchSelect = document.getElementById("lunch");
+const saunaField = document.getElementById("sauna-field");
+const saunaSelect = document.getElementById("sauna");
+const extrasTotal = document.getElementById("extras-total");
+let lastService = null;
+
+const fmtKr = (n) => n.toLocaleString("sv-SE") + " kr";
+const eveOnlyText = (o) => (o.eveOnly ? " (New Year's Eve only)" : "");
+
+function fillOptions(select, list) {
+  select.innerHTML = "";
+  (list ? list.options : []).forEach((o, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = o.price ? `${o.label}: ${fmtKr(o.price)}${eveOnlyText(o)}` : o.label;
+    select.appendChild(opt);
+  });
+}
+
+function chosen(list, select) {
+  return list ? list.options[Number(select.value)] || list.options[0] : null;
+}
+
+// Lunch is priced per person and the sauna raft per group, so show the total for the booking
+function updateExtrasTotal() {
+  const svc = CONFIG.services[selectedService()];
+  const people = parseInt(peopleInput.value, 10) || 0;
+  const lunch = chosen(svc.lunch, lunchSelect);
+  const sauna = chosen(svc.sauna, saunaSelect);
+  const total = (lunch ? lunch.price * people : 0) + (sauna ? sauna.price : 0);
+  extrasTotal.hidden = !total;
+  extrasTotal.textContent = total ? `Lunch and sauna: ${fmtKr(total)} in total (the venues' prices)` : "";
+  return { lunch, sauna, total };
+}
+
+// Price lists on the activity cards, from CONFIG so the card and the form always agree
+document.querySelectorAll("[data-prices]").forEach((box) => {
+  const svc = CONFIG.services[box.dataset.prices];
+  [svc.lunch, svc.sauna].filter(Boolean).forEach((list) => {
+    const title = document.createElement("p");
+    title.className = "price-title";
+    title.textContent = list.title;
+    const ul = document.createElement("ul");
+    ul.className = "price-list";
+    list.options.filter((o) => o.price).forEach((o) => {
+      const li = document.createElement("li");
+      li.append(o.label + eveOnlyText(o) + " ");
+      const price = document.createElement("strong");
+      price.className = "price";
+      price.textContent = `${fmtKr(o.price)} ${list.per}`;
+      li.append(price);
+      ul.append(li);
+    });
+    const note = document.createElement("p");
+    note.className = "price-note";
+    note.textContent = list.note;
+    box.append(title, ul, note);
+  });
+});
 
 // Read EU shoe sizes such as "38, 41, 44.5" into a list of numbers
 function parseShoeSizes(text) {
@@ -183,6 +289,9 @@ CONFIG.days.forEach((d) => {
 form.querySelectorAll('input[name="service"]').forEach((r) =>
   r.addEventListener("change", refreshTimes)
 );
+lunchSelect.addEventListener("change", updateExtrasTotal);
+saunaSelect.addEventListener("change", updateExtrasTotal);
+peopleInput.addEventListener("input", updateExtrasTotal);
 refreshTimes();
 
 // "Book" buttons on the activity cards pre-select the activity
@@ -230,8 +339,17 @@ form.addEventListener("submit", (e) => {
     }
   }
 
+  const { lunch, sauna, total } = updateExtrasTotal();
+  if (lunch && lunch.eveOnly && !day.eve) {
+    errorEl.textContent = `${lunch.label.replace("Kajkanten ", "Kajkanten's ")} is only for New Year's Eve. Please choose New Year's Eve or another lunch.`;
+    return;
+  }
+  if (lunch && lunch.minPeople && people < lunch.minPeople) {
+    errorEl.textContent = `${lunch.label.replace("Kajkanten ", "Kajkanten's ")} is for ${lunch.minPeople} people or more. Please choose another lunch.`;
+    return;
+  }
+
   const niceDate = `${day.label} ${day.value.slice(0, 4)}`;
-  const walk = selectedService() === "walk";
 
   const subject = `Booking request: ${svc.name}, ${niceDate} at ${timeSelect.value}`;
   const body = [
@@ -243,8 +361,10 @@ form.addEventListener("submit", (e) => {
     `  Time: ${timeSelect.value}`,
     `  People: ${people}`,
     skating ? `  Shoe sizes (EU): ${sizes.join(", ")}` : "",
-    walk ? `  Walk: ${walkPlace.value}` : "",
-    walk ? `  Ferry from: ${walkFerry.value}` : "",
+    svc.ferry ? `  Ferry from: ${ferrySelect.value}` : "",
+    lunch ? `  Lunch: ${lunch.label}${lunch.price ? ` (${fmtKr(lunch.price)} x ${people} = ${fmtKr(lunch.price * people)})` : ""}` : "",
+    sauna && sauna.price ? `  Sauna raft: ${sauna.label} (${fmtKr(sauna.price)})` : "",
+    total ? `  Lunch and sauna in total: ${fmtKr(total)}` : "",
     "",
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : "",

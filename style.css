@@ -76,6 +76,17 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 1rem; color: var(--sea);
 .facts { padding-left: 1.1rem; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.95rem; }
 .card .button { align-self: flex-start; margin-top: auto; }
 
+/* Prices on the island trip cards */
+.price-box {
+  margin: 0 0 1.2rem; padding: 0.8rem 1rem; background: #fff6e0;
+  border-left: 5px solid var(--saffron); border-radius: 8px; font-family: system-ui, sans-serif;
+}
+.price-title { margin: 0.4rem 0 0.3rem; font-weight: bold; color: var(--sea); }
+.price-list { list-style: none; margin: 0; padding: 0; }
+.price-list li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.25rem 0; border-bottom: 1px dashed #ead9b8; }
+.price { color: var(--red); white-space: nowrap; }
+.price-note { margin: 0.4rem 0 0.6rem; font-size: 0.85rem; color: var(--muted); }
+
 /* Map */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
 .map-wrap { height: 520px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.12); background: #bcd6e6; }
