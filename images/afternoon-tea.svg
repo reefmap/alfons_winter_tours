@@ -1,56 +1,265 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Afternoon tea with cinnamon buns and lussekatter by a window with a sea view">
-  <rect width="800" height="600" fill="#f4ecdf"/>
-  <!-- window -->
-  <rect x="120" y="40" width="560" height="270" rx="8" fill="#ffffff"/>
-  <rect x="136" y="56" width="528" height="238" fill="#8fb0c8"/>
-  <rect x="136" y="200" width="528" height="94" fill="#4f7593"/>
-  <path d="M136 205 q80 -30 170 -4 q40 -10 70 4 z" fill="#3a4654"/>
-  <circle cx="540" cy="140" r="30" fill="#fbe6b5"/>
-  <rect x="396" y="56" width="8" height="238" fill="#ffffff"/>
-  <rect x="136" y="171" width="528" height="8" fill="#ffffff"/>
-  <!-- table -->
-  <rect y="330" width="800" height="270" fill="#e9dcc5"/>
-  <rect y="330" width="800" height="14" fill="#d9c8ab"/>
-  <!-- candle -->
-  <rect x="660" y="300" width="22" height="60" rx="3" fill="#fffaf0"/>
-  <path d="M671 286 q-9 10 0 18 q9 -8 0 -18z" fill="#f5a623"/>
-  <!-- teapot -->
-  <ellipse cx="170" cy="380" rx="70" ry="56" fill="#3f6d8a"/>
-  <rect x="140" y="316" width="60" height="16" rx="6" fill="#335a72"/>
-  <circle cx="170" cy="312" r="8" fill="#335a72"/>
-  <path d="M238 370 q40 -10 50 -40" stroke="#3f6d8a" stroke-width="14" fill="none" stroke-linecap="round"/>
-  <path d="M102 360 q-30 20 0 46" stroke="#3f6d8a" stroke-width="10" fill="none"/>
-  <!-- cups -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cartoon of a cosy afternoon tea (fika) in a wooden house: happy guests at a table of cinnamon buns and saffron lussekatter by a window with a snowy sea view; one guest picks up a bun, one sips tea with eyes closed, and the host pours from a teapot under a glowing red advent star">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efd3a4"/>
+      <stop offset="1" stop-color="#d9ac74"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc2de"/>
+      <stop offset="1" stop-color="#f7dcc8"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f96b3"/>
+      <stop offset="1" stop-color="#4c7591"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="pane">
+      <rect x="236" y="46" width="328" height="210"/>
+    </clipPath>
+
+    <g id="pine">
+      <rect x="-5" y="0" width="10" height="14" fill="#6b4a2e"/>
+      <path d="M0 -72 L26 -32 L14 -32 L32 0 L-32 0 L-14 -32 L-26 -32 Z" fill="#2c6646"/>
+      <path d="M0 -72 L12 -54 L-12 -54 Z M-21 -32 L21 -32 L15 -40 L-15 -40 Z M-29 -3 L29 -3 L25 -10 L-25 -10 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Cartoon face: big round head, large white eyes, happy open mouth -->
+    <g id="face">
+      <circle r="25" style="fill:var(--skin)"/>
+      <ellipse cx="-8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <ellipse cx="8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <circle cx="-5" cy="-1" r="2.6" fill="#1d1d24"/>
+      <circle cx="11" cy="-1" r="2.6" fill="#1d1d24"/>
+      <path d="M-8 12 q8 9 16 0 z" fill="#5a1f22"/>
+      <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+      <circle cx="17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+    </g>
+
+    <!-- Cinnamon bun: brown spiral with pearl sugar -->
+    <g id="bulle">
+      <circle r="11" fill="#b5763a"/>
+      <path d="M-2 0 a2 2 0 1 1 4 0 a4 4 0 1 1 -8 0 a6 6 0 1 1 12 0 a8 8 0 1 1 -16 0" stroke="#7f4a22" stroke-width="2" fill="none"/>
+      <g fill="#ffffff">
+        <circle cx="-5" cy="-6" r="1.6"/><circle cx="4" cy="-7" r="1.5"/><circle cx="7" cy="2" r="1.6"/>
+        <circle cx="-7" cy="4" r="1.5"/><circle cx="1" cy="6" r="1.6"/><circle cx="0" cy="-2" r="1.3"/>
+      </g>
+    </g>
+
+    <!-- Saffron bun (lussekatt): yellow S shape with a raisin in each curl -->
+    <g id="lussekatt">
+      <path d="M-6 -1 c0 -5 -8 -5 -8 0 c0 6 8 7 14 1 c6 6 14 5 14 -1 c0 -5 -8 -5 -8 0" stroke="#d9951a" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M-6 -1 c0 -5 -8 -5 -8 0 c0 6 8 7 14 1 c6 6 14 5 14 -1 c0 -5 -8 -5 -8 0" stroke="#f6c445" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="-10" cy="0" r="2.4" fill="#3b1f1a"/>
+      <circle cx="10" cy="-1" r="2.4" fill="#3b1f1a"/>
+    </g>
+
+    <!-- Teacup on a saucer -->
+    <g id="cup">
+      <ellipse cx="0" cy="0" rx="17" ry="4" fill="#ffffff" stroke="#d8cdb8" stroke-width="1.5"/>
+      <path d="M11 -13 q9 0 7 7 q-2 4 -8 3" stroke="#c94a4a" stroke-width="2.5" fill="none"/>
+      <path d="M-11 -17 h22 l-3 15 h-16 z" fill="#ffffff" stroke="#c94a4a" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-17" rx="11" ry="2.5" fill="#b5652b"/>
+      <path d="M-7 -9 h14" stroke="#c94a4a" stroke-width="2" stroke-dasharray="2 2"/>
+    </g>
+
+    <g id="steam" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.85">
+      <path d="M0 0 q-5 -7 0 -14 q5 -7 0 -14"/>
+      <path d="M8 -4 q-4 -6 0 -12 q4 -6 0 -12"/>
+    </g>
+  </defs>
+
+  <!-- wooden wall -->
+  <rect width="800" height="600" fill="url(#wall)"/>
+  <path d="M44 0 V460 M88 0 V460 M132 0 V460 M176 0 V460 M220 0 V460 M264 0 V460 M308 0 V460 M352 0 V460 M396 0 V460 M440 0 V460 M484 0 V460 M528 0 V460 M572 0 V460 M616 0 V460 M660 0 V460 M704 0 V460 M748 0 V460 M792 0 V460" stroke="#c4935e" stroke-width="2" opacity="0.5"/>
+
+  <!-- framed picture of a little boat, and a wall clock -->
+  <rect x="50" y="100" width="100" height="80" rx="3" fill="#6b4426"/>
+  <rect x="58" y="108" width="84" height="64" fill="#a9cde3"/>
+  <rect x="58" y="150" width="84" height="22" fill="#5d86a6"/>
+  <path d="M80 150 h40 l-6 9 h-28 z" fill="#b8323a"/>
+  <path d="M100 150 V122 L116 146 Z" fill="#ffffff"/>
+  <circle cx="730" cy="110" r="30" fill="#f2efe8" stroke="#6b4426" stroke-width="6"/>
+  <path d="M730 110 V90 M730 110 L744 118" stroke="#1d1d24" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="730" cy="110" r="3" fill="#b8323a"/>
+
+  <!-- window with a snowy sea view -->
+  <rect x="222" y="32" width="356" height="236" rx="6" fill="#ffffff"/>
+  <g clip-path="url(#pane)">
+    <rect x="236" y="46" width="328" height="210" fill="url(#sky)"/>
+    <circle cx="300" cy="160" r="22" fill="#fff0c8" opacity="0.9"/>
+    <rect x="236" y="186" width="328" height="70" fill="url(#sea)"/>
+    <path d="M380 192 q40 -30 90 -18 q40 6 70 18 z" fill="#8d8f99"/>
+    <path d="M384 190 q40 -28 86 -16 q36 6 64 16 q-30 -6 -64 -10 q-46 0 -86 10 z" fill="#ffffff"/>
+    <use href="#pine" transform="translate(420 186) scale(0.35)"/>
+    <use href="#pine" transform="translate(452 182) scale(0.3)"/>
+    <use href="#pine" transform="translate(508 188) scale(0.32)"/>
+    <rect x="470" y="174" width="18" height="11" fill="#b8323a"/>
+    <path d="M467 175 l12 -8 l12 8 z" fill="#ffffff"/>
+    <path d="M236 256 q60 -34 130 -18 q80 14 198 -10 V256 Z" fill="#ffffff"/>
+    <use href="#pine" transform="translate(270 248) scale(0.7)"/>
+    <use href="#pine" transform="translate(530 240) scale(0.55)"/>
+    <g fill="#ffffff" opacity="0.9">
+      <circle cx="260" cy="70" r="2.5"/><circle cx="300" cy="110" r="2"/><circle cx="350" cy="64" r="2.5"/>
+      <circle cx="372" cy="130" r="2"/><circle cx="450" cy="78" r="2.5"/><circle cx="486" cy="128" r="2"/>
+      <circle cx="530" cy="60" r="2.5"/><circle cx="548" cy="110" r="2"/><circle cx="320" cy="200" r="2"/>
+      <circle cx="430" cy="220" r="2"/><circle cx="500" cy="150" r="2.5"/>
+    </g>
+  </g>
+  <rect x="396" y="46" width="8" height="210" fill="#ffffff"/>
+  <rect x="236" y="146" width="328" height="7" fill="#ffffff"/>
+  <rect x="210" y="262" width="380" height="12" rx="3" fill="#ffffff"/>
+  <rect x="214" y="274" width="372" height="5" fill="#b98a55" opacity="0.6"/>
+
+  <!-- hanging advent star -->
+  <path d="M400 32 V72" stroke="#6b4426" stroke-width="2"/>
+  <circle cx="400" cy="100" r="58" fill="url(#glow)"/>
+  <g transform="translate(400 100)">
+    <polygon points="0,-30 4.97,-12.01 21.21,-21.21 12.01,-4.97 30,0 12.01,4.97 21.21,21.21 4.97,12.01 0,30 -4.97,12.01 -21.21,21.21 -12.01,4.97 -30,0 -12.01,-4.97 -21.21,-21.21 -4.97,-12.01" fill="#d63a3a" stroke="#a32626" stroke-width="2"/>
+    <polygon points="0,-30 4.97,-12.01 21.21,-21.21 12.01,-4.97 30,0 12.01,4.97 21.21,21.21 4.97,12.01 0,30 -4.97,12.01 -21.21,21.21 -12.01,4.97 -30,0 -12.01,-4.97 -21.21,-21.21 -4.97,-12.01" transform="scale(0.45)" fill="#ffe3a3"/>
+    <path d="M0 30 V44" stroke="#d63a3a" stroke-width="2"/>
+    <circle cx="0" cy="47" r="3.5" fill="#d63a3a"/>
+  </g>
+
+  <!-- electric advent candlestick and a hyacinth on the sill -->
+  <path d="M288 262 V254 H294 V248 H306 V242 H318 V236 H330 V230 H342 V236 H354 V242 H366 V248 H372 V262 Z" fill="#f2efe8" stroke="#d8cdb8" stroke-width="1"/>
   <g>
-    <ellipse cx="330" cy="420" rx="52" ry="14" fill="#ffffff"/>
-    <path d="M296 380 h68 v26 q-34 22 -68 0 z" fill="#ffffff"/>
-    <ellipse cx="330" cy="380" rx="34" ry="8" fill="#a5612f"/>
-    <path d="M364 386 q18 4 0 18" stroke="#ffffff" stroke-width="6" fill="none"/>
+    <circle cx="300" cy="242" r="6" fill="#fff3b0" opacity="0.6"/><circle cx="312" cy="236" r="6" fill="#fff3b0" opacity="0.6"/>
+    <circle cx="324" cy="230" r="6" fill="#fff3b0" opacity="0.6"/><circle cx="336" cy="224" r="6" fill="#fff3b0" opacity="0.6"/>
+    <circle cx="348" cy="230" r="6" fill="#fff3b0" opacity="0.6"/><circle cx="360" cy="236" r="6" fill="#fff3b0" opacity="0.6"/>
+    <ellipse cx="300" cy="243" rx="2.6" ry="4" fill="#ffd23f"/><ellipse cx="312" cy="237" rx="2.6" ry="4" fill="#ffd23f"/>
+    <ellipse cx="324" cy="231" rx="2.6" ry="4" fill="#ffd23f"/><ellipse cx="336" cy="225" rx="2.6" ry="4" fill="#ffd23f"/>
+    <ellipse cx="348" cy="231" rx="2.6" ry="4" fill="#ffd23f"/><ellipse cx="360" cy="237" rx="2.6" ry="4" fill="#ffd23f"/>
   </g>
-  <!-- plate -->
-  <ellipse cx="540" cy="470" rx="190" ry="54" fill="#ffffff"/>
-  <ellipse cx="540" cy="466" rx="168" ry="44" fill="#f7f3ea"/>
-  <!-- cinnamon buns -->
-  <g>
-    <circle cx="460" cy="448" r="38" fill="#b77834"/>
-    <path d="M460 448 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0 a24 24 0 1 1 -48 0" fill="none" stroke="#7a4a1f" stroke-width="5"/>
-    <circle cx="448" cy="432" r="3" fill="#fff"/><circle cx="472" cy="440" r="3" fill="#fff"/><circle cx="458" cy="466" r="3" fill="#fff"/>
-    <circle cx="540" cy="482" r="36" fill="#b77834"/>
-    <path d="M540 482 m-6 0 a6 6 0 1 1 12 0 a12 12 0 1 1 -24 0 a18 18 0 1 1 36 0 a24 24 0 1 1 -48 0" fill="none" stroke="#7a4a1f" stroke-width="5"/>
-    <circle cx="530" cy="468" r="3" fill="#fff"/><circle cx="556" cy="490" r="3" fill="#fff"/>
+  <path d="M538 248 q-4 -14 2 -22 M546 248 q6 -14 0 -22" stroke="#53a35f" stroke-width="3" fill="none"/>
+  <g fill="#ff8fc8"><circle cx="542" cy="224" r="4"/><circle cx="537" cy="230" r="4"/><circle cx="547" cy="230" r="4"/><circle cx="542" cy="236" r="4"/><circle cx="542" cy="216" r="3.5"/></g>
+  <path d="M532 248 h20 l-3 14 h-14 z" fill="#c8683a"/>
+
+  <!-- curtains -->
+  <rect x="186" y="18" width="428" height="6" rx="3" fill="#6b4426"/>
+  <circle cx="186" cy="21" r="6" fill="#6b4426"/><circle cx="614" cy="21" r="6" fill="#6b4426"/>
+  <path d="M196 24 H246 Q240 110 226 150 Q246 210 240 300 H196 Z" fill="#c94a4a"/>
+  <path d="M206 30 V300 M218 30 V300" stroke="#e07a7a" stroke-width="3" opacity="0.6"/>
+  <rect x="212" y="142" width="28" height="9" rx="4" fill="#ffd23f"/>
+  <path d="M604 24 H554 Q560 110 574 150 Q554 210 560 300 H604 Z" fill="#c94a4a"/>
+  <path d="M594 30 V300 M582 30 V300" stroke="#e07a7a" stroke-width="3" opacity="0.6"/>
+  <rect x="560" y="142" width="28" height="9" rx="4" fill="#ffd23f"/>
+
+  <!-- wooden floor and striped rag rug -->
+  <rect x="0" y="460" width="800" height="140" fill="#a8774d"/>
+  <path d="M0 490 H800 M0 525 H800 M0 562 H800" stroke="#8f6340" stroke-width="2"/>
+  <path d="M150 500 H650 L680 590 H120 Z" fill="#efe6d4"/>
+  <path d="M146 512 H654 L657 522 H143 Z M136 540 H664 L667 550 H133 Z M126 568 H674 L677 578 H123 Z" fill="#c94a4a"/>
+  <path d="M141 526 H659 L661 532 H139 Z M131 554 H669 L671 560 H129 Z" fill="#4d7fb8"/>
+
+  <!-- chair backs -->
+  <rect x="180" y="312" width="90" height="12" rx="6" fill="#6b4426"/>
+  <rect x="188" y="318" width="74" height="78" rx="6" fill="#8a5a33"/>
+  <rect x="425" y="310" width="90" height="12" rx="6" fill="#6b4426"/>
+  <rect x="433" y="316" width="74" height="80" rx="6" fill="#8a5a33"/>
+
+  <!-- guest on the left, waving and picking up a lussekatt -->
+  <g transform="translate(225 292) scale(1.4)" style="--skin:#f6d6bd;--coat:#4d96ff;--scarf:#ffd23f;--hat:#ffffff">
+    <path d="M-13 30 L-34 4" stroke-width="10" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <circle cx="-36" cy="1" r="6" style="fill:var(--skin)"/>
+    <rect x="-19" y="18" width="38" height="60" rx="13" style="fill:var(--coat)"/>
+    <path d="M-19 38 l4.75 -5 l4.75 5 l4.75 -5 l4.75 5 l4.75 -5 l4.75 5 l4.75 -5 l4.75 5" stroke="#ffffff" stroke-width="2.2" fill="none"/>
+    <rect x="-11" y="16" width="22" height="6" rx="3" style="fill:var(--scarf)"/>
+    <path d="M13 30 Q44 32 64 52" stroke-width="10" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <use href="#face"/>
+    <path d="M-26 -2 q-2 -30 26 -30 q28 0 26 30 q-8 -18 -26 -19 q-18 1 -26 19 z" fill="#7a4524"/>
+    <path d="M-24 0 q-6 14 -4 30 M24 0 q6 14 4 30" stroke="#7a4524" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <circle cx="-28" cy="31" r="3.5" fill="#ff5e5e"/><circle cx="28" cy="31" r="3.5" fill="#ff5e5e"/>
   </g>
-  <!-- lussekatter (S-shaped saffron buns) -->
-  <g stroke="#e9a61c" stroke-width="20" fill="none" stroke-linecap="round">
-    <path d="M590 430 q30 -18 40 4 q6 22 -20 22 q-26 0 -20 22 q10 22 40 4"/>
+
+  <!-- guest in the middle, sipping tea with eyes closed in bliss -->
+  <g transform="translate(470 290) scale(1.4)" style="--skin:#8d5a3b;--coat:#e94f37;--scarf:#2f9e6b;--hat:#ffd23f">
+    <path d="M-13 32 Q-30 50 -24 72" stroke-width="10" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <rect x="-19" y="18" width="38" height="60" rx="13" style="fill:var(--coat)"/>
+    <rect x="-17" y="16" width="34" height="8" rx="3" style="fill:var(--scarf)"/>
+    <path d="M6 22 l8 24 l-8 2 z" style="fill:var(--scarf)"/>
+    <path d="M13 30 Q42 58 24 28" stroke-width="10" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle r="25" style="fill:var(--skin)"/>
+    <path d="M-15 -1 q7 -8 14 0 M1 -1 q7 -8 14 0" stroke="#1d1d24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <circle cx="-2" cy="15" r="3.5" fill="#5a1f22"/>
+    <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.6"/>
+    <path d="M-25 -8 q25 -42 50 0 z" style="fill:var(--hat)"/>
+    <rect x="-26" y="-13" width="52" height="8" rx="4" fill="#2f9e6b"/>
+    <circle cx="0" cy="-36" r="7" fill="#e94f37"/>
+    <g transform="translate(14 24) rotate(-15)">
+      <path d="M9 -10 q7 0 5 6 q-2 3 -6 2" stroke="#c94a4a" stroke-width="2" fill="none"/>
+      <path d="M-9 -12 h18 l-3 14 h-12 z" fill="#ffffff" stroke="#c94a4a" stroke-width="1.4"/>
+    </g>
+    <circle cx="24" cy="26" r="6" style="fill:var(--skin)"/>
+    <use href="#steam" transform="translate(28 2) scale(0.7)"/>
   </g>
-  <g fill="#4a1f1f"><circle cx="594" cy="430" r="6"/><circle cx="630" cy="482" r="6"/></g>
-  <g stroke="#e9a61c" stroke-width="18" fill="none" stroke-linecap="round">
-    <path d="M660 450 q26 -16 34 4 q5 18 -18 18 q-22 0 -17 18 q8 18 34 4"/>
+
+  <!-- host standing, pouring tea -->
+  <g transform="translate(660 250) scale(1.6)" style="--skin:#f1c9a5;--coat:#53a35f;--scarf:#ffd23f">
+    <path d="M-7 96 L-9 136 M7 96 L10 136" stroke="#3a3a48" stroke-width="9" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="138" rx="8" ry="4.5" fill="#6b3e1f"/>
+    <ellipse cx="13" cy="138" rx="8" ry="4.5" fill="#6b3e1f"/>
+    <path d="M-8 30 Q-34 28 -54 46" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <path d="M-20 22 q0 -6 8 -6 h24 q8 0 8 6 l6 76 h-52 z" style="fill:var(--coat)"/>
+    <path d="M-12 40 h24 l4 54 h-32 z" fill="#ffffff"/>
+    <path d="M0 58 c-6 -6 -12 2 0 9 c12 -7 6 -15 0 -9 z" fill="#ff5e5e"/>
+    <rect x="-14" y="15" width="28" height="7" rx="3" style="fill:var(--scarf)"/>
+    <path d="M14 32 Q4 62 -26 52" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <use href="#face"/>
+    <path d="M-26 -2 q-2 -30 26 -30 q28 0 26 30 q-6 -14 -16 -16 q-10 6 -24 0 q-6 4 -12 16 z" fill="#c7c7cf"/>
+    <circle cx="6" cy="-32" r="10" fill="#c7c7cf"/>
   </g>
-  <g fill="#4a1f1f"><circle cx="663" cy="450" r="5"/><circle cx="693" cy="494" r="5"/></g>
-  <!-- steam -->
-  <g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9">
-    <path d="M320 366 q-8 -14 0 -26 q8 -12 0 -24"/>
-    <path d="M342 366 q-8 -14 0 -26 q8 -12 0 -24"/>
+
+  <!-- teapot, tilted, with tea pouring into a cup -->
+  <g transform="translate(580 345) rotate(-25)">
+    <path d="M22 -10 q16 -2 16 10 q0 12 -14 10" stroke="#3d78c2" stroke-width="5" fill="none"/>
+    <path d="M-22 2 q-12 0 -20 -16 l6 -3 q6 10 16 9 z" fill="#4d96ff" stroke="#3d78c2" stroke-width="1.5"/>
+    <ellipse rx="26" ry="20" fill="#4d96ff"/>
+    <path d="M-24 4 q24 10 48 0" stroke="#ffffff" stroke-width="4" fill="none"/>
+    <g fill="#ffffff"><circle cx="-12" cy="-8" r="2.5"/><circle cx="2" cy="-11" r="2.5"/><circle cx="14" cy="-6" r="2.5"/></g>
+    <ellipse cx="0" cy="-19" rx="13" ry="4" fill="#3d78c2"/>
+    <circle cx="0" cy="-25" r="4" fill="#ffd23f"/>
   </g>
+  <circle cx="618" cy="333" r="9.6" fill="#ff5e5e"/>
+  <circle cx="570" cy="326" r="9" fill="#f1c9a5"/>
+  <path d="M536 352 q-3 14 0 30" stroke="#b5652b" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- table with an embroidered cloth -->
+  <rect x="110" y="464" width="12" height="52" fill="#6b4426"/>
+  <rect x="598" y="464" width="12" height="52" fill="#6b4426"/>
+  <rect x="84" y="386" width="552" height="14" rx="4" fill="#f4ede0"/>
+  <path d="M84 398 H636 L648 466 H72 Z" fill="#fbf6ec"/>
+  <path d="M75 448 H645 L646 457 H74 Z" fill="#c94a4a"/>
+  <g fill="#c94a4a">
+    <circle cx="120" cy="430" r="2.5"/><circle cx="170" cy="430" r="2.5"/><circle cx="220" cy="430" r="2.5"/>
+    <circle cx="270" cy="430" r="2.5"/><circle cx="320" cy="430" r="2.5"/><circle cx="370" cy="430" r="2.5"/>
+    <circle cx="420" cy="430" r="2.5"/><circle cx="470" cy="430" r="2.5"/><circle cx="520" cy="430" r="2.5"/>
+    <circle cx="570" cy="430" r="2.5"/><circle cx="620" cy="430" r="2.5"/>
+  </g>
+
+  <!-- on the table: cups, buns, a candle and a jam jar -->
+  <use href="#cup" transform="translate(250 394)"/>
+  <use href="#steam" transform="translate(246 372)"/>
+  <use href="#cup" transform="translate(536 394)"/>
+
+  <ellipse cx="335" cy="392" rx="62" ry="11" fill="#ffffff" stroke="#d8cdb8" stroke-width="2"/>
+  <ellipse cx="335" cy="392" rx="48" ry="7" fill="none" stroke="#e9a3a3" stroke-width="1.5"/>
+  <use href="#bulle" transform="translate(300 384)"/>
+  <use href="#bulle" transform="translate(340 387)"/>
+  <use href="#bulle" transform="translate(372 383)"/>
+  <use href="#lussekatt" transform="translate(320 372) scale(1.2)"/>
+  <use href="#lussekatt" transform="translate(358 370) scale(1.2)"/>
+  <use href="#lussekatt" transform="translate(326 354) rotate(-15) scale(1.2)"/>
+  <circle cx="316" cy="366" r="8.4" fill="#f6d6bd"/>
+
+  <circle cx="410" cy="344" r="36" fill="url(#glow)"/>
+  <ellipse cx="410" cy="392" rx="12" ry="4" fill="#d9a63a"/>
+  <rect x="405" y="352" width="10" height="38" rx="2" fill="#fffaf0" stroke="#e8dcc6" stroke-width="1"/>
+  <path d="M410 334 q7 9 0 16 q-7 -7 0 -16 z" fill="#ffb52e"/>
+  <path d="M410 341 q3 4 0 8 q-3 -4 0 -8 z" fill="#fff3b0"/>
+
+  <rect x="472" y="376" width="16" height="16" rx="3" fill="#c0283a"/>
+  <rect x="470" y="372" width="20" height="6" rx="2" fill="#f2efe8"/>
 </svg>

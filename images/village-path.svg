@@ -1,30 +1,269 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="A gravel path between red and yellow wooden houses, with the sea at the end">
-  <rect width="800" height="600" fill="#cfdbe4"/>
-  <rect y="250" width="800" height="40" fill="#5d7f99"/>
-  <!-- left houses -->
-  <rect x="0" y="170" width="220" height="200" fill="#a3322a"/>
-  <path d="M-10 176 l120 -90 l120 90 z" fill="#4a2420"/>
-  <rect x="40" y="220" width="40" height="46" fill="#fbe7b5" stroke="#ffffff" stroke-width="6"/>
-  <rect x="130" y="220" width="40" height="46" fill="#fbe7b5" stroke="#ffffff" stroke-width="6"/>
-  <rect x="230" y="210" width="110" height="130" fill="#e3b23c"/>
-  <path d="M222 214 l63 -52 l63 52 z" fill="#4a3a20"/>
-  <rect x="262" y="246" width="34" height="36" fill="#fbe7b5" stroke="#ffffff" stroke-width="5"/>
-  <!-- right houses -->
-  <rect x="560" y="180" width="240" height="190" fill="#f2efe8"/>
-  <path d="M552 186 l128 -86 l128 86 z" fill="#3c3c3c"/>
-  <rect x="600" y="230" width="40" height="46" fill="#7fa5c0" stroke="#a3322a" stroke-width="6"/>
-  <rect x="700" y="230" width="40" height="46" fill="#7fa5c0" stroke="#a3322a" stroke-width="6"/>
-  <rect x="460" y="220" width="100" height="120" fill="#a3322a"/>
-  <path d="M452 224 l58 -46 l58 46 z" fill="#4a2420"/>
-  <!-- stone walls -->
-  <path d="M0 370 L360 320 L360 340 L0 410 z" fill="#8f8a84"/>
-  <path d="M800 370 L440 320 L440 340 L800 410 z" fill="#8f8a84"/>
-  <!-- path -->
-  <path d="M360 290 L440 290 L800 600 L0 600 z" fill="#d8c6a3"/>
-  <path d="M380 300 L420 300 L560 600 L240 600 z" fill="#cdb993"/>
-  <!-- bare trees -->
-  <g stroke="#4b3f36" stroke-width="6" fill="none" stroke-linecap="round">
-    <path d="M200 380 L200 260 M200 300 L170 270 M200 290 L232 254 M200 320 L240 300"/>
-    <path d="M610 390 L610 280 M610 320 L580 296 M610 310 L640 276"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cartoon of a snowy gravel path winding between red and yellow wooden houses with white trim on a car-free island, past snow-capped stone walls and pine trees towards a glimpse of the sea; a group of walkers in bright winter clothes follow a leader who points the way, one swinging a red glögg thermos, one laughing with arms wide, and a child kicking up snow">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fbce0"/>
+      <stop offset="1" stop-color="#f3e3d6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f96b3"/>
+      <stop offset="1" stop-color="#4c7591"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="pine">
+      <rect x="-5" y="0" width="10" height="14" fill="#6b4a2e"/>
+      <path d="M0 -72 L26 -32 L14 -32 L32 0 L-32 0 L-14 -32 L-26 -32 Z" fill="#2c6646"/>
+      <path d="M0 -72 L12 -54 L-12 -54 Z M-21 -32 L21 -32 L15 -40 L-15 -40 Z M-29 -3 L29 -3 L25 -10 L-25 -10 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- Cartoon face: big round head, large white eyes, happy open mouth -->
+    <g id="face">
+      <circle r="25" style="fill:var(--skin)"/>
+      <ellipse cx="-8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <ellipse cx="8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <circle cx="-5" cy="-1" r="2.6" fill="#1d1d24"/>
+      <circle cx="11" cy="-1" r="2.6" fill="#1d1d24"/>
+      <path d="M-8 12 q8 9 16 0 z" fill="#5a1f22"/>
+      <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+      <circle cx="17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+    </g>
+
+    <!-- Laughing face: eyes squeezed shut, big open mouth -->
+    <g id="laugh">
+      <circle r="25" style="fill:var(--skin)"/>
+      <path d="M-15 -3 q7 -8 14 0 M1 -3 q7 -8 14 0" stroke="#1d1d24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M-11 7 q11 18 22 0 z" fill="#5a1f22"/>
+      <path d="M-6 13 q6 5 12 0 z" fill="#ff8a8a"/>
+      <circle cx="-17" cy="8" r="3.5" fill="#f08a8a" opacity="0.6"/>
+      <circle cx="17" cy="8" r="3.5" fill="#f08a8a" opacity="0.6"/>
+    </g>
+
+    <!-- Walking legs, body and scarf, facing right; arms are added per person -->
+    <g id="walker">
+      <ellipse cx="0" cy="84" rx="24" ry="5" fill="#9fb4c2" opacity="0.45"/>
+      <path d="M-4 50 L-14 79" stroke="#2b2b35" stroke-width="10" stroke-linecap="round"/>
+      <path d="M5 50 L16 77" stroke="#2b2b35" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="-17" cy="81" rx="8" ry="5" fill="#4a3426"/>
+      <ellipse cx="20" cy="79" rx="8" ry="5" fill="#4a3426"/>
+      <rect x="-16" y="16" width="32" height="40" rx="11" style="fill:var(--coat)"/>
+      <rect x="-14" y="16" width="28" height="7" rx="3" style="fill:var(--scarf)"/>
+      <path d="M-10 22 l-4 18 l7 1 z" style="fill:var(--scarf)"/>
+    </g>
+
+    <!-- Snow-capped stone for the dry stone walls -->
+    <g id="stone">
+      <ellipse rx="17" ry="11" fill="#8f9098"/>
+      <ellipse cx="-4" cy="2" rx="9" ry="5" fill="#a3a4ab"/>
+      <path d="M-16 -3 q16 -15 32 0 q-16 -6 -32 0 z" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <!-- sky, sea and a far island -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="420" cy="150" r="60" fill="url(#glow)"/>
+  <circle cx="420" cy="150" r="24" fill="#fff6d8"/>
+  <rect x="0" y="196" width="800" height="80" fill="url(#sea)"/>
+  <path d="M310 212 q50 -26 110 -12 q50 10 80 12 z" fill="#8a9ea3"/>
+  <path d="M316 210 q50 -24 104 -11 q-50 0 -104 11 z" fill="#ffffff"/>
+  <use href="#pine" transform="translate(372 208) scale(0.25)"/>
+  <use href="#pine" transform="translate(392 206) scale(0.22)"/>
+  <path d="M440 222 q10 -4 22 0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M350 238 q14 -4 28 0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7"/>
+
+  <!-- snowy ground -->
+  <path d="M0 262 Q200 244 400 254 Q600 244 800 262 V600 H0 Z" fill="#f3f7fa"/>
+
+  <!-- pines behind the houses -->
+  <use href="#pine" transform="translate(150 178) scale(0.9)"/>
+  <use href="#pine" transform="translate(345 262) scale(0.6)"/>
+  <use href="#pine" transform="translate(455 262) scale(0.55)"/>
+  <use href="#pine" transform="translate(612 172) scale(0.9)"/>
+  <use href="#pine" transform="translate(770 172) scale(0.8)"/>
+
+  <!-- yellow house, further back on the left -->
+  <rect x="214" y="196" width="106" height="92" fill="#f2c14e"/>
+  <rect x="214" y="196" width="6" height="92" fill="#ffffff"/>
+  <rect x="314" y="196" width="6" height="92" fill="#ffffff"/>
+  <path d="M204 200 L267 148 L330 200 Z" fill="#5a4038"/>
+  <path d="M202 198 L267 144 L332 198 Q320 202 312 194 L267 158 L222 194 Q214 202 202 198 Z" fill="#ffffff"/>
+  <rect x="232" y="218" width="26" height="30" fill="#ffd97a" stroke="#ffffff" stroke-width="4"/>
+  <rect x="278" y="218" width="26" height="30" fill="#ffd97a" stroke="#ffffff" stroke-width="4"/>
+  <path d="M214 288 q50 -12 106 0 Z" fill="#ffffff"/>
+
+  <!-- small red house, further back on the right -->
+  <rect x="476" y="200" width="110" height="90" fill="#b8323a"/>
+  <rect x="476" y="200" width="6" height="90" fill="#ffffff"/>
+  <rect x="580" y="200" width="6" height="90" fill="#ffffff"/>
+  <path d="M466 204 L531 150 L596 204 Z" fill="#4a3a35"/>
+  <path d="M464 202 L531 146 L598 202 Q586 206 578 198 L531 160 L484 198 Q476 206 464 202 Z" fill="#ffffff"/>
+  <rect x="492" y="222" width="26" height="30" fill="#ffd97a" stroke="#ffffff" stroke-width="4"/>
+  <rect x="546" y="222" width="26" height="30" fill="#ffd97a" stroke="#ffffff" stroke-width="4"/>
+  <path d="M476 290 q55 -12 110 0 Z" fill="#ffffff"/>
+
+  <!-- big red house on the left -->
+  <rect x="-10" y="196" width="222" height="196" fill="#b8323a"/>
+  <path d="M8 200 V390 M26 200 V390 M44 200 V390 M62 200 V390 M80 200 V390 M98 200 V390 M116 200 V390 M134 200 V390 M152 200 V390 M170 200 V390 M188 200 V390" stroke="#9c2a31" stroke-width="2" opacity="0.6"/>
+  <rect x="200" y="196" width="12" height="196" fill="#ffffff"/>
+  <rect x="150" y="118" width="18" height="44" fill="#8a8a92"/>
+  <path d="M147 120 q12 -10 24 0 z" fill="#ffffff"/>
+  <path d="M158 110 q-10 -12 0 -22 q10 -10 0 -22" stroke="#d7dde2" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <path d="M-24 202 L104 104 L232 202 Z" fill="#4a3a35"/>
+  <path d="M-26 200 L104 98 L234 200 Q222 206 210 198 L104 116 L-2 198 Q-14 206 -26 200 Z" fill="#ffffff"/>
+  <rect x="86" y="146" width="36" height="32" fill="#ffd97a" stroke="#ffffff" stroke-width="4"/>
+  <rect x="22" y="236" width="50" height="58" fill="#ffd97a" stroke="#ffffff" stroke-width="6"/>
+  <rect x="140" y="236" width="50" height="58" fill="#ffd97a" stroke="#ffffff" stroke-width="6"/>
+  <path d="M47 236 V294 M22 265 H72 M165 236 V294 M140 265 H190" stroke="#ffffff" stroke-width="3"/>
+  <rect x="88" y="300" width="44" height="88" fill="#2c3e57" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="110" cy="324" r="10" fill="none" stroke="#2c6646" stroke-width="5"/>
+  <path d="M106 334 l4 -4 l4 4" stroke="#e94f37" stroke-width="3" fill="none"/>
+  <rect x="-10" y="384" width="222" height="10" fill="#7d7f87"/>
+  <path d="M-10 394 q20 -12 40 -4 q20 -10 44 -2 q22 -8 48 0 q24 -10 46 -2 q22 -8 44 2 V398 H-10 Z" fill="#ffffff"/>
+
+  <!-- big yellow house on the right -->
+  <rect x="592" y="186" width="220" height="206" fill="#f2c14e"/>
+  <path d="M612 190 V390 M630 190 V390 M648 190 V390 M666 190 V390 M684 190 V390 M702 190 V390 M720 190 V390 M738 190 V390 M756 190 V390 M774 190 V390 M792 190 V390" stroke="#dca73a" stroke-width="2" opacity="0.7"/>
+  <rect x="592" y="186" width="12" height="206" fill="#ffffff"/>
+  <rect x="740" y="108" width="18" height="44" fill="#8a8a92"/>
+  <path d="M737 110 q12 -10 24 0 z" fill="#ffffff"/>
+  <path d="M572 192 L702 96 L832 192 Z" fill="#4a3a35"/>
+  <path d="M570 190 L702 90 L834 190 Q822 196 810 188 L702 108 L594 188 Q582 196 570 190 Z" fill="#ffffff"/>
+  <rect x="684" y="136" width="36" height="32" fill="#ffd97a" stroke="#ffffff" stroke-width="4"/>
+  <rect x="622" y="230" width="50" height="58" fill="#ffd97a" stroke="#ffffff" stroke-width="6"/>
+  <rect x="736" y="230" width="50" height="58" fill="#ffd97a" stroke="#ffffff" stroke-width="6"/>
+  <path d="M647 230 V288 M622 259 H672 M761 230 V288 M736 259 H786" stroke="#ffffff" stroke-width="3"/>
+  <rect x="682" y="298" width="40" height="90" fill="#2f6b52" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="714" cy="344" r="3" fill="#ffd23f"/>
+  <rect x="592" y="384" width="220" height="10" fill="#7d7f87"/>
+  <path d="M592 394 q24 -12 46 -2 q22 -10 46 0 q24 -10 44 -2 q22 -10 46 0 q20 -8 38 2 V398 H592 Z" fill="#ffffff"/>
+
+  <!-- street lamp -->
+  <circle cx="556" cy="300" r="34" fill="url(#glow)"/>
+  <rect x="553" y="300" width="6" height="118" fill="#2b2b35"/>
+  <path d="M546 300 h20 l-4 -14 h-12 z" fill="#2b2b35"/>
+  <rect x="550" y="300" width="12" height="6" fill="#ffe27a"/>
+  <path d="M544 288 q12 -8 24 0 z" fill="#ffffff"/>
+
+  <!-- the winding gravel path -->
+  <path d="M230 600 C250 540 280 520 285 480 C290 430 360 410 370 380 C380 350 360 320 370 300 C380 280 395 265 398 255 L418 255 C425 270 435 285 430 300 C425 330 505 350 510 380 C515 420 510 450 515 480 C520 520 590 560 610 600 Z" fill="#cdb999"/>
+  <path d="M230 600 C250 540 280 520 285 480 C290 430 360 410 370 380 C380 350 360 320 370 300 C380 280 395 265 398 255" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <path d="M418 255 C425 270 435 285 430 300 C425 330 505 350 510 380 C515 420 510 450 515 480 C520 520 590 560 610 600" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <g fill="#ffffff" opacity="0.8">
+    <ellipse cx="420" cy="560" rx="30" ry="6"/><ellipse cx="330" cy="500" rx="20" ry="4"/>
+    <ellipse cx="470" cy="430" rx="18" ry="4"/><ellipse cx="400" cy="330" rx="10" ry="2.5"/>
+    <ellipse cx="520" cy="580" rx="16" ry="3.5"/>
+  </g>
+  <g fill="#a8916d" opacity="0.7">
+    <circle cx="300" cy="580" r="2"/><circle cx="360" cy="590" r="2.5"/><circle cx="480" cy="560" r="2"/>
+    <circle cx="400" cy="520" r="2"/><circle cx="440" cy="470" r="2"/><circle cx="380" cy="440" r="1.8"/>
+    <circle cx="420" cy="380" r="1.6"/><circle cx="395" cy="300" r="1.5"/><circle cx="560" cy="590" r="2.5"/>
+  </g>
+
+  <!-- dry stone walls along the path -->
+  <use href="#stone" transform="translate(10 432)"/><use href="#stone" transform="translate(44 430)"/>
+  <use href="#stone" transform="translate(78 428)"/><use href="#stone" transform="translate(112 426)"/>
+  <use href="#stone" transform="translate(146 424)"/><use href="#stone" transform="translate(180 422)"/>
+  <use href="#stone" transform="translate(214 420)"/><use href="#stone" transform="translate(248 416)"/>
+  <use href="#stone" transform="translate(28 414) scale(0.9)"/><use href="#stone" transform="translate(62 412) scale(0.9)"/>
+  <use href="#stone" transform="translate(96 410) scale(0.9)"/><use href="#stone" transform="translate(130 408) scale(0.9)"/>
+  <use href="#stone" transform="translate(164 406) scale(0.9)"/><use href="#stone" transform="translate(198 404) scale(0.9)"/>
+  <use href="#stone" transform="translate(232 402) scale(0.9)"/>
+  <use href="#stone" transform="translate(552 418)"/><use href="#stone" transform="translate(586 420)"/>
+  <use href="#stone" transform="translate(620 422)"/><use href="#stone" transform="translate(654 424)"/>
+  <use href="#stone" transform="translate(688 426)"/><use href="#stone" transform="translate(722 428)"/>
+  <use href="#stone" transform="translate(756 430)"/><use href="#stone" transform="translate(790 432)"/>
+  <use href="#stone" transform="translate(570 402) scale(0.9)"/><use href="#stone" transform="translate(604 404) scale(0.9)"/>
+  <use href="#stone" transform="translate(638 406) scale(0.9)"/><use href="#stone" transform="translate(672 408) scale(0.9)"/>
+  <use href="#stone" transform="translate(706 410) scale(0.9)"/><use href="#stone" transform="translate(740 412) scale(0.9)"/>
+  <use href="#stone" transform="translate(774 414) scale(0.9)"/>
+
+  <!-- ===== walkers ===== -->
+  <!-- leader, turned back towards the group, pointing up the path to the sea -->
+  <g transform="translate(452 352) scale(-0.95 0.95)" style="--skin:#c99477;--coat:#2f9e6b;--hat:#ffd23f;--scarf:#ff5e5e">
+    <path d="M-12 26 L-34 8" stroke-width="9" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <circle cx="-36" cy="6" r="6" style="fill:var(--hat)"/>
+    <use href="#walker"/>
+    <path d="M12 26 L42 -6" stroke-width="9" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <circle cx="44" cy="-9" r="6" style="fill:var(--hat)"/>
+    <path d="M44 -9 l10 -10" stroke="#c99477" stroke-width="4" stroke-linecap="round"/>
+    <use href="#face" transform="translate(0 -6)"/>
+    <path d="M-26 -12 q26 -42 52 0 z" style="fill:var(--hat)"/>
+    <rect x="-28" y="-15" width="8" height="18" rx="3" style="fill:var(--hat)"/>
+    <rect x="20" y="-15" width="8" height="18" rx="3" style="fill:var(--hat)"/>
+    <circle cx="0" cy="-38" r="7" fill="#ff5e5e"/>
+  </g>
+
+  <!-- walker swinging a red glögg thermos -->
+  <g transform="translate(352 422) scale(1.1)" style="--skin:#f6d6bd;--coat:#7b4fa0;--hat:#ff6bab;--scarf:#ffd23f">
+    <path d="M-12 26 L-30 46" stroke-width="9" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <circle cx="-32" cy="48" r="6" style="fill:var(--hat)"/>
+    <use href="#walker"/>
+    <path d="M12 26 L28 46" stroke-width="9" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <g transform="rotate(-12 31 46)">
+      <rect x="24" y="44" width="15" height="36" rx="5" fill="#c8303a"/>
+      <rect x="25" y="39" width="13" height="7" rx="2" fill="#2b2b35"/>
+      <rect x="24" y="58" width="15" height="5" fill="#ffffff"/>
+      <path d="M38 48 q6 6 0 12" stroke="#2b2b35" stroke-width="2.5" fill="none"/>
+    </g>
+    <circle cx="30" cy="47" r="6" style="fill:var(--hat)"/>
+    <use href="#face" transform="translate(0 -6)"/>
+    <path d="M-25 -12 q25 -42 50 0 z" style="fill:var(--hat)"/>
+    <path d="M-23 -16 h46" stroke="#ffffff" stroke-width="4"/>
+    <circle cx="0" cy="-38" r="7" fill="#ffffff"/>
+    <path d="M-25 -8 q-4 8 -2 16 M25 -8 q4 8 2 16" stroke="#e0a24a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- walker laughing with arms flung wide -->
+  <g transform="translate(512 458) scale(-1.1 1.1)" style="--skin:#8d5a3b;--coat:#3d8fc6;--hat:#ffffff;--scarf:#e94f37">
+    <path d="M-12 26 L-36 2 M12 26 L36 2" stroke-width="9" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <circle cx="-38" cy="0" r="6" style="fill:var(--scarf)"/>
+    <circle cx="38" cy="0" r="6" style="fill:var(--scarf)"/>
+    <use href="#walker"/>
+    <use href="#laugh" transform="translate(0 -6)"/>
+    <path d="M-26 -12 q26 -40 52 0 v4 h-52 z" style="fill:var(--hat)"/>
+    <path d="M-25 -14 h50" stroke="#e94f37" stroke-width="4"/>
+    <rect x="-28" y="-14" width="8" height="18" rx="3" fill="#e94f37"/>
+    <rect x="20" y="-14" width="8" height="18" rx="3" fill="#e94f37"/>
+    <circle cx="0" cy="-37" r="7" fill="#e94f37"/>
+  </g>
+
+  <!-- child kicking up snow at the edge of the path -->
+  <g transform="translate(578 518) scale(0.72)" style="--skin:#f6d6bd;--coat:#ffd23f;--hat:#e94f37;--scarf:#4d96ff">
+    <ellipse cx="0" cy="84" rx="22" ry="5" fill="#9fb4c2" opacity="0.45"/>
+    <path d="M-4 50 L-6 79" stroke="#2c3e57" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="81" rx="9" ry="5" fill="#4a3426"/>
+    <path d="M5 50 L36 60" stroke="#2c3e57" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="41" cy="61" rx="9" ry="5" fill="#4a3426" transform="rotate(-20 41 61)"/>
+    <path d="M-12 26 L-38 12 M12 26 L34 10" stroke-width="9" stroke-linecap="round" style="stroke:var(--coat)"/>
+    <circle cx="-40" cy="10" r="6" style="fill:var(--hat)"/>
+    <circle cx="36" cy="8" r="6" style="fill:var(--hat)"/>
+    <rect x="-16" y="16" width="32" height="40" rx="11" style="fill:var(--coat)"/>
+    <rect x="-14" y="16" width="28" height="7" rx="3" style="fill:var(--scarf)"/>
+    <path d="M10 22 l14 10 l-4 6 z" style="fill:var(--scarf)"/>
+    <use href="#laugh" transform="translate(0 -6)"/>
+    <path d="M-26 -12 q26 -42 52 0 z" style="fill:var(--hat)"/>
+    <circle cx="0" cy="-38" r="8" fill="#ffffff"/>
+  </g>
+  <g fill="#ffffff" stroke="#c9d6df" stroke-width="1">
+    <circle cx="628" cy="548" r="4"/><circle cx="640" cy="536" r="3.5"/><circle cx="652" cy="550" r="3"/>
+    <circle cx="636" cy="524" r="3"/><circle cx="660" cy="532" r="4"/><circle cx="670" cy="546" r="2.5"/>
+    <circle cx="648" cy="516" r="2.5"/>
+  </g>
+  <path d="M622 560 q20 -26 48 -30" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- foreground pines -->
+  <use href="#pine" transform="translate(50 600) scale(1.6)"/>
+  <use href="#pine" transform="translate(770 604) scale(1.4)"/>
+
+  <!-- gentle snowfall -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="60" cy="60" r="3"/><circle cx="150" cy="40" r="2.5"/><circle cx="240" cy="90" r="3"/>
+    <circle cx="320" cy="50" r="2.5"/><circle cx="500" cy="70" r="3"/><circle cx="560" cy="130" r="2.5"/>
+    <circle cx="640" cy="50" r="3"/><circle cx="730" cy="70" r="2.5"/><circle cx="780" cy="30" r="3"/>
+    <circle cx="300" cy="160" r="2"/><circle cx="520" cy="190" r="2"/><circle cx="420" cy="300" r="2.5"/>
+    <circle cx="260" cy="350" r="2.5"/><circle cx="560" cy="470" r="2"/><circle cx="300" cy="530" r="2.5"/>
+    <circle cx="460" cy="240" r="2"/><circle cx="660" cy="300" r="2.5"/><circle cx="130" cy="470" r="2"/>
   </g>
 </svg>
