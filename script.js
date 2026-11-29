@@ -410,31 +410,35 @@ form.addEventListener("submit", (e) => {
     ? CONFIG.services.nye.parts.filter((p) => !need.parts.includes(p)).map((p) => CONFIG.services[p].name)
     : [];
   const subject = need.parts
-    ? `Booking request: New Year's Eve (${need.parts.length === CONFIG.services.nye.parts.length ? "the whole day" : need.parts.length + " of " + CONFIG.services.nye.parts.length + " parts"}), ${niceDate}`
-    : `Booking request: ${svc.name}, ${niceDate} at ${timeSelect.value}`;
-  const body = [
-    "Hello,",
-    "",
-    "I would like to book:",
+    ? `Booking request: New Year's Eve (${need.parts.length === CONFIG.services.nye.parts.length ? "the whole day" : need.parts.length + " of " + CONFIG.services.nye.parts.length + " parts"}), ${niceDate.replace(/^New Year's (Eve|Day), /, "")}`
+    : `Booking request: ${svc.name}, ${niceDate.replace(/^New Year's (Eve|Day), /, "")} at ${timeSelect.value}`;
+  // Every line here is a detail Alfons needs; empty ones (things this booking doesn't have) are dropped
+  const details = [
     `  ${svc.name}`,
     `  Date: ${niceDate}`,
     need.parts ? "  Parts of the day:" : `  Time: ${timeSelect.value}`,
     ...partLines,
     skipped.length ? `  Not joining: ${skipped.join("; ")}` : "",
     `  People: ${people}`,
-    skating ? `  Shoe sizes (EU): ${sizes.join(", ")}` : "",
+    skating ? `  Shoe sizes (EU), for the skates: ${sizes.join(", ")}` : "",
     need.ferry ? `  Ferry from: ${ferrySelect.value}` : "",
     lunch ? `  Lunch: ${lunch.label}${lunch.price ? ` (${fmtKr(lunch.price)} x ${people} = ${fmtKr(lunch.price * people)})` : ""}` : "",
-    sauna && sauna.price ? `  Sauna raft: ${sauna.label} (${fmtKr(sauna.price)})` : "",
+    sauna && sauna.price ? `  Sauna raft: ${sauna.label} (${fmtKr(sauna.price)}), to be confirmed with Kajkanten` : "",
     travel ? `  Tickets: about ${fmtKr(travel)} (adult price, there and back)` : "",
     `  Estimated cost: ${total ? fmtKr(total) : "nothing extra"}`,
+  ].filter(Boolean);
+  const body = [
+    "Hello,",
+    "",
+    "I would like to book:",
+    ...details,
     "",
     `Name: ${name}`,
     phone ? `Phone: ${phone}` : "",
-    note ? `\nNote: ${note}` : "",
+    note ? `Note: ${note}` : "",
     "",
     "Thank you!",
-  ].filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
+  ].filter((l, i, a) => !(l === "" && (a[i - 1] === "" || i === a.length - 1))).join("\n");
 
   window.location.href =
     `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
