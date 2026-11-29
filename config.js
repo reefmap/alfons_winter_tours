@@ -7,6 +7,27 @@ const CONFIG = {
     tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"], days: ["2026-12-31"] },
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"], days: ["2026-12-31"] },
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"], days: ["2026-12-31"] },
+    fireworks: {
+      name: "New Year's fireworks over the river in Gothenburg", times: ["15:45"], ferry: true,
+      days: ["2026-12-31"], // New Year's Eve only
+      travelPerPerson: 76,  // two adult Västtrafik tickets: there and back
+      // Shown on the card only (not chosen in the booking form)
+      prices: [
+        {
+          title: "Ferry and tram (Västtrafik, zone A)", per: "per journey",
+          note: "One ticket there and one back each: the island ferry to Saltholmen, then the tram into town. A single ticket lasts 90 minutes. Prices from vasttrafik.se. Boats and trams run a holiday timetable on New Year's Eve, so we'll check the times nearer the day.",
+          options: [
+            { label: "Adult ticket", price: 38 },
+            { label: "Youth ticket", price: 29 },
+          ],
+        },
+        {
+          title: "GP's New Year's fireworks", per: "",
+          note: "Göteborgs-Posten's public display over Göta älv starts at 17:00 and is free to watch.",
+          options: [{ label: "Watching the fireworks", priceText: "free" }],
+        },
+      ],
+    },
     galtero: {
       name: "Nature walk on Galterö, Brännö", times: ["10:00", "12:00"], ferry: true,
       days: ["2027-01-01"], // New Year's Day only

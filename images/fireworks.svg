@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Cartoon of four happy friends watching a big New Year's Eve fireworks display at five o'clock on a dark winter evening by the wide river in Gothenburg: huge round bursts of gold, red, teal, pink and white sparks with rising trails fill the starry night sky and are reflected as shimmering colourful streaks in the dark river. Across the water lies a city skyline silhouette with warmly lit windows, a long low opera-house-like building with a sweeping roof and tall harbour cranes with little red lights. In the foreground on a snowy quay in front of a railing stand the four friends in winter coats, bobble hats and scarves: one points up at the fireworks, one holds a fizzing sparkler, one sips from a steaming mug of mulled wine, and one throws both arms up cheering. Light snow is falling">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070b26"/>
+      <stop offset="0.6" stop-color="#18205a"/>
+      <stop offset="1" stop-color="#363a7a"/>
+    </linearGradient>
+    <linearGradient id="river" gradientUnits="userSpaceOnUse" x1="0" y1="332" x2="0" y2="470">
+      <stop offset="0" stop-color="#1f2a5e"/>
+      <stop offset="1" stop-color="#0b1330"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe4f2"/>
+      <stop offset="1" stop-color="#b9c1da"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Star: a small four-point twinkle -->
+    <path id="star" d="M0 -5 L1.2 -1.2 L5 0 L1.2 1.2 L0 5 L-1.2 1.2 L-5 0 L-1.2 -1.2 Z" fill="#fff6d8"/>
+
+    <!-- Cartoon face: big round head, large white eyes looking right, happy open mouth -->
+    <g id="face">
+      <circle r="25" style="fill:var(--skin)"/>
+      <ellipse cx="-8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <ellipse cx="8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <circle cx="-5" cy="-1" r="2.6" fill="#1d1d24"/>
+      <circle cx="11" cy="-1" r="2.6" fill="#1d1d24"/>
+      <path d="M-8 12 q8 9 16 0 z" fill="#5a1f22"/>
+      <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+      <circle cx="17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+    </g>
+
+    <!-- Face looking up and to the right, for the friend admiring the fireworks -->
+    <g id="face-up">
+      <circle r="25" style="fill:var(--skin)"/>
+      <ellipse cx="-8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <ellipse cx="8" cy="-2" rx="8.5" ry="10" fill="#ffffff" stroke="#1d1d24" stroke-width="1.4"/>
+      <circle cx="-4" cy="-7" r="2.6" fill="#1d1d24"/>
+      <circle cx="12" cy="-7" r="2.6" fill="#1d1d24"/>
+      <ellipse cx="2" cy="13" rx="6" ry="5" fill="#5a1f22"/>
+      <circle cx="-17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+      <circle cx="17" cy="9" r="3.5" fill="#f08a8a" opacity="0.55"/>
+    </g>
+
+    <!-- Laughing face: squeezed happy eyes and a big open mouth -->
+    <g id="face-laugh">
+      <circle r="25" style="fill:var(--skin)"/>
+      <path d="M-15 -3 q7 -9 14 0 M1 -3 q7 -9 14 0" stroke="#1d1d24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M-11 6 q11 17 22 0 z" fill="#5a1f22"/>
+      <path d="M-6 11 q6 5 12 0 z" fill="#ff8a8a"/>
+      <circle cx="-17" cy="8" r="4" fill="#f08a8a" opacity="0.6"/>
+      <circle cx="17" cy="8" r="4" fill="#f08a8a" opacity="0.6"/>
+    </g>
+
+    <!-- Standing body facing the viewer: straight legs, boots, coat and a scarf with a hanging tail.
+         The arms are drawn per person. -->
+    <g id="stand">
+      <path d="M-7 50 L-8 78 M7 50 L8 78" stroke="#2b2b35" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="-11" cy="81" rx="9" ry="5" fill="#3b2a22"/>
+      <ellipse cx="11" cy="81" rx="9" ry="5" fill="#3b2a22"/>
+      <rect x="-17" y="14" width="34" height="42" rx="12" style="fill:var(--coat)"/>
+      <path d="M-11 18 q-3 14 -1 26 l8 -2 q-2 -11 1 -22 z" style="fill:var(--scarf)"/>
+      <rect x="-15" y="14" width="30" height="8" rx="4" style="fill:var(--scarf)"/>
+    </g>
+
+    <!-- Red enamel mug, origin at the holding hand -->
+    <g id="cup">
+      <path d="M7 -7 q7 0 7 6 q0 6 -7 5" fill="none" stroke="#1d1d24" stroke-width="4"/>
+      <path d="M7 -7 q7 0 7 6 q0 6 -7 5" fill="none" stroke="#d93a44" stroke-width="2.2"/>
+      <path d="M-8 -11 h16 l-2 16 h-12 z" fill="#d93a44" stroke="#1d1d24" stroke-width="1.2"/>
+      <ellipse cx="0" cy="-11" rx="8" ry="2.4" fill="#7a1424" stroke="#1d1d24" stroke-width="1"/>
+    </g>
+    <g id="steam">
+      <path d="M-3 -15 q-5 -6 0 -11 q5 -5 0 -11 M4 -15 q-5 -6 0 -11 q5 -5 0 -11" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <!-- Small fizzing sparkle for the tip of a sparkler, origin at its centre -->
+    <g id="fizz">
+      <circle r="16" fill="url(#warm)"/>
+      <g stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round">
+        <path d="M0 -4 V-13 M0 4 V13 M-4 0 H-13 M4 0 H13 M3 -3 L9 -9 M-3 3 L-9 9 M3 3 L9 9 M-3 -3 L-9 -9"/>
+      </g>
+      <g fill="#ffd23f"><circle cx="0" cy="-16" r="1.6"/><circle cx="15" cy="-6" r="1.4"/><circle cx="-14" cy="8" r="1.4"/><circle cx="8" cy="14" r="1.4"/><circle cx="-10" cy="-12" r="1.4"/></g>
+      <circle r="3.5" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <!-- dark starry winter sky at five in the evening -->
+  <rect width="800" height="340" fill="url(#sky)"/>
+  <use href="#star" transform="translate(40 30) scale(1)"/>
+  <use href="#star" transform="translate(250 24) scale(0.8)"/>
+  <use href="#star" transform="translate(470 20) scale(1.1)"/>
+  <use href="#star" transform="translate(720 36) scale(0.9)"/>
+  <use href="#star" transform="translate(760 200) scale(0.7)"/>
+  <use href="#star" transform="translate(60 250) scale(0.7)"/>
+  <use href="#star" transform="translate(350 170) scale(0.6)"/>
+  <use href="#star" transform="translate(690 110) scale(0.6)"/>
+  <g fill="#fff6d8" opacity="0.8">
+    <circle cx="110" cy="40" r="1.5"/><circle cx="320" cy="50" r="1.4"/><circle cx="560" cy="30" r="1.5"/>
+    <circle cx="660" cy="70" r="1.3"/><circle cx="780" cy="120" r="1.5"/><circle cx="20" cy="150" r="1.3"/>
+    <circle cx="240" cy="290" r="1.3"/><circle cx="740" cy="270" r="1.3"/><circle cx="420" cy="140" r="1.2"/>
+  </g>
+
+  <!-- rising trails of the rockets -->
+  <g fill="none" stroke-linecap="round" stroke-width="2.2" stroke-dasharray="6 7" opacity="0.6">
+    <path d="M200 310 Q185 224 170 128" stroke="#ffc93c"/>
+    <path d="M375 310 Q390 209 405 98" stroke="#ff4a4a"/>
+    <path d="M592 310 Q607 231 622 142" stroke="#2fd8c4"/>
+    <path d="M322 310 Q307 276 292 232" stroke="#ff6fb5"/>
+    <path d="M486 310 Q501 281 516 242" stroke="#ffffff"/>
+    <path d="M718 310 Q733 254 748 188" stroke="#ffc93c"/>
+  </g>
+
+  <!-- the big round fireworks bursts: soft glow, long rays, sparks at the tips and a bright centre -->
+  <g transform="translate(170 118)">
+    <circle r="99" fill="url(#glow)"/>
+    <path d="M21.9 3.6 L62.8 10.3 M19.4 10.9 L55.5 31.1 M14.5 16.8 L41.5 48.2 M7.9 20.8 L22.5 59.5 M0.3 22.2 L0.8 63.6 M-7.3 21 L-21 60.1 M-14.1 17.2 L-40.3 49.3 M-19.1 11.3 L-54.7 32.5 M-21.8 4.1 L-62.5 11.8 M-21.9 -3.6 L-62.8 -10.3 M-19.4 -10.9 L-55.5 -31.1 M-14.5 -16.8 L-41.5 -48.2 M-7.9 -20.8 L-22.5 -59.5 M-0.3 -22.2 L-0.8 -63.6 M7.3 -21 L21 -60.1 M14.1 -17.2 L40.3 -49.3 M19.1 -11.3 L54.7 -32.5 M21.8 -4.1 L62.5 -11.8" stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M12.6 4.4 L38.4 13.4 M10.3 8.4 L31.5 25.8 M6.8 11.5 L20.8 35 M2.5 13.1 L7.6 40 M-2.1 13.1 L-6.6 40.2 M-6.5 11.6 L-19.9 35.5 M-10.1 8.7 L-30.8 26.6 M-12.5 4.7 L-38.1 14.4 M-13.3 0.2 L-40.7 0.5 M-12.6 -4.4 L-38.4 -13.4 M-10.3 -8.4 L-31.5 -25.8 M-6.8 -11.5 L-20.8 -35 M-2.5 -13.1 L-7.6 -40 M2.1 -13.1 L6.6 -40.2 M6.5 -11.6 L19.9 -35.5 M10.1 -8.7 L30.8 -26.6 M12.5 -4.7 L38.1 -14.4 M13.3 -0.2 L40.7 -0.5" stroke="#fff1b8" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#ffc93c"><circle cx="73" cy="14.9" r="3.4"/><circle cx="64.5" cy="39.2" r="3.4"/><circle cx="48.3" cy="59.1" r="3.4"/><circle cx="26.2" cy="72.2" r="3.4"/><circle cx="0.9" cy="77" r="3.4"/><circle cx="-24.4" cy="72.9" r="3.4"/><circle cx="-46.8" cy="60.3" r="3.4"/><circle cx="-63.6" cy="40.8" r="3.4"/><circle cx="-72.7" cy="16.8" r="3.4"/><circle cx="-73" cy="-8.9" r="3.4"/><circle cx="-64.5" cy="-33.2" r="3.4"/><circle cx="-48.3" cy="-53.1" r="3.4"/><circle cx="-26.2" cy="-66.2" r="3.4"/><circle cx="-0.9" cy="-71" r="3.4"/><circle cx="24.4" cy="-66.9" r="3.4"/><circle cx="46.8" cy="-54.3" r="3.4"/><circle cx="63.6" cy="-34.8" r="3.4"/><circle cx="72.7" cy="-10.8" r="3.4"/></g>
+    <g fill="#fff1b8" opacity="0.8"><circle cx="67.1" cy="58.7" r="1.4"/><circle cx="44.4" cy="80" r="1.4"/><circle cx="15.5" cy="91.4" r="1.4"/><circle cx="-15.5" cy="91.4" r="1.4"/><circle cx="-44.4" cy="80" r="1.4"/><circle cx="-67.1" cy="58.7" r="1.4"/></g>
+    <circle r="6.2" fill="#ffffff"/>
+  </g>
+  <g transform="translate(405 88)">
+    <circle r="83" fill="url(#glow)"/>
+    <path d="M18.5 1.4 L53.2 4 M16.6 8.4 L47.6 24.1 M12.1 14.1 L34.8 40.4 M5.8 17.7 L16.6 50.7 M-1.4 18.5 L-4 53.2 M-8.4 16.6 L-24.1 47.6 M-14.1 12.1 L-40.4 34.8 M-17.7 5.8 L-50.7 16.6 M-18.5 -1.4 L-53.2 -4 M-16.6 -8.4 L-47.6 -24.1 M-12.1 -14.1 L-34.8 -40.4 M-5.8 -17.7 L-16.6 -50.7 M1.4 -18.5 L4 -53.2 M8.4 -16.6 L24.1 -47.6 M14.1 -12.1 L40.4 -34.8 M17.7 -5.8 L50.7 -16.6" stroke="#ff4a4a" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M10.8 3 L32.8 9.2 M8.8 6.9 L26.8 21 M5.5 9.7 L16.8 29.7 M1.3 11.1 L4.1 33.9 M-3 10.8 L-9.2 32.8 M-6.9 8.8 L-21 26.8 M-9.7 5.5 L-29.7 16.8 M-11.1 1.3 L-33.9 4.1 M-10.8 -3 L-32.8 -9.2 M-8.8 -6.9 L-26.8 -21 M-5.5 -9.7 L-16.8 -29.7 M-1.3 -11.1 L-4.1 -33.9 M3 -10.8 L9.2 -32.8 M6.9 -8.8 L21 -26.8 M9.7 -5.5 L29.7 -16.8 M11.1 -1.3 L33.9 -4.1" stroke="#ffb0a0" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#ff4a4a"><circle cx="61.8" cy="7.7" r="2.8"/><circle cx="55.3" cy="31" r="2.8"/><circle cx="40.4" cy="50" r="2.8"/><circle cx="19.3" cy="61.9" r="2.8"/><circle cx="-4.7" cy="64.8" r="2.8"/><circle cx="-28" cy="58.3" r="2.8"/><circle cx="-47" cy="43.4" r="2.8"/><circle cx="-58.9" cy="22.3" r="2.8"/><circle cx="-61.8" cy="-1.7" r="2.8"/><circle cx="-55.3" cy="-25" r="2.8"/><circle cx="-40.4" cy="-44" r="2.8"/><circle cx="-19.3" cy="-55.9" r="2.8"/><circle cx="4.7" cy="-58.8" r="2.8"/><circle cx="28" cy="-52.3" r="2.8"/><circle cx="47" cy="-37.4" r="2.8"/><circle cx="58.9" cy="-16.3" r="2.8"/></g>
+    <g fill="#ffb0a0" opacity="0.8"><circle cx="56.2" cy="50.8" r="1.4"/><circle cx="37.2" cy="68.6" r="1.4"/><circle cx="13" cy="78.2" r="1.4"/><circle cx="-13" cy="78.2" r="1.4"/><circle cx="-37.2" cy="68.6" r="1.4"/><circle cx="-56.2" cy="50.8" r="1.4"/></g>
+    <circle r="5.2" fill="#ffffff"/>
+  </g>
+  <g transform="translate(622 132)">
+    <circle r="102" fill="url(#glow)"/>
+    <path d="M21.6 7.3 L61.9 20.9 M17.8 14.2 L51 40.8 M11.9 19.5 L34 55.8 M4.5 22.4 L12.9 64.1 M-3.4 22.5 L-9.8 64.6 M-10.9 20 L-31.3 57.4 M-17.1 15.1 L-49.1 43.2 M-21.2 8.3 L-60.9 23.8 M-22.8 0.5 L-65.3 1.5 M-21.6 -7.3 L-61.9 -20.9 M-17.8 -14.2 L-51 -40.8 M-11.9 -19.5 L-34 -55.8 M-4.5 -22.4 L-12.9 -64.1 M3.4 -22.5 L9.8 -64.6 M10.9 -20 L31.3 -57.4 M17.1 -15.1 L49.1 -43.2 M21.2 -8.3 L60.9 -23.8 M22.8 -0.5 L65.3 -1.5" stroke="#2fd8c4" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M12 6.6 L36.7 20 M9 10.3 L27.6 31.4 M5 12.7 L15.2 38.9 M0.3 13.7 L1 41.8 M-4.4 13 L-13.4 39.6 M-8.5 10.7 L-26.1 32.6 M-11.7 7.1 L-35.7 21.7 M-13.4 2.7 L-41 8.2 M-13.5 -2.1 L-41.3 -6.3 M-12 -6.6 L-36.7 -20 M-9 -10.3 L-27.6 -31.4 M-5 -12.7 L-15.2 -38.9 M-0.3 -13.7 L-1 -41.8 M4.4 -13 L13.4 -39.6 M8.5 -10.7 L26.1 -32.6 M11.7 -7.1 L35.7 -21.7 M13.4 -2.7 L41 -8.2 M13.5 2.1 L41.3 6.3" stroke="#b8fff4" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#2fd8c4"><circle cx="72" cy="27.3" r="3.5"/><circle cx="59.4" cy="50.5" r="3.5"/><circle cx="39.5" cy="67.9" r="3.5"/><circle cx="15" cy="77.5" r="3.5"/><circle cx="-11.4" cy="78.1" r="3.5"/><circle cx="-36.4" cy="69.7" r="3.5"/><circle cx="-57.1" cy="53.2" r="3.5"/><circle cx="-70.8" cy="30.7" r="3.5"/><circle cx="-76" cy="4.8" r="3.5"/><circle cx="-72" cy="-21.3" r="3.5"/><circle cx="-59.4" cy="-44.5" r="3.5"/><circle cx="-39.5" cy="-61.9" r="3.5"/><circle cx="-15" cy="-71.5" r="3.5"/><circle cx="11.4" cy="-72.1" r="3.5"/><circle cx="36.4" cy="-63.7" r="3.5"/><circle cx="57.1" cy="-47.2" r="3.5"/><circle cx="70.8" cy="-24.7" r="3.5"/><circle cx="76" cy="1.2" r="3.5"/></g>
+    <g fill="#b8fff4" opacity="0.8"><circle cx="68.9" cy="60" r="1.4"/><circle cx="45.6" cy="81.9" r="1.4"/><circle cx="15.9" cy="93.6" r="1.4"/><circle cx="-15.9" cy="93.6" r="1.4"/><circle cx="-45.6" cy="81.9" r="1.4"/><circle cx="-68.9" cy="60" r="1.4"/></g>
+    <circle r="6.3" fill="#ffffff"/>
+  </g>
+  <g transform="translate(292 222)">
+    <circle r="62" fill="url(#glow)"/>
+    <path d="M13.8 0.5 L39.5 1.4 M12.2 6.4 L35 18.4 M8.2 11.1 L23.5 31.8 M2.6 13.6 L7.4 38.9 M-3.6 13.3 L-10.2 38.2 M-9 10.5 L-25.8 30 M-12.6 5.5 L-36.2 15.9 M-13.8 -0.5 L-39.5 -1.4 M-12.2 -6.4 L-35 -18.4 M-8.2 -11.1 L-23.5 -31.8 M-2.6 -13.6 L-7.4 -38.9 M3.6 -13.3 L10.2 -38.2 M9 -10.5 L25.8 -30 M12.6 -5.5 L36.2 -15.9" stroke="#ff6fb5" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M8 2.1 L24.4 6.5 M6.3 5.4 L19.2 16.5 M3.3 7.6 L10.1 23.2 M-0.3 8.3 L-0.9 25.3 M-3.9 7.3 L-11.8 22.4 M-6.7 4.9 L-20.3 15 M-8.1 1.5 L-24.9 4.7 M-8 -2.1 L-24.4 -6.5 M-6.3 -5.4 L-19.2 -16.5 M-3.3 -7.6 L-10.1 -23.2 M0.3 -8.3 L0.9 -25.3 M3.9 -7.3 L11.8 -22.4 M6.7 -4.9 L20.3 -15 M8.1 -1.5 L24.9 -4.7" stroke="#ffd0e8" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#ff6fb5"><circle cx="46" cy="4.7" r="2.1"/><circle cx="40.7" cy="24.4" r="2.1"/><circle cx="27.4" cy="40" r="2.1"/><circle cx="8.6" cy="48.2" r="2.1"/><circle cx="-11.9" cy="47.4" r="2.1"/><circle cx="-30" cy="37.9" r="2.1"/><circle cx="-42.1" cy="21.4" r="2.1"/><circle cx="-46" cy="1.3" r="2.1"/><circle cx="-40.7" cy="-18.4" r="2.1"/><circle cx="-27.4" cy="-34" r="2.1"/><circle cx="-8.6" cy="-42.2" r="2.1"/><circle cx="11.9" cy="-41.4" r="2.1"/><circle cx="30" cy="-31.9" r="2.1"/><circle cx="42.1" cy="-15.4" r="2.1"/></g>
+    <g fill="#ffd0e8" opacity="0.8"><circle cx="41.7" cy="40.3" r="1.4"/><circle cx="27.6" cy="53.5" r="1.4"/><circle cx="9.7" cy="60.6" r="1.4"/><circle cx="-9.7" cy="60.6" r="1.4"/><circle cx="-27.6" cy="53.5" r="1.4"/><circle cx="-41.7" cy="40.3" r="1.4"/></g>
+    <circle r="3.8" fill="#ffffff"/>
+  </g>
+  <g transform="translate(516 232)">
+    <circle r="56" fill="url(#glow)"/>
+    <path d="M12.2 3.3 L34.8 9.6 M9.5 8.3 L27.2 23.7 M5 11.6 L14.2 33.2 M-0.5 12.6 L-1.6 36.1 M-6 11.1 L-17.1 31.8 M-10.2 7.4 L-29.2 21.3 M-12.4 2.3 L-35.5 6.5 M-12.2 -3.3 L-34.8 -9.6 M-9.5 -8.3 L-27.2 -23.7 M-5 -11.6 L-14.2 -33.2 M0.5 -12.6 L1.6 -36.1 M6 -11.1 L17.1 -31.8 M10.2 -7.4 L29.2 -21.3 M12.4 -2.3 L35.5 -6.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M6.7 3.6 L20.4 10.9 M4.5 6.1 L13.6 18.7 M1.4 7.4 L4.2 22.7 M-2 7.3 L-6.1 22.3 M-5 5.7 L-15.2 17.4 M-6.9 3 L-21.2 9.1 M-7.6 -0.3 L-23.1 -1 M-6.7 -3.6 L-20.4 -10.9 M-4.5 -6.1 L-13.6 -18.7 M-1.4 -7.4 L-4.2 -22.7 M2 -7.3 L6.1 -22.3 M5 -5.7 L15.2 -17.4 M6.9 -3 L21.2 -9.1 M7.6 0.3 L23.1 1" stroke="#ffe9a8" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#ffffff"><circle cx="40.5" cy="14.1" r="2"/><circle cx="31.7" cy="30.6" r="2"/><circle cx="16.6" cy="41.6" r="2"/><circle cx="-1.8" cy="45" r="2"/><circle cx="-19.9" cy="40" r="2"/><circle cx="-33.9" cy="27.7" r="2"/><circle cx="-41.3" cy="10.6" r="2"/><circle cx="-40.5" cy="-8.1" r="2"/><circle cx="-31.7" cy="-24.6" r="2"/><circle cx="-16.6" cy="-35.6" r="2"/><circle cx="1.8" cy="-39" r="2"/><circle cx="19.9" cy="-34" r="2"/><circle cx="33.9" cy="-21.7" r="2"/><circle cx="41.3" cy="-4.6" r="2"/></g>
+    <g fill="#ffe9a8" opacity="0.8"><circle cx="38.1" cy="37.6" r="1.4"/><circle cx="25.2" cy="49.7" r="1.4"/><circle cx="8.8" cy="56.2" r="1.4"/><circle cx="-8.8" cy="56.2" r="1.4"/><circle cx="-25.2" cy="49.7" r="1.4"/><circle cx="-38.1" cy="37.6" r="1.4"/></g>
+    <circle r="3.5" fill="#ffffff"/>
+  </g>
+  <g transform="translate(748 178)">
+    <circle r="35" fill="url(#glow)"/>
+    <path d="M7.7 1.4 L22 4.1 M5.4 5.7 L15.4 16.2 M1 7.7 L2.9 22.2 M-3.7 6.9 L-10.7 19.7 M-7 3.4 L-20.2 9.6 M-7.7 -1.4 L-22 -4.1 M-5.4 -5.7 L-15.4 -16.2 M-1 -7.7 L-2.9 -22.2 M3.7 -6.9 L10.7 -19.7 M7 -3.4 L20.2 -9.6" stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M4.1 2.2 L12.6 6.8 M2 4.2 L6.2 12.9 M-0.9 4.6 L-2.6 14.1 M-3.4 3.2 L-10.4 9.8 M-4.6 0.6 L-14.2 1.9 M-4.1 -2.2 L-12.6 -6.8 M-2 -4.2 L-6.2 -12.9 M0.9 -4.6 L2.6 -14.1 M3.4 -3.2 L10.4 -9.8 M4.6 -0.6 L14.2 -1.9" stroke="#fff1b8" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#ffc93c"><circle cx="25.6" cy="7.7" r="2"/><circle cx="17.9" cy="21.9" r="2"/><circle cx="3.4" cy="28.8" r="2"/><circle cx="-12.4" cy="25.9" r="2"/><circle cx="-23.5" cy="14.2" r="2"/><circle cx="-25.6" cy="-1.7" r="2"/><circle cx="-17.9" cy="-15.9" r="2"/><circle cx="-3.4" cy="-22.8" r="2"/><circle cx="12.4" cy="-19.9" r="2"/><circle cx="23.5" cy="-8.2" r="2"/></g>
+    <g fill="#fff1b8" opacity="0.8"><circle cx="23.6" cy="27.1" r="1.4"/><circle cx="15.6" cy="34.6" r="1.4"/><circle cx="5.5" cy="38.6" r="1.4"/><circle cx="-5.5" cy="38.6" r="1.4"/><circle cx="-15.6" cy="34.6" r="1.4"/><circle cx="-23.6" cy="27.1" r="1.4"/></g>
+    <circle r="3" fill="#ffffff"/>
+  </g>
+  <g>
+    <use href="#star" transform="translate(96 70) scale(1.1)"/>
+    <use href="#star" transform="translate(250 150) scale(0.9)"/>
+    <use href="#star" transform="translate(330 40) scale(1)"/>
+    <use href="#star" transform="translate(470 150) scale(0.9)"/>
+    <use href="#star" transform="translate(560 60) scale(1.2)"/>
+    <use href="#star" transform="translate(700 190) scale(1)"/>
+    <use href="#star" transform="translate(230 260) scale(0.8)"/>
+    <use href="#star" transform="translate(580 270) scale(0.8)"/>
+    <use href="#star" transform="translate(90 190) scale(0.8)"/>
+  </g>
+
+  <!-- the city across the river: a generic skyline with lit windows -->
+  <g fill="#141838">
+    <rect x="262" y="286" width="40" height="48"/>
+    <rect x="304" y="270" width="34" height="64"/>
+    <rect x="340" y="296" width="46" height="38"/>
+    <rect x="388" y="262" width="30" height="72"/>
+    <rect x="420" y="284" width="50" height="50"/>
+    <rect x="472" y="276" width="36" height="58"/>
+    <rect x="510" y="292" width="44" height="42"/>
+    <rect x="556" y="280" width="30" height="54"/>
+    <rect x="588" y="300" width="40" height="34"/>
+    <path d="M388 262 L403 248 L418 262 Z"/>
+    <path d="M0 312 H60 V334 H0 Z"/>
+  </g>
+  <g fill="#ffd37a">
+    <rect x="267" y="292" width="5" height="5"/><rect x="277" y="292" width="5" height="5"/><rect x="287" y="292" width="5" height="5"/><rect x="267" y="302" width="5" height="5"/><rect x="277" y="302" width="5" height="5"/><rect x="287" y="302" width="5" height="5"/><rect x="267" y="312" width="5" height="5"/><rect x="287" y="312" width="5" height="5"/>
+    <rect x="309" y="276" width="5" height="5"/><rect x="309" y="296" width="5" height="5"/><rect x="309" y="306" width="5" height="5"/><rect x="309" y="316" width="5" height="5"/><rect x="319" y="316" width="5" height="5"/><rect x="345" y="302" width="5" height="5"/><rect x="355" y="302" width="5" height="5"/><rect x="375" y="302" width="5" height="5"/>
+    <rect x="365" y="312" width="5" height="5"/><rect x="375" y="312" width="5" height="5"/><rect x="393" y="268" width="5" height="5"/><rect x="403" y="268" width="5" height="5"/><rect x="393" y="278" width="5" height="5"/><rect x="393" y="288" width="5" height="5"/><rect x="403" y="288" width="5" height="5"/><rect x="403" y="298" width="5" height="5"/>
+    <rect x="393" y="308" width="5" height="5"/><rect x="403" y="318" width="5" height="5"/><rect x="435" y="290" width="5" height="5"/><rect x="425" y="300" width="5" height="5"/><rect x="445" y="300" width="5" height="5"/><rect x="455" y="300" width="5" height="5"/><rect x="435" y="310" width="5" height="5"/><rect x="445" y="310" width="5" height="5"/>
+    <rect x="455" y="310" width="5" height="5"/><rect x="487" y="292" width="5" height="5"/><rect x="497" y="302" width="5" height="5"/><rect x="497" y="312" width="5" height="5"/><rect x="525" y="298" width="5" height="5"/><rect x="515" y="318" width="5" height="5"/><rect x="525" y="318" width="5" height="5"/><rect x="561" y="286" width="5" height="5"/>
+    <rect x="571" y="286" width="5" height="5"/><rect x="561" y="296" width="5" height="5"/><rect x="571" y="296" width="5" height="5"/><rect x="561" y="306" width="5" height="5"/><rect x="561" y="316" width="5" height="5"/><rect x="571" y="316" width="5" height="5"/><rect x="593" y="306" width="5" height="5"/><rect x="613" y="306" width="5" height="5"/>
+    <rect x="593" y="316" width="5" height="5"/><rect x="603" y="316" width="5" height="5"/><rect x="6" y="318" width="5" height="5"/><rect x="17" y="318" width="5" height="5"/><rect x="28" y="318" width="5" height="5"/><rect x="39" y="318" width="5" height="5"/><rect x="50" y="318" width="5" height="5"/>
+  </g>
+
+  <!-- long low opera-house-like building with a sweeping roof rising towards the water -->
+  <path d="M66 334 V312 Q140 306 214 290 L256 282 L252 334 Z" fill="#3a2d4a" stroke="#141838" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M60 313 Q140 304 214 287 L262 278" stroke="#8a4a5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 312 Q140 303 214 286 L262 277" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+  <path d="M84 320 H240 V328 H84 Z" fill="#ffc861"/>
+  <path d="M110 320 V328 M140 320 V328 M170 320 V328 M200 320 V328 M226 320 V328" stroke="#3a2d4a" stroke-width="2"/>
+  <path d="M196 300 L246 290 V314 H196 Z" fill="#ffd98a" opacity="0.85"/>
+
+  <!-- harbour cranes on the far quay, with small red lights -->
+  <g stroke="#262b4e" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M642 334 L660 270 L678 334 M649 300 H671 M660 270 V230" />
+    <path d="M610 248 H686 M660 230 L610 248 M660 230 L686 248" />
+    <rect x="652" y="260" width="16" height="12" fill="#262b4e"/>
+    <path d="M722 334 L740 254 L758 334 M729 300 H751 M740 254 V214" />
+    <path d="M690 232 H766 M740 214 L690 232 M740 214 L766 232" />
+    <rect x="732" y="244" width="16" height="12" fill="#262b4e"/>
+  </g>
+  <g fill="#ff4a4a"><circle cx="660" cy="230" r="3"/><circle cx="740" cy="214" r="3"/><circle cx="610" cy="248" r="2.2"/><circle cx="690" cy="232" r="2.2"/></g>
+  <g fill="#ffd37a"><rect x="654" y="262" width="5" height="4"/><rect x="734" y="246" width="5" height="4"/></g>
+
+  <!-- the far quay edge and the wide dark river -->
+  <rect y="332" width="800" height="6" fill="#262b4e"/>
+  <rect y="337" width="800" height="133" fill="url(#river)"/>
+
+  <!-- shimmering reflections of the fireworks and city lights in the water -->
+  <path d="M145.8 346 h48.5 M151.6 355 h42.7 M154.5 365 h38.9 M145.7 376 h40.6 M155.1 385 h21.9 M158 395 h22 M158.9 406 h16.2 M153.3 415 h17.4 M166.2 425 h13.6 M164.5 436 h15 M170.8 445 h14.5 M157.6 455 h10.7" stroke="#ffc93c" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M392.4 346 h33.2 M394 355 h29.9 M397.8 365 h22.4 M389.2 376 h19.7 M395.2 385 h31.5 M398.2 395 h17.5 M389.8 406 h20.4 M395.1 415 h11.9 M400.6 425 h14.8 M392.7 436 h12.6 M403.2 445 h11.7 M402 455 h6" stroke="#ff4a4a" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M598.4 346 h53.2 M597.8 355 h38.5 M606.2 365 h43.6 M606.9 376 h32.3 M605.7 385 h22.5 M606.5 395 h30.9 M607.4 406 h23.3 M609.5 415 h21 M618.7 425 h22.6 M607.4 436 h13.2 M616.2 445 h13.5 M610.4 455 h11.2" stroke="#2fd8c4" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M277.9 346 h28.3 M277 355 h23.9 M281 365 h19.9 M289.9 376 h20.2 M282.9 385 h16.3 M281.3 395 h17.4 M287.6 406 h16.9 M283.8 415 h14.4 M294.6 425 h8.8 M280 436 h8 M287.4 445 h9.2 M287 455 h6" stroke="#ff6fb5" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M506.1 346 h25.8 M508.5 355 h20.9 M506.3 365 h25.3 M504.2 376 h13.5 M507.1 385 h13.8 M516.3 395 h13.4 M501 406 h14 M513.3 415 h11.4 M504.2 425 h11.6 M506.2 436 h9.6 M510 445 h8.1 M510 455 h6" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M743.1 346 h13.7 M747 355 h10.1 M736 365 h12.1 M738.7 376 h12.7 M733.4 385 h13.3 M750.4 395 h7.3 M739.2 406 h9.5 M751.2 415 h7.6 M747.7 425 h6.7 M741 436 h6 M740 445 h6 M741 455 h6" stroke="#ffc93c" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+  <g stroke="#ffd37a" stroke-width="2" stroke-linecap="round" opacity="0.45">
+    <path d="M100 344 h40 M180 350 h30 M300 344 h24 M360 352 h18 M440 346 h28 M540 350 h22 M600 344 h20 M30 350 h20"/>
+  </g>
+  <path d="M656 344 v10 M736 346 v12" stroke="#ff4a4a" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- the near quay: stone edge, a railing and snow on the ground -->
+  <rect y="466" width="800" height="10" fill="#4b4f66"/>
+  <rect y="474" width="800" height="126" fill="url(#snow)"/>
+  <path d="M0 476 H800" stroke="#9aa2bd" stroke-width="2"/>
+  <g stroke-linecap="round">
+    <path d="M20 474 V434 M80 474 V434 M140 474 V434 M200 474 V434 M260 474 V434 M320 474 V434 M380 474 V434 M440 474 V434 M500 474 V434 M560 474 V434 M620 474 V434 M680 474 V434 M740 474 V434" stroke="#1d1d24" stroke-width="7"/>
+    <path d="M20 474 V434 M80 474 V434 M140 474 V434 M200 474 V434 M260 474 V434 M320 474 V434 M380 474 V434 M440 474 V434 M500 474 V434 M560 474 V434 M620 474 V434 M680 474 V434 M740 474 V434" stroke="#3b4058" stroke-width="4.5"/>
+    <path d="M0 436 H800 M0 455 H800" stroke="#1d1d24" stroke-width="6"/>
+    <path d="M0 436 H800 M0 455 H800" stroke="#4d5370" stroke-width="3.5"/>
+  </g>
+  <path d="M0 433 q40 -4 80 -1 q60 -4 120 0 q80 -5 160 -1 q90 -4 180 0 q70 -5 140 -1 q60 -4 120 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#ffffff">
+    <ellipse cx="80" cy="478" rx="60" ry="5"/><ellipse cx="700" cy="480" rx="70" ry="5"/>
+    <ellipse cx="120" cy="560" rx="50" ry="7"/><ellipse cx="420" cy="590" rx="60" ry="6"/><ellipse cx="710" cy="570" rx="54" ry="8"/>
+  </g>
+  <g fill="#a3abc6">
+    <ellipse cx="60" cy="530" rx="5" ry="2.5"/><ellipse cx="90" cy="540" rx="5" ry="2.5"/><ellipse cx="690" cy="530" rx="5" ry="2.5"/><ellipse cx="724" cy="522" rx="5" ry="2.5"/>
+  </g>
+
+  <!-- shadows of the friends on the snow -->
+  <g fill="#5a6080" opacity="0.25">
+    <ellipse cx="220" cy="570" rx="32" ry="5"/>
+    <ellipse cx="340" cy="570" rx="32" ry="5"/>
+    <ellipse cx="460" cy="570" rx="32" ry="5"/>
+    <ellipse cx="580" cy="570" rx="32" ry="5"/>
+  </g>
+  <!-- warm glow of the sparkler on the snow -->
+  <circle cx="392" cy="470" r="70" fill="url(#warm)" opacity="0.5"/>
+
+  <!-- ===== four friends on the quay watching the fireworks ===== -->
+
+  <!-- pointing up at the fireworks -->
+  <g transform="translate(220 488)" style="--skin:#c99477;--coat:#e94f37;--hat:#2c3e57;--scarf:#ffd23f">
+    <path d="M-13 24 Q-24 34 -24 48" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="-24" cy="50" r="6" style="fill:var(--hat)"/>
+    <use href="#stand"/>
+    <use href="#face-up" transform="translate(2 -6)"/>
+    <path d="M-22 -18 q24 -36 48 0 z" style="fill:var(--hat)"/>
+    <path d="M-17 -27 h38" stroke="#ffd23f" stroke-width="4"/>
+    <rect x="-24" y="-22" width="52" height="7" rx="3" style="fill:var(--scarf)"/>
+    <circle cx="2" cy="-40" r="7" style="fill:var(--scarf)"/>
+    <path d="M13 22 Q32 10 36 -22" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <path d="M37 -28 L39 -41" stroke-width="4.5" stroke-linecap="round" style="stroke:var(--hat)"/>
+    <circle cx="36" cy="-25" r="6" style="fill:var(--hat)"/>
+  </g>
+
+  <!-- holding a fizzing sparkler -->
+  <g transform="translate(340 488)" style="--skin:#f6d6bd;--coat:#4d96ff;--hat:#ffffff;--scarf:#e94f37">
+    <path d="M-13 24 Q-24 34 -24 48" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="-24" cy="50" r="6" style="fill:var(--hat)" stroke="#d6dbe2" stroke-width="1"/>
+    <use href="#stand"/>
+    <use href="#face" transform="translate(2 -6)"/>
+    <path d="M-22 -18 q24 -36 48 0 z" fill="#e94f37"/>
+    <path d="M-17 -27 h38" stroke="#ffffff" stroke-width="4"/>
+    <rect x="-24" y="-22" width="52" height="7" rx="3" fill="#ffffff"/>
+    <circle cx="2" cy="-40" r="7" fill="#ffffff"/>
+    <path d="M38 8 L58 -30" stroke="#1d1d24" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M38 8 L58 -30" stroke="#a7acb5" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M49 -13 L58 -30" stroke="#5a4a4a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M13 24 Q30 30 36 12" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="37" cy="10" r="6" style="fill:var(--hat)" stroke="#d6dbe2" stroke-width="1"/>
+    <use href="#fizz" transform="translate(59 -32)"/>
+  </g>
+
+  <!-- sipping a steaming mug of mulled wine -->
+  <g transform="translate(460 488)" style="--skin:#8d5a3b;--coat:#2f9e6b;--hat:#ffd23f;--scarf:#7b4fa0">
+    <path d="M-13 24 Q-24 34 -24 48" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="-24" cy="50" r="6" style="fill:var(--hat)"/>
+    <use href="#stand"/>
+    <use href="#face" transform="translate(2 -6)"/>
+    <path d="M-22 -18 q24 -36 48 0 z" style="fill:var(--hat)"/>
+    <path d="M-17 -27 h38" stroke="#7b4fa0" stroke-width="4"/>
+    <rect x="-24" y="-22" width="52" height="7" rx="3" style="fill:var(--scarf)"/>
+    <circle cx="2" cy="-40" r="7" style="fill:var(--scarf)"/>
+    <path d="M13 24 Q32 30 32 14" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <use href="#cup" transform="translate(36 10) rotate(-12)"/>
+    <use href="#steam" transform="translate(34 8)"/>
+    <circle cx="33" cy="12" r="6" style="fill:var(--hat)"/>
+  </g>
+
+  <!-- cheering with both arms in the air, earflap hat -->
+  <g transform="translate(580 488)" style="--skin:#f6d6bd;--coat:#7b4fa0;--hat:#ff6fb5;--scarf:#2fbfa8">
+    <path d="M-13 22 Q-32 10 -34 -22" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="-34" cy="-25" r="6.5" style="fill:var(--hat)"/>
+    <use href="#stand"/>
+    <use href="#face-laugh" transform="translate(2 -6)"/>
+    <path d="M-23 -14 q25 -42 50 0 z" style="fill:var(--hat)"/>
+    <rect x="-26" y="-17" width="9" height="22" rx="4.5" style="fill:var(--hat)"/>
+    <rect x="21" y="-17" width="9" height="22" rx="4.5" style="fill:var(--hat)"/>
+    <path d="M-19 -22 h42" stroke="#ffffff" stroke-width="4"/>
+    <circle cx="2" cy="-37" r="6" fill="#ffffff"/>
+    <path d="M13 22 Q32 10 36 -22" stroke-width="9" stroke-linecap="round" fill="none" style="stroke:var(--coat)"/>
+    <circle cx="36" cy="-25" r="6.5" style="fill:var(--hat)"/>
+    <g stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round">
+      <path d="M-46 -34 l-6 -5 M-48 -22 h-8 M48 -34 l6 -5 M50 -22 h8"/>
+    </g>
+  </g>
+
+  <!-- light snowfall -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="30" cy="90" r="2.5"/><circle cx="130" cy="220" r="2"/><circle cx="260" cy="60" r="2.5"/>
+    <circle cx="360" cy="250" r="2"/><circle cx="450" cy="40" r="2.5"/><circle cx="540" cy="160" r="2"/>
+    <circle cx="680" cy="60" r="2.5"/><circle cx="770" cy="160" r="2"/><circle cx="20" cy="300" r="2"/>
+    <circle cx="140" cy="380" r="2.5"/><circle cx="300" cy="400" r="2"/><circle cx="520" cy="390" r="2.5"/>
+    <circle cx="660" cy="410" r="2"/><circle cx="780" cy="380" r="2.5"/><circle cx="60" cy="500" r="2"/>
+    <circle cx="280" cy="540" r="2.5"/><circle cx="520" cy="560" r="2"/><circle cx="660" cy="500" r="2.5"/>
+    <circle cx="770" cy="560" r="2"/><circle cx="160" cy="590" r="2"/>
+  </g>
+</svg>
