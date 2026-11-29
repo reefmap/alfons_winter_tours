@@ -7,6 +7,7 @@ const CONFIG = {
     tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"] },
     skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"] },
     walk:    { name: "Nature walk on Galterö or Vrångö, with a ferry ride", times: ["10:00", "12:00"] },
+    city:    { name: "City trip: Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"] },
   },
   // The only days you can book (value = year-month-day)
   days: [

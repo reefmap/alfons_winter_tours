@@ -1,6 +1,6 @@
 # Alfon's Winter Tours Ltd
 
-A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, and nature walks on Galterö or Vrångö with a ferry ride. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
+A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, nature walks on Galterö or Vrångö with a ferry ride, and a city trip to Lindholmen and Karlatornet. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
 
 ## Before going live: things to change
 
@@ -30,7 +30,7 @@ The map uses [Leaflet](https://leafletjs.com) with OpenStreetMap tiles, so it ne
 
 `wishlist.html` shows the wish list. Everything on it is set in `wishlist-data.js`:
 
-- `laptop`: the big wish people chip in towards (its progress also shows in the "Laptop fund" section of the main page, and the tour card says tour money goes to it), with a `goal` and `raised` (update `raised` by hand when money arrives, then republish) and the `amounts` people can choose
+- `laptop`: the big wish people chip in towards (its progress also shows in the "Laptop fund" section of the main page), with a `goal` and `raised` (update `raised` by hand when money arrives, then republish) and the `amounts` people can choose
 - `gifts`: small gifts that one person gives in full, each with a `price`. Set `given: true` once someone has taken it, so the button says "Already given".
 - `bank`: your bank details. While these are empty the page says "Bank details coming soon".
 
