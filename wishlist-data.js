@@ -27,7 +27,6 @@ const WISHLIST = {
     { name: "Liseberg annual pass",          icon: "🎢", goal: 1200,  raised: 0 },
     { name: "Steam Deck LCD 64 GB",          icon: "🕹️", goal: 3500,  raised: 0 },
     { name: "Nintendo Switch",               icon: "🎮", goal: 3500,  raised: 0 },
-    { name: "Walkie-talkies",                icon: "📻", goal: 400,   raised: 0 },
     { name: "Pocket knife",                  icon: "🧰", goal: 300,   raised: 0 },
     { name: "Wool socks",                    icon: "🧦", goal: 200,   raised: 0 },
     { name: "Gaming laptop",                 icon: "💻", goal: 7500, raised: 0 },
