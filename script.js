@@ -186,7 +186,7 @@ function refreshTimes() {
   // Shoe sizes only for skating (we fetch skates to fit from Fritidsbanken);
   // ferry pier, lunch and sauna only for the island trips that have them
   const svcKey = selectedService();
-  shoeField.hidden = svcKey !== "skating";
+  shoeField.hidden = !svc.shoes;
   ferryField.hidden = !svc.ferry;
   lunchField.hidden = !svc.lunch;
   saunaField.hidden = !svc.sauna;
@@ -333,7 +333,7 @@ form.addEventListener("submit", (e) => {
   const missing = [];
   if (!day) missing.push("a day");
   if (!Number.isInteger(people) || people < 1 || people > 20) missing.push("the number of people (1 to 20)");
-  const skating = selectedService() === "skating";
+  const skating = Boolean(svc.shoes);
   const sizes = skating ? parseShoeSizes(shoeInput.value) : [];
   if (skating && !sizes.length) missing.push("everyone's shoe size");
   if (!name) missing.push("your name");

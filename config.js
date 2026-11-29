@@ -3,10 +3,15 @@ const CONFIG = {
   email: "alfonshumegunnartz@gmail.com",   // where booking requests are sent
   phone: "+46 73 917 45 47",
   services: {
-    // New Year's Eve only
-    tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00", "15:30"], days: ["2026-12-31"] },
-    tour: { name: "Tour of Styrsö with hot glögg",      times: ["11:00", "13:00"], days: ["2026-12-31"] },
-    skating: { name: "Ice skating on the lake",         times: ["10:00", "15:00"], days: ["2026-12-31"] },
+    // New Year's Eve only, in the order of the day. Book them one by one, or "nye" for all four.
+    nye: {
+      name: "The whole of New Year's Eve: skating, the glögg tour, afternoon tea and the fireworks",
+      times: ["10:00"], days: ["2026-12-31"], ferry: true, shoes: true,
+      travelPerPerson: 76,  // ferry and tram to the fireworks: there and back
+    },
+    skating: { name: "Ice skating on the lake", times: ["10:00"], days: ["2026-12-31"], shoes: true },
+    tour: { name: "Tour of Styrsö with hot glögg", times: ["11:15"], days: ["2026-12-31"] },
+    tea:  { name: "Afternoon tea with home-made cakes", times: ["14:00"], days: ["2026-12-31"] },
     fireworks: {
       name: "New Year's fireworks over the river in Gothenburg", times: ["15:45"], ferry: true,
       days: ["2026-12-31"], // New Year's Eve only
