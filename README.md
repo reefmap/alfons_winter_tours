@@ -1,6 +1,6 @@
 # Alfon's Winter Tours Ltd
 
-A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, a nature walk on Galterö (Brännö) with lunch, a nature walk on Vrångö with lunch and Kajkanten's sauna raft, and a city trip to Lindholmen and Karlatornet. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
+A one-page website for afternoon tea with home-made cakes, tours of Styrsö with hot glögg and sausage grilling, ice skating on the lake, a nature walk on Galterö (Brännö) with lunch, a nature walk on Vrångö with lunch and Kajkanten's sauna raft, and a city trip to Röda Sten, Lindholmen and Karlatornet. It is plain HTML, CSS and JavaScript, with no build step, and is hosted on GitHub Pages.
 
 ## Before going live: things to change
 

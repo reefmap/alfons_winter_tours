@@ -45,13 +45,13 @@ const CONFIG = {
       },
     },
     city: {
-      name: "City trip: Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"],
+      name: "City trip: Röda Sten, Lindholmen food hall, skatepark and Karlatornet", times: ["10:00", "11:00"],
       days: ["2027-01-01"], // New Year's Day only
       // Shown on the card only (not chosen in the booking form)
       prices: [
         {
-          title: "Ferry, tram and bus (Västtrafik, zone A)", per: "per journey",
-          note: "A single ticket lasts 90 minutes, so there and back is two tickets each. Prices from vasttrafik.se. Boats and trams run a holiday timetable on New Year's Day.",
+          title: "Ferries and tram (Västtrafik, zone A)", per: "per journey",
+          note: "A single ticket lasts 90 minutes and covers the island ferry, the tram and the Älvsnabben river ferry from Klippan; with the walk at Röda Sten, plan on one ticket there and one back each. The short river ferry from Lindholmspiren to Stenpiren (line 286) is free. Prices from vasttrafik.se. Boats and trams run a holiday timetable on New Year's Day.",
           options: [
             { label: "Adult ticket", price: 38 },
             { label: "Youth ticket", price: 29 },
@@ -63,11 +63,13 @@ const CONFIG = {
           options: [{ label: "Entry ticket", priceText: "shown when booking" }],
         },
         {
-          title: "Lunch at Lindholmen", per: "",
+          title: "Lunch and sights", per: "",
           note: "Lindholmen Street Food Market opens on Saturdays only (12:00 to 17:00), so it's closed on New Year's Day (a Friday). We'll find somewhere else that's open, or bring a packed lunch. The skatepark is outdoors and free.",
           options: [
             { label: "Street food market", priceText: "closed on New Year's Day" },
             { label: "Skateboarding park", priceText: "free" },
+            { label: "Röda Sten walk and graffiti walls", priceText: "free" },
+            { label: "Röda Sten art gallery", priceText: "closed on New Year's Day" },
           ],
         },
       ],
