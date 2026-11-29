@@ -4,7 +4,8 @@
 //   gifts  = small things. Someone gives the whole item (pays its price).
 //            Set given: true once someone has taken it.
 //   laptop = the big wish. People chip in any of the amounts below.
-//            Update raised by hand when money arrives.
+//            When someone says they'll chip in, the page emails you their name and
+//            amount. Add them to laptop.pledges, and set paid: true when the money arrives.
 // Prices were checked in Swedish shops on 29 Nov 2026.
 
 const WISHLIST = {
@@ -38,8 +39,16 @@ const WISHLIST = {
 
   // The big wish: people chip in towards it
   laptop: {
-    name: "Gaming laptop", icon: "💻", goal: 7500, raised: 0,
+    name: "Gaming laptop", icon: "💻", goal: 7500,
     note: "About 7,500 kr, for a good used gaming laptop or a budget new one.",
     amounts: [50, 100, 250, 500],   // amounts people can choose
+
+    // Who said they'd chip in, and how much. Add one line per person, for example:
+    //   { name: "Grandma", amount: 250, paid: false },
+    // Set paid: true when the money has arrived. Only first names are shown on the page.
+    pledges: [
+    ],
+    // Money that arrived some other way (for example from the glögg tour)
+    raised: 0,
   },
 };

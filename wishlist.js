@@ -18,10 +18,36 @@
   const sendStep = document.getElementById("wl-d-send");
   const bankBox = document.getElementById("wl-d-bank");
   const hasBank = Boolean(W.bank.account && W.bank.clearing && W.bank.name);
+  const pledgeBox = document.getElementById("wl-d-pledge");
+  const pledgeName = document.getElementById("wl-d-name");
+  const pledgeError = document.getElementById("wl-d-pledge-error");
+  let pledgeAmount = 0;
+  let pledgeFor = "";
+
+  // "Tell us" sends an email with the name and amount, so it can be added to the pledge list
+  document.getElementById("wl-d-pledge-send").addEventListener("click", () => {
+    const name = pledgeName.value.trim();
+    pledgeError.textContent = "";
+    if (!name) { pledgeError.textContent = "Please add your name."; pledgeName.focus(); return; }
+    const subject = `Pledge: ${name}, ${kr(pledgeAmount)} for the ${pledgeFor.toLowerCase()}`;
+    const body = [
+      "Hello,",
+      "",
+      `I'd like to chip in ${kr(pledgeAmount)} towards the ${pledgeFor.toLowerCase()}.`,
+      "",
+      `Name: ${name}`,
+      "",
+      "Thank you!",
+    ].join("\n");
+    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 
   // ---- The laptop: chip in any amount ----
   const L = W.laptop;
-  const raised = Math.max(0, L.raised || 0);
+  const pledges = (L.pledges || []).filter((p) => p && p.name && p.amount > 0);
+  const paid = pledges.filter((p) => p.paid).reduce((t, p) => t + p.amount, 0);
+  const promised = pledges.filter((p) => !p.paid).reduce((t, p) => t + p.amount, 0);
+  const raised = Math.max(0, (L.raised || 0) + paid);
   const pct = L.goal > 0 ? Math.min(100, Math.round((raised / L.goal) * 100)) : 0;
   const funded = L.goal > 0 && raised >= L.goal;
 
@@ -45,6 +71,22 @@
   bar.appendChild(fill);
   lap.appendChild(bar);
   lap.appendChild(el("p", "wl-raised", funded ? `Fully funded! ${kr(raised)} raised` : `${kr(raised)} of ${kr(L.goal)} raised`));
+
+  // Who has said they'll chip in
+  if (pledges.length) {
+    const box = el("div", "wl-pledges");
+    box.appendChild(el("p", "wl-pledges-title",
+      promised ? `Promised so far (${kr(promised)} still to come)` : "Thank you to"));
+    const ul = el("ul", "wl-pledge-list");
+    pledges.forEach((p) => {
+      const li = el("li", p.paid ? "wl-paid" : null);
+      li.appendChild(el("span", null, p.name));
+      li.appendChild(el("strong", null, kr(p.amount) + (p.paid ? " ✓ paid" : " promised")));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    lap.appendChild(box);
+  }
 
   const lapBtn = el("button", "button", funded ? "Fully funded" : "Chip in");
   lapBtn.type = "button";
@@ -74,13 +116,17 @@
     document.getElementById("wl-d-icon").textContent = w.icon || "🎁";
     document.getElementById("wl-d-title").textContent = w.name;
     amountsBox.innerHTML = "";
+    pledgeError.textContent = "";
+    pledgeFor = w.name;
     if (w.fixed) {
       chooseBox.hidden = true;
+      pledgeBox.hidden = true;
       sendStep.textContent = "Send it by bank transfer";
       showBank(w, w.fixed);
     } else {
       chooseBox.hidden = false;
-      sendStep.textContent = "2. Send it by bank transfer";
+      pledgeBox.hidden = false;
+      sendStep.textContent = "3. Send it by bank transfer";
       w.amounts.forEach((a, i) => {
         const b = el("button", "amount" + (i === 1 ? " active" : ""), kr(a));
         b.type = "button";
@@ -103,6 +149,8 @@
   }
 
   function showBank(w, amount) {
+    pledgeAmount = amount;
+    document.getElementById("wl-d-pledge-amount").textContent = kr(amount);
     bankBox.innerHTML = "";
     if (!hasBank) {
       bankBox.appendChild(el("p", "wl-coming", `Bank details coming soon. ${kr(amount)} for ${w.name}.`));

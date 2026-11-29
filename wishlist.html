@@ -47,15 +47,26 @@
     <p class="wl-d-step">1. Choose an amount</p>
     <div class="donate-amounts" id="wl-d-amounts" role="group" aria-label="Choose an amount"></div>
   </div>
-  <p class="wl-d-step" id="wl-d-send">2. Send it by bank transfer</p>
+  <div id="wl-d-pledge" class="wl-pledge-form">
+    <p class="wl-d-step">2. Tell us you're chipping in <span id="wl-d-pledge-amount"></span></p>
+    <label for="wl-d-name">Your name</label>
+    <div class="wl-pledge-row">
+      <input type="text" id="wl-d-name" autocomplete="given-name" placeholder="For example: Grandma">
+      <button type="button" class="button button-small" id="wl-d-pledge-send">Tell us</button>
+    </div>
+    <p class="wl-pledge-hint">Your email app opens with a short message to us. We add your first name and amount to the list on this page.</p>
+    <p class="form-error" id="wl-d-pledge-error" role="alert"></p>
+  </div>
+  <p class="wl-d-step" id="wl-d-send">3. Send it by bank transfer</p>
   <div id="wl-d-bank" class="wl-bank"></div>
 </dialog>
 
 <footer class="site-footer">
   <p><strong>Alfon's Winter Tours Ltd</strong></p>
-  <p class="small"><a href="index.html">Back to the main page</a></p>
+  <p class="small"><a href="index.html">Back to the main page</a> · <a href="bookings.html">Who's booked</a></p>
 </footer>
 
+<script src="config.js"></script>
 <script src="wishlist-data.js"></script>
 <script src="wishlist.js"></script>
 </body>

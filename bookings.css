@@ -1,0 +1,13 @@
+.bk-title { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--sea); margin: 0 0 0.5rem; }
+.bk-summary p { font: bold 1.1rem system-ui, sans-serif; color: var(--sea); }
+.bk-empty { color: var(--muted) !important; font-weight: normal !important; }
+.bk-day { margin-top: 2rem; }
+.bk-table-wrap { overflow-x: auto; background: #fff; border-radius: var(--radius); box-shadow: 0 6px 20px rgba(60, 40, 20, 0.1); }
+.bk-table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; }
+.bk-table th, .bk-table td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid #efe6d8; }
+.bk-table th { background: #fff6e0; color: var(--sea); }
+.bk-num { text-align: right !important; white-space: nowrap; }
+.bk-table th:nth-child(3), .bk-table th:nth-child(4) { text-align: right; }
+.bk-paid { color: #3d7f47; font-weight: bold; }
+.bk-unpaid { color: var(--red); }
+.bk-total td { font-weight: bold; border-bottom: none; }

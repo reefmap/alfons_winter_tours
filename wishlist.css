@@ -43,3 +43,17 @@
 .wl-bank-row { display: flex; justify-content: space-between; gap: 1rem; margin: 0.3rem 0; }
 .wl-bank-label { color: var(--muted); }
 .wl-coming { margin: 0; }
+
+/* Pledges: who said they'll chip in */
+.wl-pledges { margin: 0 0 1.2rem; padding: 0.8rem 1rem; background: #fff6e0; border-left: 5px solid var(--saffron); border-radius: 8px; }
+.wl-pledges-title { margin: 0 0 0.4rem; font-weight: bold; color: var(--sea); }
+.wl-pledge-list { list-style: none; margin: 0; padding: 0; }
+.wl-pledge-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; border-bottom: 1px dashed #ead9b8; }
+.wl-pledge-list strong { color: var(--red); white-space: nowrap; }
+.wl-pledge-list .wl-paid strong { color: #3d7f47; }
+.wl-pledge-form label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.wl-pledge-row { display: flex; gap: 0.6rem; }
+.wl-pledge-row input { flex: 1; min-width: 0; padding: 0.55rem 0.7rem; font: inherit; border: 1px solid #cfc3b2; border-radius: 8px; }
+.wl-pledge-hint { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.wl-dialog .form-error { margin: 0.3rem 0 0; min-height: 0; }
+.wl-pledge-form[hidden] { display: none; }

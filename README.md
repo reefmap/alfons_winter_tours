@@ -4,7 +4,7 @@ A one-page website for afternoon tea with home-made cakes, tours of Styrsö with
 
 ## Before going live: things to change
 
-All in `script.js`, at the top (`CONFIG`):
+All in `config.js` (`CONFIG`), which every page uses:
 
 - `email`: the address booking requests are sent to
 - `phone`: shown in the footer
@@ -31,9 +31,13 @@ Visitors choose a route above the map: the glögg tour (stops in `script.js`, pa
 
 `wishlist.html` shows the wish list. Everything on it is set in `wishlist-data.js`:
 
-- `laptop`: the big wish people chip in towards (its progress also shows in the "Laptop fund" section of the main page), with a `goal` and `raised` (update `raised` by hand when money arrives, then republish) and the `amounts` people can choose
+- `laptop`: the big wish people chip in towards, with a `goal` and the `amounts` people can choose. When someone presses "Tell us", you get an email with their name and amount: add them to `pledges` (first name and amount) and set `paid: true` when the money arrives. The total raised is the paid pledges plus `raised` (money from elsewhere, such as the tour). Progress also shows in the "Laptop fund" section of the main page.
 - `gifts`: small gifts that one person gives in full, each with a `price`. Set `given: true` once someone has taken it, so the button says "Already given".
 - `bank`: your bank details. While these are empty the page says "Bank details coming soon".
+
+## Who's booked
+
+`bookings.html` (linked from the footer) lists confirmed bookings by day: who, what, how many, the estimated cost and whether it's paid. Add a line to `bookings-data.js` for each booking you confirm; the booking email gives you everything you need, including the estimated cost. The page is public, so use first names only.
 
 ## How bookings work
 
